@@ -1,0 +1,65 @@
+{
+  "status": "PASS_EXACT_NEW_INTEGER_CANDIDATE_ROWS",
+  "rows": 9218,
+  "violations": 0,
+  "weighted_relaxation_gaps": [
+    {
+      "side": "s",
+      "weight": 2,
+      "actual": 17,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 3,
+      "actual": 18,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 4,
+      "actual": 19,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 5,
+      "actual": 20,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 6,
+      "actual": 20,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 7,
+      "actual": 20,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 8,
+      "actual": 20,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 9,
+      "actual": 20,
+      "relaxed": 16
+    },
+    {
+      "side": "s",
+      "weight": 10,
+      "actual": 20,
+      "relaxed": 16
+    }
+  ],
+  "original_subset_sum_condition_satisfied": false,
+  "required_K": 265,
+  "actual_source_K": 249,
+  "global_upper_bound_certified": false
+}

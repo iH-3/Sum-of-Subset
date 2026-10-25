@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-25",
+  "restored_commit": "9921295eae68f7220478a1a50c72a1768126e8be",
+  "restored_packet_sha256": "8b045665ee3bc1bdcccbb2741c0be0c35d62d57392fb5da39c3215947fe0da27",
+  "workspace_pruned": true,
+  "global_upper_bound_certified": false,
+  "original_roots_closed": 4653,
+  "remaining_roots": [
+    [
+      4,
+      142,
+      0
+    ]
+  ],
+  "completed_after_snapshot_do_not_repeat": [
+    "All four canonical-minimizer cases: OPEN; case3 native267 and tail4 steps",
+    "Both source-guard children: OPEN; child1 tail104 steps",
+    "All49 exact Bs,Bt fringe-count children: initial LP complete and OPEN",
+    "Four new actual targets:2293 steps;8 probes;PASS receipt recorded in conversation; bytes not recovered",
+    "Initial joint depth3 reached3000 new-node budget, counts3093/1860/1187/93; partial replay PASS; superseded by later extended tree"
+  ],
+  "unavailable_outputs_not_restarted": [
+    "Extended joint tree at depth4 with four imported probes: last observed counts3986/2522/1399/1194; final result unknown",
+    "Exact SMT diagnostic with8 probes: last observed first solve running; final result unknown"
+  ],
+  "policy": "Do not infer a proof from unavailable results. Do not rerun finished or later-observed work merely to reconstruct lost files. New physical-core realization model uses a genuinely stronger necessary system; published premises retained unchanged."
+}

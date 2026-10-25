@@ -1,0 +1,8 @@
+{
+  "status": "PASS_NEW_PHYSICAL_CORE_IDENTITIES",
+  "actual_cores": 1286,
+  "weighted_checks": 19290,
+  "sentinel_cores": 41,
+  "rejected": 6,
+  "global_upper_bound_certified": false
+}

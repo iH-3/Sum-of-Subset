@@ -1,15 +1,15 @@
 {
   "schema": "upper80-progress-snapshot-v1",
   "global_upper_bound_certified": false,
-  "base_commit": "11435adbbd38199a2803e0f812136c7726dea7c2",
+  "base_commit": "9921295eae68f7220478a1a50c72a1768126e8be",
   "files": [
     {
       "path": "README.md",
-      "sha256": "62751299fc5853ec502c8cbcd702aa351a37cb048d398c1012105310c6a310cd"
+      "sha256": "8131beff29d4847753ab6dc061d46a893d77e361b995e22b0a4c2e5154cf7d1e"
     },
     {
       "path": "RESEARCH_STATUS.md",
-      "sha256": "2d3c6d253cd9c923a643a9c8f9c00211bdde92cf5174b7a748bab50512fbac0d"
+      "sha256": "bbea5bed6c2ee183ab5d1b469077d5b17ae5bd00eb5f8f5986fb9ea3eeac5ee4"
     },
     {
       "path": "data/upper80_canonical_frontier_20261024.json.gz",
@@ -60,6 +60,10 @@
       "sha256": "248d21c7b362ae5454db38eb57568828f5462359d7e036c054bbe2fb27e42f32"
     },
     {
+      "path": "data/upper80_physical_frontier_20261025.json.gz",
+      "sha256": "e041b3e2dab0e636ca58d931e57c3cd24a49591a122f845af9303e2fafd6c789"
+    },
+    {
       "path": "data/upper80_positive_refinements_20261024.json.gz",
       "sha256": "72844b58d6c8f668d2decd1892f8bc7ea61aa9b15cff74333df5f49ba45576ea"
     },
@@ -86,6 +90,14 @@
     {
       "path": "reports/upper80_extended_windows_20261024.md",
       "sha256": "01207e076f33476ced24570b5c4f011ecd589edb3633807736f4809c63581669"
+    },
+    {
+      "path": "reports/upper80_high_kappa_units_20261025.md",
+      "sha256": "ce7dce2cabb7e3ef3c0fa52bf809e456dd32340bdd24b01cd01823e22b11b3b9"
+    },
+    {
+      "path": "reports/upper80_physical_realization_20261025.md",
+      "sha256": "dd0723f49a73c5cc8d6b8fbbb334c2c11db9fa4fb731d064b49284907975483a"
     },
     {
       "path": "reports/upper80_pre_G_dependency_audit_20261024.md",
@@ -528,6 +540,38 @@
       "sha256": "8dc4c96b99b6397bd58b9f96ecd6503a2372daff91cc0809528ab1a1ef0b757b"
     },
     {
+      "path": "results/2026-10-25/upper80/compact_trimmed_controls.json",
+      "sha256": "ba0b2fc4b7535cccd757dcd2cff0e2ccfe6adb2e17e0635a8175784730c5bd99"
+    },
+    {
+      "path": "results/2026-10-25/upper80/compact_trimmed_mip.json",
+      "sha256": "38eb8cb474085e95106a72124aeaa2b5ea8b3a15f0b914841442e0e4497ad42f"
+    },
+    {
+      "path": "results/2026-10-25/upper80/guarded_realization_mip.json",
+      "sha256": "1810cec50dede389fdc47d0284d2f9270983e726a941fcee1081c5fda3f43a02"
+    },
+    {
+      "path": "results/2026-10-25/upper80/physical_candidate_audit.json",
+      "sha256": "d6849902429d3cd0a3a438f9348d34b0237623ccd4cee1b25306c7b07d0480b4"
+    },
+    {
+      "path": "results/2026-10-25/upper80/physical_core_controls.json",
+      "sha256": "35380176fe1888dc5ffcf0fa0b039ed39d3d16cc835114b9fbb143f1550c1e78"
+    },
+    {
+      "path": "results/2026-10-25/upper80/physical_core_mip.json",
+      "sha256": "36cb69bd5065905f7a6dca4c5d5544ab77f8540ec099f1d5f2b9ce4df009f7ef"
+    },
+    {
+      "path": "results/2026-10-25/upper80/physical_frontier_receipt.json",
+      "sha256": "58febd29be822ed532cdc54316b9198676918d5cc435753fe21ec92711305796"
+    },
+    {
+      "path": "results/2026-10-25/upper80/recovery_ledger.json",
+      "sha256": "133c60d6f80212683aebbbbc9cf6458d8db29059167fd2eeb376e45c0a139d46"
+    },
+    {
       "path": "verification/upper80/README.md",
       "sha256": "36a9cf296b99d342e26a1fcd38b3959ecf36d183d0f10b01b7bb627ec7201479"
     },
@@ -570,6 +614,34 @@
     {
       "path": "verification/upper80/continuation_20261024/strengthen_joint.py",
       "sha256": "e888e544201152a25f69822007916155c62e65fe16628645fbebcc604a8410b8"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/check_compact_trimmed.py",
+      "sha256": "f67d757e1903cc56a1603ba5cb6c23fc143ddef68316451053a13181ebd45798"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/check_physical_candidate.py",
+      "sha256": "757f665be0858bf7a002a6ec73d46bfeeac3cd0bebaaa234f98eb7ac8afeb109"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/check_physical_core.py",
+      "sha256": "d659f395d12ba14cc5fc6722112a150b3cc0ffa7b09063935b1fc2f66f6f2cfd"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/compact_trimmed_mip.py",
+      "sha256": "6cd03e01e1528b23ef42b4c92d3d170d5259454b3c4649033c1ba6622cc2f8bd"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/guarded_realization_mip.py",
+      "sha256": "dc5d460c1f67ce5ec9ccf1ada56b8d9b6f7a02b15795a93d70839aa580c9bee4"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/physical_core_mip.py",
+      "sha256": "dd582f6e4c20ceb324e5c063e2f55cc8f7ca5cd5caaea235f091c82ac6fedab5"
+    },
+    {
+      "path": "verification/upper80/continuation_20261025/restore_physical_frontier.py",
+      "sha256": "c7eafed5c61d345986570aec90e97ce623e41c865c4d5e5d1771b18bf87008b7"
     },
     {
       "path": "verification/upper80/continue_frontier.py",
@@ -876,6 +948,10 @@
       "sha256": "29e2805e9d4d4a2967c965f84e4fe35b001f84688c576365341a7cc5a2dd5071"
     },
     {
+      "path": "verification/upper80/physical_core.py",
+      "sha256": "ff591966f29ce99952452c7319708af899e3b43843df2e324627eac4062e1019"
+    },
+    {
       "path": "verification/upper80/positive_holes.py",
       "sha256": "5abf478181a712609b03303cc2aa68a8c964e1e88ab3796ca6787fcf9be0b04f"
     },
@@ -901,7 +977,7 @@
     },
     {
       "path": "verification/upper80/research_checkpoint.md",
-      "sha256": "fbc3bbffef225a194c6d4c1cfc3ea6d3a8521cfa27621692851fbbb251369dfa"
+      "sha256": "22e29d5be2211e2a31197948888bdbd2d1cdf2b63d5505a4f2bae342520fcf92"
     },
     {
       "path": "verification/upper80/restore_frontier.py",

@@ -1,0 +1,8 @@
+{
+  "status": "PASS_NEW_COMPACT_AND_TRIMMED_IDENTITIES",
+  "group_multisets": 4845,
+  "actual_sources": 120,
+  "source_capacities": 1080,
+  "strict_successive_improvements": 621,
+  "global_upper_bound_certified": false
+}

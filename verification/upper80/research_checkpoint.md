@@ -1,4 +1,13 @@
-# Size-81 research checkpoint, updated 2026-10-24
+# Size-81 research checkpoint, updated 2026-10-25
+
+The workspace was pruned after the last published snapshot. Read the new
+`results/2026-10-25/upper80/recovery_ledger.json` before any continuation:
+several jobs observed complete after that snapshot must NOT be restarted,
+even though their later bytes are unavailable. New physical-core, guarded
+capacity and compact removed-point models are diagnostic only. Their outputs
+and exact new controls are separate from old certificate replays. See
+`reports/upper80_physical_realization_20261025.md`. The new high-kappa unit
+note supplies only its stated conditional structural interface.
 
 The later last-root continuation adds complete source covers after removing
 several core points, monotone suffix averages, and individually licensed

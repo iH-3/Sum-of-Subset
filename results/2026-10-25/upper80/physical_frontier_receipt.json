@@ -1,0 +1,68 @@
+{
+  "status": "FROZEN_NEW_PHYSICAL_FRONTIER",
+  "files": [
+    {
+      "name": "j4_zero_robust_source_joint_resume.json",
+      "sha256": "88f3a604caa157f0398df63f4e578babca313dc3909ed67f5d456c79e8df118d",
+      "bytes": 2157969
+    },
+    {
+      "name": "physical_core_mip_input.json",
+      "sha256": "1ef89390844344d75cfbc3995b50360da015baea863d16cf9b3ace2b5d84a3a3",
+      "bytes": 718583
+    },
+    {
+      "name": "guarded_realization_final_input.json.gz",
+      "sha256": "de4278868aa33fd962815221c944a5a81067e99358d1d934cd47dd2a1e7b7844",
+      "bytes": 647929
+    },
+    {
+      "name": "compact_trimmed_input.json.gz",
+      "sha256": "44fae4fc961e91885f57e250667ebf4dcc8157d0cc1fe6db3bea131c599de092",
+      "bytes": 118868
+    },
+    {
+      "name": "physical_core_actual_diagnostic.json",
+      "sha256": "246d22b63dc5af4b182c0a365a49bcaf7ff1d497272441b735d3370b905cdd33",
+      "bytes": 15096
+    },
+    {
+      "name": "physical_core_mip.log",
+      "sha256": "e00f14538afe12339ab265349dcd2d34fb164372245f213d459d2a1cd7ac8a9f",
+      "bytes": 2681
+    },
+    {
+      "name": "guarded_realization_mip.log",
+      "sha256": "7a16620d9fa7680f2fd431d481403ad5b6182c1e95f8dfc3c1a3df7b95c87bab",
+      "bytes": 1116
+    },
+    {
+      "name": "compact_trimmed_mip.log",
+      "sha256": "508aa3d9b72453e10815160031cfcbce63bdeb339cb9ed79c646163d2e6fbc87",
+      "bytes": 7899
+    }
+  ],
+  "packet_sha256": "e041b3e2dab0e636ca58d931e57c3cd24a49591a122f845af9303e2fafd6c789",
+  "packet_bytes": 1130308,
+  "ledger": {
+    "finished_do_not_repeat": [
+      "physical_core_mip:SAT_RELAXATION",
+      "guarded_realization_mip:UNKNOWN_TIME_LIMIT",
+      "compact_trimmed_mip:UNKNOWN_TIME_LIMIT",
+      "physical_core_controls:PASS",
+      "compact_trimmed_controls:PASS",
+      "physical_candidate_audit:PASS"
+    ],
+    "remaining_original_roots": [
+      [
+        4,
+        142,
+        0
+      ]
+    ],
+    "original_roots_closed": 4653,
+    "global_upper_bound_certified": false,
+    "structural_applicability_certified": false,
+    "next_step": "Only genuinely stronger mathematics or a concrete new certificate route. Do not rerun these completed diagnostics or the lost completed jobs in recovery_ledger.json. No process remains running."
+  }
+}
