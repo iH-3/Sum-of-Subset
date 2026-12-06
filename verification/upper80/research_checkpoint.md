@@ -289,12 +289,42 @@ The broad model remains a research prototype until all geometry and coverage
 are audited. Original uniform roots4654; most reused/new direct certificates
 exist, but several j4/5/6 branches are still OPEN.
 
-Leading hulls j1 hit by missing-component count. j>=3 has K-delta>0. For j2,
-a below-target leading forces all four cross components LOW; the two
-orientations for zero holes AND positive holes have separate exact certificates
-`missing_leading*.json`. No leading lower-hull inequality is used in these
-auxiliary systems. Above-target leading forces four own components HIGH plus
-an absent P, impossible with only4 missing components.
+### Leading hulls in the size-81 main domain
+
+Assume the common integer unit and the main-domain reduction with $1\le j\le6$. Both leading shifts are integral and each leading hull meets its physical target interval for every main-domain root. The argument includes both orientations of the $j=2$ boundary case, for zero and positive hole counts.
+
+Let the two core ranks be $32-k,32+k$, put $I=k^2$, and write $R_v=r_v+\xi_v$ for each core maximum. Put $R=R_s+R_t=64+\xi$, with $\xi=\xi_s+\xi_t$. The source $D$ consists of the signed core, zero, and four additional points on each side. Their magnitudes are $R_v+a_v,R_v+b_v,R_v+c_v,R_v+e_v$, with strictly increasing positive integer offsets. Write $M_v=R_v+e_v$, $M=M_s+M_t$, $L=e_s+e_t$ and $U+C=\sum_v(a_v+b_v+c_v)$. Let $S_v$ be the positive mass in the oriented source $D_v$ ($D_s=D$, $D_t=-D$), $K=|D+D|$, and $w=\eta_s+\eta_t$ for the total number of missing target integers. We use the main-domain mass premise $\tau\ge 2w$, where $\tau$ is the sum of core deviations from the minimal positive sequences. It is automatic at $w=0$ and follows from $\tau\ge58+2w$ in the positive-hole main domain. The low-slack interfaces outside this domain have their own hypotheses.
+
+**Two capacity bounds.** Let $B_v$ count distinct sums of two offsets on side $v$ strictly above $e_v$. Four such sums come from pairing $e_v$ with each of the offsets. Any other value is $e_v+h$ with $1\le h\le 2c_v-e_v\le c_v-1$ and $h\notin\{a_v,b_v\}$. Hence $B_v\le c_v+1$, so $a_v+b_v+c_v-B_v\ge2$. Put $B=B_s+B_t$. Every two-sum involving a core point and every mixed-sign two-sum lies in $[-M_t-R_t,M_s+R_s]$. Beyond each endpoint only same-side tail pairs remain, with at most $B_v$ values. Consequently $K\le 2R+L+1+B$.
+
+There are $18-j$ retained ordinary translates across the two targets. Each retained centre is integral and its translated source hull meets $[1,S_v]$. The two leading translates have capacity $K$ each, the ordinary translates have capacity $73$ each, and the fixed labels have combined capacity $84$ (the 26 disjoint negative-sum groups among 110 labels). In particular the losses from clipping distinct translates add even if they overlap. The cover slack is defined by $S_s+S_t=2K+(18-j)73+84+w-\delta$. The same mass, computed from the source itself, is $1056+I+\tau+4R+U+C+L$. Subtracting gives
+$$
+2K-\delta=73j-342+I+\tau+4R+U+C+L-w\ge73j-66+I+\tau+4\xi-w.
+$$
+Here $U+C\ge12$ and $L\ge8$. Subtracting the upper bound for $K$ instead and using $U+C-B\ge4$ gives
+$$
+K-\delta\ge73j-211+I+\tau+2\xi-w. \tag{1}
+$$
+
+**Integrality.** The $j\ge1$ bound for $2K-\delta$ is strictly positive. If both leading translates miss their targets, their combined lost capacity is $2K\le\delta$, a contradiction. For $j\ge3$, (1) even gives $K>\delta$, so both translates hit and both shifts are integral. For $j=1,2$, at least 16 of the 20 ordinary centres are retained. Write the increasing outer magnitudes on side $v$ as $p_1<p_2<p_3<p_4$. The own centres $(V_v,U_v,H_v,O_v)$ are $\lambda_v+p_i$ in this order. The opposite-side cross centres $(C7_o,C6_o,C5_o,P_o)$ are $\lambda_o-p_i$. The eight disjoint pairs $(V_v,C7_o),(U_v,C6_o),(H_v,C5_o),(O_v,P_o)$, for $v=s,t$ and opposite side $o$, have sum $\lambda_s+\lambda_t$. Only four centres are outside the pairs. Avoiding a complete pair permits at most twelve retained centres, so $\lambda_s+\lambda_t$ is integral. One leading hit then gives both shifts integral.
+
+**Hull position.** Work on either side $v$. The target interval is $[1,S_v]$ and the leading hull is $[\lambda_v-2M_o,\lambda_v+2M_v]$. If the hull lies wholly above, all four own centres $V,U,H,O$ on side $v$ are too high. At least one of the two $P$ centres is also absent, since their sum is the negative of the six nonmaximal outer magnitudes, smaller than $-M$. Retention of both $P$ centres would give $P_s+P_t\ge2-M$. The configuration therefore loses at least five of twenty centres, while the allowed number is $j+2\le4$ when $j\le2$.
+
+If the hull lies wholly below, then $\lambda_v+2M_v\le0$ and all four cross centres on side $v$ are too low. This already rules out $j=1$. At $j=2$ these are exactly the four absent centres. Write the own outer magnitudes in increasing order as $p_v,p_v+g_v,p_v+g_v+h_v,p_v+g_v+h_v+d_v$, with $p_v=M_v+X_v$ and $\lambda_v=d_v-2p_v-g_v$. All four own centres on both sides are retained. Since $V_u=\lambda_u+p_u$ and $U_u=V_u+g_u$ are integers, $X_u,g_u$ are positive integers for $u=s,t$.
+
+The leading translate on side $v$ loses all $K$ values. The ordinary translate $V_v+D_v$ has maximum $\lambda_v+p_v+M_v\le X_v$, so it contributes at most $X_v$ positive integers. From these two losses alone $\delta\ge K+73-X_v$. Substituting $j=2$ in (1) gives
+$$
+X_v\ge8+I+\tau+2\xi-w\ge8+w. \tag{2}
+$$
+On the opposite side $C7_o=\lambda_o-p_v$ is retained. Thus $C7_o+M_o\ge1$ gives
+$$
+d_o-M\ge X_v+2X_o+g_o+1\ge X_v+4.
+$$
+The centres $\beta_o,H_o$ are also retained. Their guarded raw gap has at most eight fixed labels, hence $d_o-M\le9+\eta_o$. This established bound uses only the ordinary centres guarding the gap. Its independent derivation is [the second raw gap, inequality (2)](../upper84/progress85/common/raw_gap_inventory.md). It gives $X_v\le5+\eta_o\le5+w$, contradicting (2).
+
+This proves the leading-hull premise in both orientations, for zero and positive main-domain holes. A hull meeting the target need not supply an actual two-sum there. The endpoint inequalities only require the hull intersection so that its cardinality bound is nonnegative. The argument uses neither a leading endpoint inequality derived from that premise nor a missing-leading LP certificate.
+
+### Other finite-model hypotheses
 
 Ownerless gap rows must NOT be inserted at initial credit8 for w0. All three
 are conditionally licensed when the four margins

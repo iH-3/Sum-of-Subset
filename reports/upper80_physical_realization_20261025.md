@@ -133,6 +133,70 @@ remain diagnostic. A future infeasibility must first be reconstructed in
 exact arithmetic, with every bound and disjunction licensed. Neither the
 original-root count nor the global bound is changed by these diagnostics.
 
+## Where the relaxation loses the subset-sum condition
+
+Let $L>B$ be the two largest elements of an arbitrary finite real set $A$.
+Above $L+3B$ there is an exact reduction to two summands,
+$$
+4A\cap(L+3B,\infty)=(2L+(A+A))\cap(L+3B,\infty).
+$$
+Every representation in this range uses at least two copies of $L$.
+Conversely, adding $2L$ to a two-sum always produces a four-sum.
+This tests an entire required interval using the actual elements of $A$.
+
+**The first saved point.** All 648 integer coordinates satisfy their boxes and
+all 9,218 model rows. Nevertheless every integer from 2,219 to 2,267 lies in
+$V(A)\setminus4A$. The positive elements of the reconstructed set sum to
+2,344 and include $1,\ldots,16$. The subset sums of $\{1,\ldots,16\}$ fill $[0,136]$. This follows by adjoining $i$ to
+$[0,i(i-1)/2]$ in turn. Omitting subsets with sums from 77 to 125 gives all
+49 claimed targets.
+
+Here $L=1002$ and $B=304$, so any such four-sum must contain two copies of
+1002. The remaining pair would have to sum to an integer from 215 to 263.
+If one element is 1002, its partner ranges from $-787$ to $-739$, strictly
+between adjacent elements $-1219$ and $-394$. If one is 304, the required
+partner lies in $[-89,-41]$, between $-122$ and $-40$. If one is 159, it
+lies in $[56,104]$, between 55 and 107. If neither summand exceeds 107,
+their sum is at most 214. These cases exhaust the set.
+
+**A whole range of configurations.** The three gaps just used persist if
+the signed core is filled out to the entire integer interval $[-35,44]$.
+Call the resulting superset $H$. If each element of another set $A'$ lies
+within 6 of some element of $H$, then each four-sum of $A'$ lies within
+24 of a four-sum of $H$. Thus $2243\notin4A'$ throughout that range.
+For a zero-hole source, this excludes every configuration in the range
+whose four positive outer points are integers within 6 of $107,159,304,1002$
+respectively and whose positive source mass is at least 695. Indeed the
+outer sum is between 1548 and 1596 and the residual needed for 2243 is
+between 647 and 695. A zero-hole source realizes each such residual using
+only source points. This exclusion places no further restriction on the
+individual core points. The open root includes other outer geometries.
+
+**The later guarded point.** The same extremal argument excludes all
+integers from 3,166 to 3,185 for the last saved feasible point of the guarded
+sequence. Here $L=1407$, $B=447$ and the remaining pair would have to
+sum to a value from 352 to 371. With a summand 1407 the required partner
+is strictly between $-1450$ and $-449$. With 447 it is strictly between
+$-113$ and $-56$. With 258 or 210 it is strictly between 93 and 162.
+Every other pair has sum at most $2\cdot162$. These targets are actual
+subset sums. The positive mass is 3297, and the present elements
+$1,\ldots,11,13,14,15,16,17$ have subset sums filling $[0,141]$.
+Omitting a sum from 112 to 131 suffices. This point predates the final
+strengthening at which the solver timed out.
+
+The previous audit checked a discrepancy in $K$ and assigned the result of
+the original inclusion test as a constant. A discrepancy in an auxiliary
+coordinate alone does not determine which four-sums the actual set contains.
+The [corrected checker](../verification/upper80/continuation_20261025/check_physical_candidate.py)
+reconstructs the model from the committed packet, checks the rounded integer
+point against every bound and row, and checks each claimed subset sum and
+all possible pair complements directly. It runs without a solver or a
+restored working directory.
+
+```sh
+python -I -S -B verification/upper80/continuation_20261025/check_physical_candidate.py
+```
+
 ## Frozen continuation
 
 `data/upper80_physical_frontier_20261025.json.gz` preserves the eight exact

@@ -9,7 +9,7 @@
     },
     {
       "path": "RESEARCH_STATUS.md",
-      "sha256": "c33a5962fce47eb2f16645f517b94bd1352173888f31611ee35863273128a545"
+      "sha256": "5c096f918790f22a960315f2ec59ad9e4161c8c72e96d00b8ac4d337b887e3c8"
     },
     {
       "path": "data/upper80_canonical_frontier_20261024.json.gz",
@@ -97,7 +97,7 @@
     },
     {
       "path": "reports/upper80_physical_realization_20261025.md",
-      "sha256": "dd0723f49a73c5cc8d6b8fbbb334c2c11db9fa4fb731d064b49284907975483a"
+      "sha256": "5e6a656bb768f8d5752420af3a9f99cb13ed0ce893b1a57819ea261a247d6ff1"
     },
     {
       "path": "reports/upper80_pre_G_dependency_audit_20261024.md",
@@ -621,7 +621,7 @@
     },
     {
       "path": "verification/upper80/continuation_20261025/check_physical_candidate.py",
-      "sha256": "757f665be0858bf7a002a6ec73d46bfeeac3cd0bebaaa234f98eb7ac8afeb109"
+      "sha256": "7c15e396003ea00627d9eccf6880059d6e4bda3e967f9321456f777eef6a3669"
     },
     {
       "path": "verification/upper80/continuation_20261025/check_physical_core.py",
@@ -977,7 +977,7 @@
     },
     {
       "path": "verification/upper80/research_checkpoint.md",
-      "sha256": "481c7016084cfe2fa23f5946d24212bd843f88ef03b4dd5bf384971e16c855d3"
+      "sha256": "ea9a3cb8ba0e20a8e40a7399543c362351a77e4fcd229326c49e36c982357609"
     },
     {
       "path": "verification/upper80/restore_frontier.py",
