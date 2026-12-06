@@ -9,6 +9,10 @@ and exact new controls are separate from old certificate replays. See
 `reports/upper80_physical_realization_20261025.md`. The new high-kappa unit
 note supplies only its stated conditional structural interface.
 
+For the current root inventory, restoration commands and recovery limits, see the [size-81 guide](README.md). The dated entries below describe their own snapshots. References to running jobs and open branches are historical.
+
+## Historical notes
+
 The later last-root continuation adds complete source covers after removing
 several core points, monotone suffix averages, and individually licensed
 hull membership. Their new actual-set controls pass. Whole-domain
