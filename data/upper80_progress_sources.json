@@ -9,7 +9,7 @@
     },
     {
       "path": "RESEARCH_STATUS.md",
-      "sha256": "a451b24c98fd559312103d2e81b17fa4a67dc9f12328a7a21d50f205ceef1022"
+      "sha256": "d60074d17fd4a78a79059c1bf6946af6f73ba07a45bb347f124dff59be8fb1a7"
     },
     {
       "path": "data/upper80_canonical_frontier_20261024.json.gz",
@@ -73,7 +73,7 @@
     },
     {
       "path": "data/upper80_rank_gap.json.gz",
-      "sha256": "b3384a629a03b7f12761cb60eaf36150cd30821a0b4346f5e2402e3ef3b04fb5"
+      "sha256": "46b9c082231a50bdd85ac73e079d7e389e5f30a2facbceb6705177561bf8dee2"
     },
     {
       "path": "data/upper80_refinements_20261024.json.gz",
@@ -92,12 +92,16 @@
       "sha256": "bd1273ffaef69f5faf8c3759bc4b8bd70664d6907fcd9790e3ade39b71bbf284"
     },
     {
+      "path": "reports/upper80_endpoint_reduction.md",
+      "sha256": "7a387563b45b49d4ab876a61bcaffa017f0e957cfd1cd3d9fbff3a8ec58bbba6"
+    },
+    {
       "path": "reports/upper80_extended_windows_20261024.md",
       "sha256": "01207e076f33476ced24570b5c4f011ecd589edb3633807736f4809c63581669"
     },
     {
       "path": "reports/upper80_high_kappa_units_20261025.md",
-      "sha256": "ce7dce2cabb7e3ef3c0fa52bf809e456dd32340bdd24b01cd01823e22b11b3b9"
+      "sha256": "daaa3a8062082a2c77837987e33e53ae48221611b4ffbd967f977578e095f462"
     },
     {
       "path": "reports/upper80_last_root_rank_gap.pdf",
@@ -113,7 +117,7 @@
     },
     {
       "path": "reports/upper80_pre_G_dependency_audit_20261024.md",
-      "sha256": "09b8f37ba0312eb58afd81f43c4b43e03a6d839b2c0cfb7cfde5aba281a4eb57"
+      "sha256": "f8745870e230f100797ec1624ad019a9500e5115866fe3f377f946422942d135"
     },
     {
       "path": "reports/upper80_progress_20261023.pdf",
@@ -124,8 +128,12 @@
       "sha256": "f2840aee9d16d8dba249d3ed34f09c82b410a773ebbed16b51104bf1bfc74f90"
     },
     {
+      "path": "reports/upper80_progression_reduction.md",
+      "sha256": "c86b1dfee766146049ba1bf1e36ba931a1ad6717de796ce2262ca30dddba2b7a"
+    },
+    {
       "path": "reports/upper80_small_rank_interface_20261024.md",
-      "sha256": "337308b4ec6508639f304dda0bace91c15c3496d046efff69e7372af148c5860"
+      "sha256": "47d930d54159cb44419b2ab5d4521d3ee23594de3c9bd782e0aeaf8c05bc9dd7"
     },
     {
       "path": "reports/upper80_target_geometry_20261024.md",
@@ -901,7 +909,7 @@
     },
     {
       "path": "verification/upper80/endpoint_schedule.py",
-      "sha256": "0d431aad86eefea133708cfa6045f9811025535f6704c16885108f2aadf94b5c"
+      "sha256": "242f6e67c267a0b776d37a5829f1629bf011770d08142a10011d1b53af6b4d00"
     },
     {
       "path": "verification/upper80/exact.py",
@@ -1048,6 +1056,10 @@
       "sha256": "93f63166917de6c8e43be6311dc36d6dcf3044c10fe0918a1bb127886d41d33a"
     },
     {
+      "path": "verification/upper80/verify_ap_units.py",
+      "sha256": "3cd179a5c8c91fd959a11eeeff3f24b4d13a9c9ddcba0eb3f01282177de0679f"
+    },
+    {
       "path": "verification/upper80/verify_canonical_minimizer.py",
       "sha256": "3a598a04ec7515d6d82efc528a08a9920a828af752370a3bfac79aac2523579e"
     },
@@ -1069,7 +1081,7 @@
     },
     {
       "path": "verification/upper80/verify_rank_gap.py",
-      "sha256": "090f2a7df10165ffbac42d058b2502873ecb207b591ed4e7126d0787a5649333"
+      "sha256": "d264d3e036ee3ef020a569fa2d11241f75caf7ab25a4d97f1e7a87152b56b3aa"
     },
     {
       "path": "verification/upper80/verify_refinements.py",

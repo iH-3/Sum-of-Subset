@@ -96,6 +96,18 @@ def verify(packet):
     # Reconstruct the inequalities from the original proof trace. No frozen
     # numeric model, user-supplied row array, or solver status is an axiom.
     rows, eqs = exact.replay(record, require_closed=False, return_system=True)
+    # Record why the inequality used at rank six cannot be reused at rank five.
+    point = packet["rank_five_relaxation_point"]
+    model.need(set(point) == set(entry["checkpoint"]["names"])
+               and all(type(v) is int and v >= 0 for v in point.values()), "Integral rank-five point")
+    model.need(point["ONE"] == 1 and point["rank_k"] == 5 and point["rank_I"] == 25,
+               "Rank-five normalization")
+    def evaluate(form):
+        return sum(point[name] * coefficient for name, coefficient in form.items())
+    model.need(all(evaluate(form) <= rhs for form, rhs, _ in rows), "Rank-five inequalities")
+    model.need(all(evaluate(form) == rhs for form, rhs, _ in eqs), "Rank-five equalities")
+    model.need(evaluate(EXCESS) == 0, "Zero excess in the rank-five relaxation")
+
     upper = checked_bounds(stages[0], rows, eqs)
     model.need(upper({"rank_k": 1}) == 6, "Higher ranks excluded")
     eqs.extend([({"rank_k": 1}, 6, "rank six"), ({"rank_I": 1}, 36, "squared rank")])
@@ -124,7 +136,7 @@ def verify(packet):
     # The missing integer falls inside the interval charged in every s cap.
     model.need(rounds[-1]["excess_upper"] - 1 < 1, "Contradiction with the lower bound")
     return {"root": [4, 142, 0], "physical_rank_k_upper": 5, "rank_six_rounds": rounds,
-            "global_upper_bound_certified": False}
+            "rank_five_relaxation_excess": 0, "global_upper_bound_certified": False}
 
 
 if __name__ == "__main__":

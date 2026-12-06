@@ -5,11 +5,11 @@
 | 未完成工作 | 目前到哪一步 | 依据 |
 | --- | --- | --- |
 | 排除有限模型的最后一个根 | 4,654 个原始根中已有 4,653 个带完整排除记录。剩下的是 `(4,142,0)`，即 $j=4$、模式序号 142、零目标洞。该根的部分子分支仍开放。 | [根目录的逐阶段对账](verification/upper80/README.md) · [最后一根的研究记录](reports/upper80_physical_realization_20261025.md) |
-| 把任意可能的 81 元集合归入已检查的系统 | 已有小秩 7、8 的论证、平衡秩的反射、普通本原非等差情形的部分格化，以及四个高 $\kappa$ 情形的条件推导。仍要补齐逆定理和端点估计的适用条件、等差支撑的无截断论证、非本原侧与小松弛证书的衔接，以及高低洞分类到终端模型的完整覆盖。 | [小秩与反射](reports/upper80_small_rank_interface_20261024.md) · [格化依赖及未接入的情形](reports/upper80_pre_G_dependency_audit_20261024.md) · [高 κ 的四行条件推导](reports/upper80_high_kappa_units_20261025.md) |
+| 把任意可能的 81 元集合归入已检查的系统 | 已有小秩 7、8 的论证及平衡秩反射。两侧支撑非等差、较小秩侧逆测试失效时，已建立共同单位和两次剥离，排除该分支中较小侧非本原的情形及四个高 $\kappa$ 情形。对至少一侧支撑等差的构型，已证明余下的只可能是两侧本原且源子集和无洞的情形。高低洞分类及各分支到终端模型的完整覆盖仍待补齐。 | [小秩与反射](reports/upper80_small_rank_interface_20261024.md) · [等差支撑的完整分类](reports/upper80_progression_reduction.md) · [端点、共同单位和终端反证](reports/upper80_endpoint_reduction.md) |
 
 ## 最后一根已有的证据
 
-对于唯一开放根，设两侧核心秩为 $32-k,32+k$。现在已严格排除全部 $k\ge6$ 的实际构型。剩余为 $k=0,1,2,3,4,5$。这个根上的子集和也已证明填满从负元素总和到正元素总和的整个整数区间。$k=6$ 的反证由 75 条有理线性证书和实际二项和计数组成。[证明 PDF](reports/upper80_last_root_rank_gap.pdf) · [证明源文件](reports/upper80_last_root_rank_gap.tex) · [独立验证入口](verification/upper80/verify_rank_gap.py)
+对于唯一开放根，设两侧核心秩为 $32-k,32+k$。现在已严格排除全部 $k\ge6$ 的实际构型。剩余为 $k=0,1,2,3,4,5$。在 $k=5$，原根不等式允许证书中所用的整数差为零，验证器已逐条核对该松弛模型的整数见证。这个根上的子集和也已证明填满从负元素总和到正元素总和的整个整数区间。$k=6$ 的反证由 75 条有理线性证书和实际二项和计数组成。[证明 PDF](reports/upper80_last_root_rank_gap.pdf) · [证明源文件](reports/upper80_last_root_rank_gap.tex) · [独立验证入口](verification/upper80/verify_rank_gap.py)
 
 第一版物理模型的整数解满足全部 9,218 条约束。重建它对应的 81 元集合后，2,219 至 2,267 这 49 个整数都是子集和，却全部缺席于四项和集。下一版保存的最后一个可行点也漏掉了 3,166 至 3,185。前一段空缺还排除了同一组外点附近的一族零洞构型。两个更强模型的最终求解均超时，整个根仍然开放。[逐项反证和适用范围](reports/upper80_physical_realization_20261025.md#where-the-relaxation-loses-the-subset-sum-condition)
 

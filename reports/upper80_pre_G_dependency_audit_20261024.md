@@ -1,5 +1,7 @@
 # Size81: order of the structural lattice implications
 
+The subsequent [endpoint and failed-inverse proof](upper80_endpoint_reduction.md) supplies the intrinsic schedules, ordinary diameter argument and the nonprimitive small-slack bridge discussed below. The [progression classification](upper80_progression_reduction.md) supplies the AP/no-clipping argument.
+
 This note assembles the ordinary primitive non-AP lattice step and the
 unconditional outer step. It is not a completed structural adoption and
 does not assert the upper bound80. The AP/no-clipping and one-sided inverse

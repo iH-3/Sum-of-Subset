@@ -1,7 +1,7 @@
 """Exact adaptive endpoint schedules used in the size-81 research reduction.
 
 This checks numerical licenses; the universal set-theoretic argument is
-recorded in research_checkpoint.md. It does not certify a global bound.
+proved in reports/upper80_endpoint_reduction.md. It does not certify a global bound.
 """
 from functools import lru_cache
 

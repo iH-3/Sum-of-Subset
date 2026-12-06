@@ -1,5 +1,7 @@
 # Size81: the high-kappa unit alternatives
 
+The [endpoint proof, Section 1](upper80_endpoint_reduction.md) now establishes the intrinsic schedules assumed here. Section 3 applies the four contradictions below to the failed small-side inverse branch.
+
 This supplies the unit-ratio and gap-filling argument for the four saved
 high-kappa rows. It uses the endpoint and strict-inverse licenses stated
 below; it is not a claim of completed structural adoption or of N<=80.

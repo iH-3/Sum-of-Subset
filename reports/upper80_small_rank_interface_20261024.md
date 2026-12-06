@@ -1,5 +1,7 @@
 # Core ranks 7 and 8: the AP boundary interface
 
+The [size-81 progression classification](upper80_progression_reduction.md) applies the reflection below and proves the AP-first and larger-AP cases.
+
 This note resolves the rank7/8 core cases and their two-stage source-lattice
 interface. It is not a complete size-81 structural adoption and does not
 certify the bound80. The complete AP/no-clipping argument and other structural domains
