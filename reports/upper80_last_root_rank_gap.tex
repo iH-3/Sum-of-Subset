@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tri}{\mathsf T}
+\newtheorem{theorem}{Theorem}
+\title{The remaining size-81 root: full subset support and exclusion of core imbalance $k\ge6$}
+\author{Sum-of-Subset}\date{6 December 2026}
+\begin{document}\maketitle
+\begin{theorem}
+Suppose an actual size-81 set is in the common-unit, zero-hole root
+$(j,i,p)=(4,142,0)$ of the size-81 reduction, with signed core ranks
+$32-k,32+k$ after reflection, $k\ge0$. Its subset sums fill its entire
+integer interval, and $0\le k\le5$. In particular both core ranks lie between
+27 and 37. The assertion is conditional on membership in this root.
+\end{theorem}
+
+\section{Why the original test is a full interval test here}
+Let $D$ be the 73-element source. Work on either side $v$, with the other
+side $o$, and reflect so that the outer points on side $v$ are positive.
+Their magnitudes are $p_v<c_v'<b_v'<L_v$. Let $M_v$ and $S_v$ be the
+largest positive element of the oriented source and its total positive mass.
+In the original orientation the zero-hole assumption gives
+$\FS(D)=[-S_t,S_s]\cap\Z$.
+Write $\lambda_v=L_v-b_v'-c_v'-p_v$.
+
+In this root the ordinary centres $C5,V,U,H$ are retained on each side,
+and both leading shifts are integral (the $j\ge3$ leading-hit bound).
+The four centres are $\lambda_v-b_o'$, $\lambda_v+p_v$,
+$\lambda_v+c_v'$ and $\lambda_v+b_v'$.
+Thus $p_v,c_v',b_v',L_v$ are integers. A retained centre $Z$ satisfies
+$1-M_v\le Z\le S_v+M_o$. Applying the lower bound to $C5$ and the upper
+bound to $V$ gives
+\[
+ b_o'+p_v\le S_v+M_v+M_o-1,\qquad
+ b_o'\le S_v+M_o-2\le S_v+S_o-2 .
+\]
+All six smaller outer magnitudes therefore fit within the initial interval
+length $S_s+S_t+1$. If a full interval $[a,b]\cap\Z$ is available,
+adjoining an unused integer $x$ with $|x|\le b-a+1$ makes the union with
+its translate another full interval.
+After these six additions, $H_v=L_v-p_v-c_v'\le S_v+M_o$ gives
+$L_v\le S_v+M_o+p_v+c_v'$, at most the new interval length. This applies
+to both remaining points. Hence $\FS(A)=[-P_t,P_s]\cap\Z$, where $P_s,P_t$
+are the positive and negative masses of the whole set in absolute value.
+Consequently an actual set in this root satisfies the original inclusion
+exactly when $4A$ covers every integer in this interval.
+
+\section{A budget for actual two-sums on each side}
+For one orientation write the positive core in increasing order as
+$x_1,\ldots,x_r$. Write $R=x_r=r+\xi$ and
+$\tau=\sum_i(x_i-i)$. Its four appended positive source magnitudes are
+$R+a<R+b<R+c<M$. The number of positive source elements is $n=r+4$.
+Let $P^+$ denote the number of distinct positive integers in the oriented
+$D+D$. For a nonnegative integer $q$ charge all integers from 1 through
+$M+q$. A two-sum above this threshold must use two positive elements.
+If it uses $M$, its partner exceeds $q$. Otherwise it is one of the
+unordered pairs, repetitions allowed, from the core and the first three
+appended points. If $U_i\ge x_i$ and $W_{ij}\ge y_i+y_j-M$ are integer
+upper bounds for the relevant core coordinates and nonmaximum pairs, then
+\[
+ P^+-M-n\ \le\ q-r+\#\{i:U_i>q\}+\#\{(i,j):W_{ij}>q\}.                 \tag{1}
+\]
+The four source tails are all charged as potential partners of $M$.
+Different orientations may choose different thresholds.
+
+The deviations $x_i-i$ are nondecreasing. Thus one may take
+\[
+ U_i=i+\min\left(\xi,\left\lfloor\frac{\tau}{r-i+1}\right\rfloor,
+                 \left\lfloor\frac{\tau-\xi}{r-i}\right\rfloor\right)
+\]
+with the last term omitted at $i=r$. The verifier first substitutes proved
+upper bounds for the three numerators. For a pair of core elements it
+uses the smaller of $U_i+U_j-M$ and $2R-M-(r-i)-(r-j)$, separately bounding
+each expression from above. With a tail $y$ the corresponding bounds are
+$U_i+(y-M)$ and $(R+y-M)-(r-i)$. For two tails it bounds their sum minus
+$M$ directly.
+
+\section{Rank six}
+Let $K=|D+D|$. Since zero belongs to $D$, $K=1+P_s^++P_t^+$.
+The integer
+\[
+ H=K-M_s-M_t-73=(P_s^+-M_s-n_s)+(P_t^+-M_t-n_t)
+\]
+adds the two directed budgets, since $n_s+n_t=72$.
+The exact root inequalities first give $k<7$. For $k=6$ fix $k^2=36$.
+They then give $H\ge1$. The following bounds use (1); the second row
+includes the upper bound from the first row.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Domain & $q_s$ & $P_s^+-M_s-n_s$ upper & $q_t$ & $P_t^+-M_t-n_t$ upper & $H$ upper\\\midrule
+$k=6,\ H\ge1$ & 1 & 8 & 25 & 2 & 10\\
+$k=6,\ 1\le H\le10$ & 0 & 1 & 26 & 0 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+The only remaining integer value is $H=1$. On this domain the rational
+certificates give
+\[
+ M_s\ge234,\quad M_t\ge44,\quad R_t+c_t\le42,\quad
+ 2R_s+c_s+b_s\le190,\quad M_s\le2(R_s+c_s).
+\]
+Consider $T=M_s-43\ge191$. A pair containing $M_s$ would require $-43$.
+The opposite source jumps from at most 42 to at least 44 in magnitude.
+Among the other positive elements the largest is $u=R_s+c_s$ and the
+second largest is $v=R_s+b_s$. The pair $u+u$ gives at least $M_s>T$.
+Every other pair omitting $M_s$, including mixed pairs, is at most
+$u+v\le190$. Thus $T\notin D+D$. The positive-side interval charged in
+the second row contains $T$. Deducting it lowers the upper bound for $H$
+to zero, a contradiction.
+
+\paragraph{Exact arithmetic.}
+The standard-library verifier below unpacks the ancestor records and
+reconstructs the necessary system of the unrestricted root. It checks all
+75 linear certificates by integer multiplication and addition. To establish
+$f\le m$ for an integer-valued expression it proves $f<m+1$ over the
+rational relaxation. Equations may have signed multipliers and inequalities
+must have nonnegative multipliers. It then constructs the pair tables in
+(1) from the checked linear bounds. The data are in
+\path{data/upper80_rank_gap.json.gz}. Run from the repository root:
+\begin{verbatim}
+python -I -S -B verification/upper80/verify_rank_gap.py
+\end{verbatim}
+The possible ranks $k=0,\ldots,5$ and the structural applicability of the
+size-81 catalogue remain open. The established global range is
+$71\le N\le81$.
+\end{document}

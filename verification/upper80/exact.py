@@ -492,7 +492,7 @@ def inherited(record):
     return replay(parent,require_closed=False,return_state=True)
 
 
-def replay(record,require_closed=True,return_state=False):
+def replay(record,require_closed=True,return_state=False,*,return_system=False):
     # A nested branch/import must not replace its caller's endpoint planes
     # or geometry. In particular an ensuing endpoint_credit uses THIS
     # record's saved planes, not those of the most recently replayed child.
@@ -503,17 +503,17 @@ def replay(record,require_closed=True,return_state=False):
     saved={name:getattr(p,name) for name in names}
     geometry=dict(p.build.__dict__);model_geometry=dict(m.build.__dict__)
     p.USED_PLANES=set()
-    try:return _replay(record,require_closed,return_state)
+    try:return _replay(record,require_closed,return_state,return_system)
     finally:
         for name,value in saved.items():setattr(p,name,value)
         p.build.__dict__.clear();p.build.__dict__.update(geometry)
         m.build.__dict__.clear();m.build.__dict__.update(model_geometry)
 
 
-def _replay(record,require_closed=True,return_state=False):
+def _replay(record,require_closed=True,return_state=False,return_system=False):
     import parametric as p
     cache_key=None
-    if not require_closed and return_state:
+    if not require_closed and return_state and not return_system:
         import record_pool
         # Base row indices depend on dictionary insertion order (notably
         # limits). Reordered records must never share a verification cache.
@@ -1122,6 +1122,8 @@ def _replay(record,require_closed=True,return_state=False):
             m.need(kind=='final','Unknown proof step')
             check(step['certificate'],rows,eqs);closed=True
     m.need(closed if require_closed else not closed,'No terminal contradiction' if require_closed else 'Closed inherited premise')
+    if return_system:
+        return rows,eqs
     if return_state:
         state=dict(credit=e,low=low,high=high,covered=covered,covered_positive=covered_positive,fixed_pairs=sorted(fixed_pairs),coverage_probes={key:dict(excluded=sorted(value['excluded']),forced=value['forced']) for key,value in coverage_probes.items()},core_tail_excluded={side:sorted(values) for side,values in core_tail_excluded.items()},ordered_cover={side:dict(order=value['order'],excluded=sorted(value['excluded'])) for side,value in ordered_cover.items()},facts=facts,tail_low=tail_low,tail_counts=tail_counts,tail_pairs=tail_pairs,
                    constants=[(*edges[i],value) for i,value in constants.items()],

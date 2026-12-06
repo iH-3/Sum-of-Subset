@@ -9,7 +9,7 @@
     },
     {
       "path": "RESEARCH_STATUS.md",
-      "sha256": "5c096f918790f22a960315f2ec59ad9e4161c8c72e96d00b8ac4d337b887e3c8"
+      "sha256": "a451b24c98fd559312103d2e81b17fa4a67dc9f12328a7a21d50f205ceef1022"
     },
     {
       "path": "data/upper80_canonical_frontier_20261024.json.gz",
@@ -72,6 +72,10 @@
       "sha256": "d96a3ae719dbdc85ab67ec26086a61965d15d938dfb55b14f842a245eb819d12"
     },
     {
+      "path": "data/upper80_rank_gap.json.gz",
+      "sha256": "b3384a629a03b7f12761cb60eaf36150cd30821a0b4346f5e2402e3ef3b04fb5"
+    },
+    {
       "path": "data/upper80_refinements_20261024.json.gz",
       "sha256": "9343e1ec32c9b0013c6b3a2352084c5758643ddd5de6e83c49918570f14541c0"
     },
@@ -94,6 +98,14 @@
     {
       "path": "reports/upper80_high_kappa_units_20261025.md",
       "sha256": "ce7dce2cabb7e3ef3c0fa52bf809e456dd32340bdd24b01cd01823e22b11b3b9"
+    },
+    {
+      "path": "reports/upper80_last_root_rank_gap.pdf",
+      "sha256": "3c6e1538cdc12e191559039dd31265fc7131f3ad76b9704a86200041fbc82ff1"
+    },
+    {
+      "path": "reports/upper80_last_root_rank_gap.tex",
+      "sha256": "c2cc6d242367e406aa624c0fa3b09aea3935d6bac971d80b00ed997d140574e7"
     },
     {
       "path": "reports/upper80_physical_realization_20261025.md",
@@ -573,7 +585,7 @@
     },
     {
       "path": "verification/upper80/README.md",
-      "sha256": "35323424f4df5930505bbf77fa2958b98129932daf9cf3e0bbbc3933760c7ad4"
+      "sha256": "233d46c4aad3424d7f4f1447333c93f93a598edbef90736ea251d2cd8d154829"
     },
     {
       "path": "verification/upper80/averaged_source.py",
@@ -893,7 +905,7 @@
     },
     {
       "path": "verification/upper80/exact.py",
-      "sha256": "b4e2026e7a2d330c19482e22eb2eb5de9b57f2491a6e382c750f5d0a1fe9408a"
+      "sha256": "6b99fb343fc18cc28cd5aa478366d5fe66fc7bca799b485d1f393934d217f5d9"
     },
     {
       "path": "verification/upper80/fast_lp.py",
@@ -1054,6 +1066,10 @@
     {
       "path": "verification/upper80/verify_positive_refinements.py",
       "sha256": "15c745fa31a75b1b7310497418699cb863f6d3b163abb8e7a758d03879e5ea05"
+    },
+    {
+      "path": "verification/upper80/verify_rank_gap.py",
+      "sha256": "090f2a7df10165ffbac42d058b2502873ecb207b591ed4e7126d0787a5649333"
     },
     {
       "path": "verification/upper80/verify_refinements.py",

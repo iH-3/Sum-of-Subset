@@ -9,6 +9,8 @@
 
 ## 最后一根已有的证据
 
+对于唯一开放根，设两侧核心秩为 $32-k,32+k$。现在已严格排除全部 $k\ge6$ 的实际构型。剩余为 $k=0,1,2,3,4,5$。这个根上的子集和也已证明填满从负元素总和到正元素总和的整个整数区间。$k=6$ 的反证由 75 条有理线性证书和实际二项和计数组成。[证明 PDF](reports/upper80_last_root_rank_gap.pdf) · [证明源文件](reports/upper80_last_root_rank_gap.tex) · [独立验证入口](verification/upper80/verify_rank_gap.py)
+
 第一版物理模型的整数解满足全部 9,218 条约束。重建它对应的 81 元集合后，2,219 至 2,267 这 49 个整数都是子集和，却全部缺席于四项和集。下一版保存的最后一个可行点也漏掉了 3,166 至 3,185。前一段空缺还排除了同一组外点附近的一族零洞构型。两个更强模型的最终求解均超时，整个根仍然开放。[逐项反证和适用范围](reports/upper80_physical_realization_20261025.md#where-the-relaxation-loses-the-subset-sum-condition)
 
 在已归入主参数域的前提下，领先平移的凸包必须与目标区间相交。旧稿在 $j=2$ 时引用了缺失的分支证书。现在的直接证明在该分支推出同一参数同时满足 $X_v\ge8+w$ 与 $X_v\le5+w$，涵盖两个方向和两种洞数情形。[主参数域的凸包证明](verification/upper80/research_checkpoint.md#leading-hulls-in-the-size-81-main-domain)

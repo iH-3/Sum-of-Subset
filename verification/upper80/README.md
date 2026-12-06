@@ -16,6 +16,14 @@
 
 从仓库根目录运行 `python -I -S -B verification/check_status.py` 可从归档核对上述记录。逐条复核局部证书时，使用相应包的入口：[基础](replay_partial.py)、[扩展窗口](verify_extended_windows.py)、[12 支](verify_extreme_gap.py)、[正洞](verify_canonical_positive.py)、[极小值](verify_canonical_minimizer.py)。单独的 [check.py](check.py) 只检查辅助引理。
 
+## 最后一根的核心秩
+
+该根内两侧核心秩为 $32-k,32+k$。高于 6 的 $k$ 由整个根的线性约束排除。$k=6$ 的二项和计数逼出 $H=1$，但 $M_s-43$ 必定缺席于 $D+D$，使得 $H\le0$。只余 $k=0$ 至 $5$。从仓库根目录运行以下命令可从证明记录重建约束并重放这次排除，无需解包工作目录或安装求解器。[证明](../../reports/upper80_last_root_rank_gap.pdf)
+
+```sh
+python -I -S -B verification/upper80/verify_rank_gap.py
+```
+
 ## 恢复最后一根
 
 唯一开放的原始根是 `(4,142,0)`。两个归档互补。第一条命令恢复 10 月 24 日的 34 个断点、两份分支元数据、两份已有的诊断结果和续研清单，第二条恢复 10 月 25 日的数值模型输入、日志和诊断。命令均从仓库根目录运行，仅解包，输出按日期分开。
