@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.work/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+/research/*/replay.csv
+/research/*/cover
+/research/*/cover.exe

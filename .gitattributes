@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pdf -text
+*.csv -text whitespace=cr-at-eol
+/verify_windows.bat text eol=crlf
