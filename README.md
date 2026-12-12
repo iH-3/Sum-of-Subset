@@ -1,39 +1,34 @@
 # 子集和包含于四重和集
 
-设 $N$ 是满足 $\operatorname{FS}(A)\subseteq A+A+A+A$ 的有限实数集 $A$ 的最大基数。左边包括空集和 $0$，右边恰取四项，允许重复。
+给定有限实数集 $A$，记 $V(A)$ 为所有子集和组成的集合，包含空和 $0$。如果每个子集和都能写成四个 $A$ 中元素的和，允许重复，$A$ 最多可以有多少个元素？
 
-**仓库现有证明给出 $71\le N\le81$。精确值仍未知。** 下界由一个具体集合达到。上界的最后一步承接 $N\le82$，通过排除所有 82 元集合得到 $N\le81$。
+$$
+V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le81}.
+$$
 
-| 要查什么 | 从哪里读 |
+这里 $N$ 是最大基数。**精确值未知。** 已有 71 元构造。上界 81 由数学归约和有限证书共同支持。上界 80 仍有两个证明缺口。
+
+| 目的 | 入口 |
 | --- | --- |
-| 71 元构造 | [构造与区间覆盖证明，第 2 节](reports/research_report.pdf) · [3,349 个四项表示](data/construction71.json) |
-| 上界 81 的证明 | [最后一步 PDF](reports/upper81_complete_20261021.pdf) · [TeX](reports/upper81_complete_20261021.tex) · [前一步的上界 82](reports/upper82_complete_20261019.pdf) |
-| 上界 81 的计算依据 | [验证说明](verification/upper81/README.md) · [证书](data/upper81_certificates.json.gz) · [完整运行记录](results/2026-10-21/upper81/README.md) |
-| 尝试推进到 80 | [尚缺的数学论证及对应文件](RESEARCH_STATUS.md) · [大小 81 的有限模型和断点](verification/upper80/README.md) |
+| 读证明 | [从 71 元例到上界 81](proofs/README.md) · [上界正文 PDF](baseline/reports/upper81_complete_20261021.pdf) · [审查与勘误](proofs/audit.md) |
+| 继续研究 | [大小 81 的两个缺口和开放根](RESEARCH_STATUS.md) · [两个长数列特例](research/README.md) |
+| 核验结果 | [验证命令与输出含义](VERIFY.md) · [有限证书](baseline/data/upper81_certificates.json.gz) · [上界回执](baseline/results/2026-10-21/upper81/README.md) |
 
-构造为 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。它的子集和恰好遍历 $-1674$ 至 $1674$ 的所有整数，每个都有四项表示。
+## 一个达到 71 的集合
 
-## 如何核验
+取 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。它的子集和恰好是从 $-1674$ 到 $1674$ 的全部整数。[构造证书](baseline/data/construction71.json)给出这 3,349 个整数各自的四项表示。
 
-从仓库根目录使用 Python 3.10 或更高版本。以下入口只依赖标准库。
-
-**日常核对。** 下列命令实际检查 71 元构造的每个表示，核对上界 81 的源文件和历史运行摘要，再按根编号从上界 80 的研究记录重建未闭合清单。它复用已有回执，无需运行搜索。
+在仓库根目录运行以下命令，需要 Python 3.10 或更新版本，日常核验只用标准库。
 
 ```sh
-python -I -S -B verification/check_status.py
+python verify.py
 ```
 
-**独立重放上界 81 的有限证书。** 需要重新检查每条反证时，运行完整入口。主结果写入指定文件，各阶段的明细写入同目录。历史普通模式运行约用 21 分钟，结束标记为 `PASS_COMPLETE_FINITE_REPLAY`。任意实数集到有限系统的归约见证明正文。
+这会逐个核对表示、比对上界 81 的来源和历史回执，再列出大小 81 的未闭合根。输出中 `fresh_upper_bound_arithmetic_replay` 为 `false`。要重放所有有限反证，请显式运行 `python verify.py replay upper81`。
 
-```sh
-python -I -S -B verification/upper81/check.py --output .work/upper81.json
-```
+## 目录约定
 
-Windows 也可双击 [run_windows.bat](verification/upper81/run_windows.bat)。单独核对构造或检验自己给定的整数、有理数集合，可运行以下命令。
-
-```sh
-python verification/check_set.py --certificate data/construction71.json
-python verification/check_set.py --elements -1 0 1
-```
-
-按阶段保留的[证明稿](reports/)、[验证程序](verification/)和[计算记录](results/)均可逐项查阅。早期界、勘误和各阶段命令见[整理前的完整索引](https://github.com/iH-3/Sum-of-Subset/blob/0620c0edc2b776556ea27297c29d99e927cb200a/README.md)。
+- [proofs/](proofs/) 串联证明依赖、勘误和补充检查。
+- [research/](research/) 按研究问题组织独立文稿、验证器和原始计数。特例不改变一般上界。
+- [baseline/](baseline/) 完整保留[原提交 df85115](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1)的目录结构和文件内容，包括历史实验和 26 个旧版 Windows 入口。旧相对路径统一加 `baseline/`，或进入该目录再照原文运行。证书清单使用原相对路径和字节哈希。
+- [tests/](tests/) 检查新入口、数据完整性和失败分支。可在根目录运行 `python verify.py test`。

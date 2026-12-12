@@ -1,0 +1,42 @@
+# 证明与依赖
+
+[首页](../README.md) · [证明审查](audit.md) · [核验命令](../VERIFY.md) · [大小 81 的开放问题](../RESEARCH_STATUS.md)
+
+## 71 元下界
+
+令 $C=[-31,31]\cap\mathbb Z$，$B=C\cup\{\pm93,\pm155,\pm217\}$，$A=B\cup\{\pm713\}$。正元素的和为 $496+93+155+217+713=1674$。从 1 开始，每个新正数不超过此前的和加一，故正侧子集和连续，负侧由对称性得到。
+
+在四项和一侧，$2C$ 和六个 $C$ 的平移使 $2B$ 覆盖半径 248 的整数区间。逐次加 $0,\pm217$，得到 $3B$ 和 $4B$ 分别覆盖半径 465 和 682 的整数区间。于是下列三段覆盖全部非负目标，负侧同理。
+
+| 四项的来源 | 保证覆盖的整数 |
+| --- | --- |
+| $4B$ | $[0,682]$ |
+| $713+3B$ | $[248,1178]$ |
+| $1426+2B$ | $[1178,1674]$ |
+
+[原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
+
+## 上界 81 需要哪些结论
+
+实数解可用保持严格次序的有理解替代，再清除分母。这个步骤只保证存在同基数的整数解。任意删除一个元素可能同时删掉必要的加数，因此仅排除大小 82 并不足以单独给出上界 81。最后一步必须承接 $N\le82$。
+
+| 阅读顺序 | 数学任务 | 依据 |
+| --- | --- | --- |
+| 1 | 搭建四极值覆盖、剥离及整数化。单用初等论证可达 122 | [总体报告](../baseline/reports/research_report.tex) · [方法说明](../baseline/reports/proof_method_20261016.pdf) |
+| 2 | 从初期界经 115、103、100 和逐级估计到 88 | [早期推导](../baseline/reports/upper86_complete_20261005.tex) · [103](../baseline/reports/upper103_from115_20261014.tex) · [100](../baseline/reports/upper100_from103_20261016.tex) · [89](../baseline/reports/upper89_from90_20261018.tex) · [88 补充](../baseline/reports/upper88_leading_overlap_20261018.tex) |
+| 3 | 采用修订后的中间结论，处理分支和端点 | [87](../baseline/reports/upper87_adoption_20261019.tex) · [86](../baseline/reports/upper86_adoption_20261019.tex) · [85](../baseline/reports/upper85_adoption_20261019.tex) · [84](../baseline/reports/upper84_adoption_20261019.tex) · [83](../baseline/reports/upper83_complete_20261019.tex) |
+| 4 | 排除大小 83，得到 82 | [正文 PDF](../baseline/reports/upper82_complete_20261019.pdf) · [证明及勘误背景](../baseline/verification/upper82_global/proof.md) · [回执](../baseline/results/2026-10-19/upper82/README.md) |
+| 5 | 排除大小 82，得到 81 | [正文 PDF](../baseline/reports/upper81_complete_20261021.pdf) · [TeX](../baseline/reports/upper81_complete_20261021.tex) · [修订清单](../baseline/verification/upper81/repairs/repair_manifest.json) · [验证说明](../baseline/verification/upper81/README.md) |
+
+中间阶段这里只列阅读节点。全量输入以 [81 的来源清单](../baseline/data/upper81_sources.json)和 [82 的来源清单](../baseline/data/upper82_global_sources.json)为准。使用早期长稿时须检查后续采用稿和勘误。
+
+## 读旧稿时请先核对
+
+| 位置 | 修正或限制 |
+| --- | --- |
+| [总体报告第 156 行](../baseline/reports/research_report.tex#L156) | 原剩余类 $C$ 中的元素须在平移后的 $C+\alpha$ 中比较。 |
+| [82 稿第 261 行](../baseline/reports/upper82_complete_20261019.tex#L261) | 等式中的常数为 $290+624-1123=-209$。原来的 $-171$ 只给出较松的上界。[81 稿已有勘误](../baseline/reports/upper81_complete_20261021.tex#L519)。 |
+| [小秩算术第 96 行](../baseline/verification/upper80/structure_arithmetic.py#L96) | 秩 8 须计入负缺陷，核对 $70-(-8)-51=27<36$。只测 $19<36$ 不足。 |
+| [秩 5 的松弛见证](../baseline/data/upper80_rank_gap.json.gz) | 实际 $\lvert D+D\rvert=306$，模型填 326。该点不能实现，尚不能消去整个秩 5。 |
+
+上表部分算术由 [check_errata.py](check_errata.py) 独立复核，已接入 `python verify.py check`。对归约条件和实际覆盖的检查过程见[详细审查](audit.md)。原文、历史程序及其哈希保持不变。
