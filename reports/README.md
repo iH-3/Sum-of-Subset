@@ -2,11 +2,17 @@
 
 [项目首页](../README.md) · [证明与依赖](../proofs/README.md) · [当前问题](../RESEARCH_STATUS.md) · [核验方法](../VERIFY.md)
 
-## 2026 年 12 月 14 日 · 子集和包含于四重和集
+## 2026 年 12 月 14 日 · 上界降至 73
+
+[后续证明（PDF，5 页）](../proofs/upper73/proof.pdf) · [源码](../proofs/upper73/proof.tex) · [验证材料](../proofs/upper73/README.md)
+
+中期报告留下的三种 74 元排列均已排除。新的范围为 $71\le N\le73$。运行 `python verify.py upper73` 可复核七个分支的整数反证。
+
+## 2026 年 12 月 14 日 · 上界为 74 时的中期报告
 
 **[阅读中期报告（PDF，6 页）](2026-12-14/interim.pdf)** · [XeLaTeX 源码](2026-12-14/interim.tex) · [所据版本 3119cbc](https://github.com/iH-3/Sum-of-Subset/tree/3119cbcdf84f7029a23c1836a8e01148cf60452d)
 
-报告给出 $71\le N\le74$ 的证明概要。先读第 1 页可以直接核对下界。审查上界时，第 2 页表格中的链接通向各级原稿。第 4、5 页的必要条件仍待判定能否同时实现。
+报告给出 $71\le N\le74$ 的证明概要。先读第 1 页可以直接核对下界。审查上界时，第 2 页表格中的链接通向各级原稿。第 4、5 页记录了当时对 74 元的必要条件。
 
 | 页 | 问题 | 详细材料 |
 | ---: | --- | --- |
@@ -15,7 +21,7 @@
 | 3 | 75 元第一支的首个截点为什么至多留下 18 项？ | [前稿的位置分类](../proofs/upper75/frontier.json) · [三个反证](../proofs/upper74/size75.json) |
 | 4 | 如何由 962 种排列得到三种未决排列？ | [核验程序](../proofs/upper74/check.py) · [逐行统计](../proofs/upper74/result.txt) |
 | 5 | 质量界强制哪些整数存在？核心数如何按正负项数拆分？ | [分拆枚举器](../proofs/upper74/cores74.py) · [独立计数测试](../tests/test_interim_20261214.py) |
-| 6 | 补回十六个点后怎样检查完整覆盖？ | [漏掉中段的例子](../research/lattice/proof.pdf) · [待办顺序](../RESEARCH_STATUS.md) |
+| 6 | 补回十六个点后怎样检查完整覆盖？ | [漏掉中段的例子](../research/lattice/proof.pdf) · [后续排除](../proofs/upper73/README.md) |
 
 **复核范围**　报告正文中的 48 项测试对应证明版本 `3119cbc`。[报告提交 260c6e6](https://github.com/iH-3/Sum-of-Subset/commit/260c6e6cdff926d313fe9004f5ce47eb96475de7)又加入三项独立核对，合计 51 项。仓库根目录执行 `python verify.py upper74` 复算从上界 75 到 74 的新增算术，执行 `python verify.py test` 另可检查本报告的表格。历史长重放的范围见[验证手册](../VERIFY.md)。
 
