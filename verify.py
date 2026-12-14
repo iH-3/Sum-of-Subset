@@ -24,10 +24,10 @@ def run_script(script, *args, cwd=BASE, local_imports=False):
     )
 
 
-def capture(script, local_imports=False):
+def capture(script, local_imports=False, args=()):
     flags = ["-E", "-s"] if local_imports else ["-I"]
     return subprocess.check_output(
-        [sys.executable, *flags, "-S", "-B", "-X", "utf8", str(script)],
+        [sys.executable, *flags, "-S", "-B", "-X", "utf8", str(script), *args],
         cwd=script.parent, encoding="utf-8",
     )
 
@@ -38,7 +38,16 @@ def status():
     if current["inherited_digest"] != old["archived_upper81"]["finite_digest"]:
         raise ValueError("Different inherited finite proof")
     print(json.dumps({
-        "written_bounds": [71, 72],
+        "written_bounds": [71, 71],
+        "upper71": {
+            "proof": "proofs/upper71/proof.pdf",
+            "new_step": "python verify.py upper71",
+            "sizes_excluded": [72],
+            "size72_rank_cases_closed": 4,
+            "size72_remaining": 0,
+            "terminal_gap_cases": 3,
+            "new_step_replayed_in_status": False,
+        },
         "size72": {
             "proof": "proofs/size72/proof.pdf",
             "new_step": "python verify.py size72",
@@ -149,6 +158,20 @@ def upper79():
     certified_step(ROOT / "proofs/upper79")
 
 
+def upper71(with_parent=False):
+    folder = ROOT / "proofs/upper71"
+    if not with_parent:
+        certified_step(folder)
+        return
+    # Replay the parent just once, passing the row systems directly to the finish.
+    actual = capture(folder / "check.py", local_imports=True, args=("--with-size72",))
+    expected = "".join((p / "result.txt").read_text(encoding="utf-8")
+                       for p in (ROOT / "proofs/size72", folder))
+    if actual != expected:
+        raise ValueError("Changed results in size72 or upper71")
+    print(actual, end="", flush=True)
+
+
 def size72():
     certified_step(ROOT / "proofs/size72")
 
@@ -188,6 +211,11 @@ def check_set(values):
 
 
 def replay(target):
+    if target == "upper71":
+        replay("upper72")
+        upper71(with_parent=True)
+        print("PASS_UPPER71_FULL", flush=True)
+        return
     if target == "size72":
         replay("upper72")
         size72()
@@ -262,6 +290,7 @@ def main(argv):
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
         ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
+        ("upper71", "Exclude all four size-72 cases and check the final two gaps"),
         ("size72", "Reduce size 72 to four rank cases with a full interval of subset sums"),
         ("upper72", "Close all six size-73 rank cases and exhaust the common integer box"),
         ("size73", "Reduce size 73 to six cases and exclude all origin-symmetric sets of size 73"),
@@ -280,7 +309,7 @@ def main(argv):
         commands.add_parser(key, help=help_text)
     commands.add_parser("set", help="Test a set of distinct rationals").add_argument("values", nargs="+")
     long = commands.add_parser("replay", help="Opt in to a full, potentially long replay")
-    long.add_argument("target", choices=(*MODES, "size72", "upper72", "size73", "upper73", "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
+    long.add_argument("target", choices=(*MODES, "upper71", "size72", "upper72", "size73", "upper73", "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
     args = parser.parse_args(argv)
     if args.action in (None, "status", "check"):
         status()
@@ -304,8 +333,10 @@ def main(argv):
         size73()
     if args.action in ("check", "upper72"):
         upper72()
-    if args.action in ("check", "size72"):
+    if args.action == "size72":
         size72()
+    if args.action in ("check", "upper71"):
+        upper71(with_parent=args.action == "check")
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

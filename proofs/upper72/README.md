@@ -2,7 +2,7 @@
 
 [六页证明](proof.pdf) · [XeLaTeX 源码](proof.tex) · [复算表](result.txt) · [前稿的六个分支](../size73/README.md) · [验证手册](../../VERIFY.md)
 
-**73 元可行集不存在。** 本步承接[上界 73](../upper73/proof.pdf)和[前稿定理二](../size73/proof.pdf)。两侧可以有不同的元素和间距。结合[下界构造](../README.md)，一般问题只剩 72 元这一种基数。
+**73 元可行集不存在。** 本步承接[上界 73](../upper73/proof.pdf)和[前稿定理二](../size73/proof.pdf)。两侧可以有不同的元素和间距。结合[下界构造](../README.md)，本步把问题缩减到 72 元。之后的[四支归约](../size72/README.md)和[最终排除](../upper71/README.md)给出 $N=71$。
 
 ## 从哪里开始核验
 

@@ -1,0 +1,277 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={子集和包含于四重和集的最大基数 71},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 最大基数 71}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 9}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.42}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/3555090ed45e6cc120af5591cf3b5591b053fee7/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{子集和包含于四重和集的最大基数}
+对有限实数集 $A$，记
+\[
+ \Sigma(A)=\left\{\sum_{a\in X}a:X\subseteq A\right\},\qquad
+ 4A=\{a_1+a_2+a_3+a_4:a_i\in A\}.
+\]
+左边包含空和 $0$，右边允许重复。称满足 $\Sigma(A)\subseteq4A$ 的集为可行集。
+
+\note{\accentword{定理}\quad 有限实数可行集的最大基数为 $\boxed{71}$。每个达到最大基数的集合都含有零。}
+
+\sub{达到 71 的构造}
+下文取整数区间时均包含所有整数。令
+\[
+ C=[-31,31]\cap\ZZ,\qquad B=C\cup\{\pm93,\pm155,\pm217\},\qquad
+ A=B\cup\{\pm713\}.
+\]
+此集有 $63+6+2=71$ 个元素，正项和为 $496+93+155+217+713=1674$。子集和都在 $[-1674,1674]$ 内。$2C$ 覆盖 $[-62,62]$，再加上 $C$ 分别平移 $\pm93,\pm155,\pm217$ 所得的六段，$2B$ 覆盖 $[-248,248]$。每次再加 $0,\pm217$，得到 $3B,4B$ 分别覆盖半径为 465 和 682 的区间。因此
+\[
+\begin{array}{rcl}
+ 4B&\supseteq&[0,682]\cap\ZZ,\\
+ 713+3B&\supseteq&[248,1178]\cap\ZZ,\\
+ 1426+2B&\supseteq&[1178,1674]\cap\ZZ .
+\end{array}
+\]
+负半段由对称性覆盖，故此集可行。
+
+\sub{上界的证明路线}
+已有\old{proofs/upper72/proof.pdf}{《一般上界 72》}排除所有更大基数。\old{proofs/size72/proof.pdf}{《七十二元解的符号分布与子集和》}（下称前稿）把假想的 72 元解归入四支。本文证明这四支均不可能。第 3 至 5 页建立新的必要不等式并用整数证书缩小范围。第 6 至 7 页用相邻两段的覆盖给出矛盾。第 8 页列出计算的核对方法。第 9 页另给出包含 $B$ 的所有极值集。上界为计算机辅助证明。
+\newpage
+\titleline{02}{四个分支的共同条件}
+反设可行集 $A$ 有 72 个元素。由已知上界，$A$ 含零，否则加入零仍可行。用前稿的共同正单位归一化，以下 $A\subset\ZZ$。记 $A_s=A,A_t=-A$，$o$ 指 $v$ 的另一侧。两端各删四点得 $D_v$，再各删四点得 $E_v$。两者都含零，大小分别为 64 和 56。前稿还证明 $\Sigma(E_v),\Sigma(D_v),\Sigma(A_v)$ 各自从负项和到正项和没有缺口。
+
+\sub{记号与端点}
+$A_v$ 的正端与 $D_v$ 的前五大点依次为
+\[
+ L_v>c_v>b_v>a_v>M_v>N_v>B_v>A'_v>R_v=\max E_v .
+\]
+$E_v$ 的正项数记作 $r_v$，$D_v$ 的正项和记作 $S_v$。置
+\[
+ \begin{aligned}
+ X_v&=a_v-M_v,& g_v&=b_v-a_v,& h_v&=c_v-b_v,\\
+ \lambda_v&=L_v-a_v-b_v-c_v,& U_v&=S_v-\lambda_v,&
+ \kappa_v&=L_o-2c_o .
+ \end{aligned}
+\]
+于是 $A_v$ 的正项和为 $2L_v+U_v$。前稿第 6 页逐支验证
+\[
+ \begin{gathered}
+ c_v<\kappa_v,\qquad 0\le U_v<L_v-c_o,\qquad 2c_v+M_v\le L_v,\\
+ \kappa_v+h_o-R_o-1<\min(2L_o-4c_o,L_v-c_o).
+ \end{gathered} \tag{1}
+\]
+
+\sub{前稿用作输入的四支}
+$P$ 为前稿两侧保留的普通平移数。码与位置的定义见前稿第 4 至 7 页。为避免选错方向，保留两种异码情形。
+\begin{center}\small
+\begin{tabular}{cccrrr}\toprule
+$P$&排列&$(r_s,r_t)$&$M_s$&$M_t$&$\tau$ 上限\\\midrule
+12&3300/3300&$(27,28)$&33 至 120&32 至 111&36\\
+13&3300/3301&$(27,28)$&33 至 121&32 至 117&39\\
+13&3300/3301&$(28,27)$&32 至 112&33 至 124&39\\
+14&3301/3301&$(27,28)$&31 至 136&32 至 129&49\\\bottomrule
+\end{tabular}
+\end{center}
+这里 $\tau=\sum_{x\in E_s}|x|-784$。核验时从前稿重建每支的全部必要不等式，包括与分配数有关的行。单独使用上表的范围不足以推出本稿的数值结果。
+\newpage
+\titleline{03}{同一整数受到两端的限制}
+首先在两侧证明
+\[
+ L_v\ge3c_v . \tag{2}
+\]
+除 $P=14$ 的 $s$ 侧外，均由已有不等式直接推出。该侧暂设 $L_s+1\le3c_s$，用前稿第 6 页仍保留三项和例外的规则补两行即矛盾。下文才开始使用 (2)。
+
+\sub{本侧必须表示的数}
+令 $C_v=A_v\setminus\{L_v,-L_o\}$。对 $M_v<x\le U_v$，数 $2L_v+x$ 必属于 $4A_v$。至多用一次 $L_v$ 时，四项和至多 $L_v+3c_v\le 2L_v$。四次必过大。三次时余项 $x-L_v<-c_o$，只能为 $-L_o$。用两次时余项若含 $-L_o$ 就不可能有和 $x>M_v$。故
+\[
+ x\in (C_v+C_v)\cup\{L_v-L_o\}. \tag{3}
+\]
+对于 $x>M_v$，右边可用 $D_v+D_v$、三个平移 $z+D_v$（$z=a_v,b_v,c_v$）和 16 个固定标签覆盖。固定标签为极点差 $L_v-L_o$、本侧三点的六个可重复二和以及本侧与对侧三点的九个差。
+
+\sub{对侧的同一个参数}
+从 $M_o,N_o,B_o,A'_o,R_o$ 中选 $Y$，置
+\[
+ T_3=\kappa_v-Y-1,\qquad T_4=\kappa_v+h_o-Y-1 .
+\]
+对 $M_v<x\le T_3$ 或 $M_v<x\le T_4$，由 (1) 有 $4c_o<2L_o-x<2L_o$。由于 $U_o\ge0$，这个数不超过 $A_o$ 的正项和，因而也是必需的子集和。至少要用一次 $L_o$。用三次时第四项为 $-L_o-x$，只能是 $-L_v$，于是 $x=L_v-L_o$。用两次时余项不能含 $-L_v$，否则 $x\ge L_v-c_o$，故 $x\in C_v+C_v$。
+
+恰用一次时，另三项 $c_o\ge y_1\ge y_2\ge y_3$ 的和为 $L_o-x$。这些表示会引入下页的附加来源。
+\note{若 $x\le U_v$，本侧的 (3) 已是必要条件。对侧引入的任何附加来源都只须在 $x>U_v$ 时计入。两端的四项表示可以完全不同。}
+\newpage
+\titleline{04}{在两个截点之间计数}
+上端为 $T_3$ 时，$y_1+y_2+y_3>2c_o+Y$，所以 $y_3>Y$。从
+\[
+ \{c_o,b_o,a_o\}\cup\{u\in D_o:u>Y\}
+\]
+列全部可重复无序三元组，每组给附加值 $L_o-y_1-y_2-y_3$。上端为 $T_4$ 时，三项和大于 $c_o+b_o+Y$，除非前两项均为 $c_o$，仍有 $y_3>Y$。若前两项均为 $c_o$，则 $x=\kappa_v-y_3$。把第三项在 $D_o$ 的情形改为平移 $\kappa_v+D_v$，从清单删去相应三元组。第三项为负外点时补列 $\kappa_v+z$，$z=a_v,b_v,c_v,L_v$。
+
+\sub{选择区间}
+中心依次为 $z_1=a_v,z_2=b_v,z_3=c_v$，在 $T_4$ 时再有 $z_4=\kappa_v$。设共 $n$ 个。选 $0\le i\le j\le n$，考察 $(l,H]$。下称某侧尾点为其 $M,N,B,A'$。另选两侧前五大点 $Y_v,Y_o'$。
+
+\accentword{左端。} 取 $z_0=M_v$，通常 $l=z_i+Y_v$。超过 $l$ 的二和两项都大于 $Y_v$，前 $i$ 个平移也只须列加上大于 $Y_v$ 的点。还可取 $l=z_i$（$i>0$），须验 $M_v+R_v\le l$，且 $i>1$ 时验 $z_{i-1}+R_v\le l$。这时二和及更早的平移改用全部尾点，第 $i$ 个平移按 $r_v+4$ 个正项计。
+
+\accentword{右端。} $j=n$ 时取选定的上端 $U_v,T_3,T_4$。否则取 $H=z_{j+1}-Y'_o-1$ 或 $z_{j+1}-1$，验 $H$ 不超过选定上端。前者对后续平移只列减去大于 $Y'_o$ 的点。后者计 $r_o+4$，若还有下一个中心须验 $z_{j+2}\ge z_{j+1}+R_o$，其余平移列减去对侧尾点。
+
+\accentword{中间。} 每个 $i<k\le j$ 的平移计 56 并列两侧八个尾点。记直接计入的容量为 $B$，清单为 $\mathcal L$。可剔除 $x\le l$ 或 $x>H$ 的项。对附加值及第四平移列出的尾点，另可剔除 $x\le U_v$ 的项。共剔除 $e$ 项后
+\[
+ H-l-B\le |\mathcal L|-e . \tag{4}
+\]
+重复值分开计只会放宽上界，$H\le l$ 时不等式自动成立。
+\newpage
+\titleline{05}{整数证书将四支缩至三种范围}
+每行写作 $q\le0$，其中 $q$ 是整系数仿射式，变量均为非负整数。若若干行以正整数权重相加，所得变量系数非负而常数为正，即为反证。要证 $q\le0$，可直接验符号，或临时加入 $1-q\le0$ 再反证。每个端点前提及每个被剔除的标签都先核验，再加入式 (4)。条件不同的子支不互借行。
+
+\sub{分支覆盖}
+先在每支加共用行。$(P,r_s)=(12,27),(13,27)$ 时，另验 $M_t>M_s$ 矛盾。$(13,28)$ 直接证明 $M_t>M_s$，$(14,27)$ 直接证明 $M_s\ge M_t$。把较大幅度按
+\[
+ \le35,\quad[36,43],\ [44,51],\ \ldots,\ [92,99],\quad \ge100
+\]
+分为十组。同值归入 $s$ 较大的一侧。四个需要再分的组见下表，较小幅度均按 $\le33,[34,35],[36,37],[38,39],\ge40$ 分成五组。
+\begin{center}\small
+\begin{tabular}{cccrrrr}\toprule
+$P$&$r_s$&再分的较大幅度&共用行&式 (4) 总数&反证叶&余下\\\midrule
+12&27&36 至 43，44 至 51&210&837&17&2\\
+13&27&44 至 51&258&774&14&1\\
+13&28&44 至 51&298&602&14&0\\
+14&27&无&305&560&10&0\\\bottomrule
+\end{tabular}
+\end{center}
+总数含共用行。反证叶包括两支的反向情况，另有第 3 页证明 (2) 的预备反证。证书将余下三支分别送入下页的同一个引理。
+
+\sub{怎样复核第一行}
+取 $P=12$ 的第一条共用行，方向 $s$，上端 $H=\kappa_s-N_t-1$。取 $l=b_s$，验 $M_s+R_s\le b_s,\ a_s+R_s\le b_s$。计入容量 $31+56=87$。清单有固定值 16 个，三元组 20 个，尾点二和 10 个，$a_s,c_s$ 两平移的尾点分别 4 和 8 个。58 项中剔除 40 项，含四个用 $x\le U_s$ 剔除的附加值。于是 $H-b_s\le87+18=105$。
+\newpage
+\titleline{06}{只看相邻的两个开区间}
+余下三支均有 $(r_s,r_t)=(27,28)$。把 $D_s$ 的正项记为集合 $J$，负项的绝对值记为集合 $T$。于是
+\[
+ |J|=31,\quad |T|=32,\quad m=\max J=M_s,\quad n=\max T=M_t .
+\]
+本页起无下标的 $a,b,c,g,h$ 取自 $t$ 侧。因此 $g=b-a,\ h=c-b$。三支的分组与额外条件如下。
+\begin{center}\small
+\begin{tabular}{cccl}\toprule
+$P$&$m$ 分组&$n$ 分组&额外条件\\\midrule
+12&36 至 43&$\le33$&$a-n\ge64$\\
+12&44 至 51&$\le33$&$a-n\ge64$\\
+13&44 至 51&34 至 35&$g\ge64$\\\bottomrule
+\end{tabular}
+\end{center}
+由第 5 页的整数证书，三支逐一满足
+\[
+\begin{gathered}
+ 41\le m\le51,\quad 32\le n\le35,\quad
+ \sum_{y\in T\setminus\{n\}}y\le496+\min(9,m-34),\\
+ a_s\ge109,\quad b_s\ge173,\quad L_t-L_s\le96,\\
+ a\ge96,\quad 160\le b\le164,\quad c\le229,\quad c\le U_t,\\
+ 60\le g\le65,\qquad 64\le h\le65 .
+\end{gathered} \tag{5}
+\]
+若 $T$ 缺少 $1\le j\le31$，去掉最大项的 31 个数之和至少为 $(1+\cdots+32)-j=496+32-j$。故 $T$ 包含 $1$ 至 $21$ 及 $1$ 至 $65-m$ 的全部整数。
+
+\sub{将式 (3) 限制到两段}
+$D_t+D_t$ 的上端 $2n<a$。在 $(a,b)$ 中，三个平移能给 $a+T$ 和 $b-J$，而 $c-m>b$。在 $(b,c)$ 中，它们能给 $b+T$ 和 $c-J$，而 $a+n<b$。本侧两两和只有 $2a$ 可能落入这两段，且 $b<2a<c$。极点差不超过 $a$。九个差中只有 $c-a_s$ 可能大于 $a$，且 $c-a_s-a=g+h-a_s\le21$。若它在段内，已由 $a+T$ 覆盖。因此必须同时有
+\[
+ \{1,\ldots,g-1\}\subseteq T\cup(g-J),\qquad
+ \{1,\ldots,h-1\}\subseteq T\cup(h-J)\cup\{a-g\}. \tag{6}
+\]
+\newpage
+\titleline{07}{两段覆盖互相矛盾}
+\sub{第一段最多 62 点，第二段最多 63 点}
+由 (5)，$g-m,h-m$ 都在 $[1,65-m]$ 内，故属于 $T$。另一方面 $m\in J$，所以
+\[
+ g-m\in T\cap(g-J),\qquad h-m\in T\cap(h-J).
+\]
+两个并集 $T\cup(g-J)$ 和 $T\cup(h-J)$ 的大小均至多 $32+31-1=62$。由 (6)，第一段给出 $g\le63$，第二段给出 $h\le64$。结合 $h\ge64$，得 $h=64$。同时 $P=13$ 的一支因要求 $g\ge64$ 而排除。
+
+\sub{第二段必须取等}
+第二段恰有 63 点，要靠至多 62 点和单点 $e=a-g$ 填满。因此
+\[
+ T\cap(64-J)=\{64-m\},\qquad e\notin T\cup(64-J). \tag{7}
+\]
+由此 $64-e\notin J$。注意 $1\le a-64<g$，并且
+\[
+ g-(a-64)=64-e .
+\]
+所以第一段的 $a-64$ 不可能来自 $g-J$，只能属于 $T$。两支 $P=12$ 都要求 $a-n\ge64$，故 $n\le a-64\le n$。于是
+\[
+ a=n+64\le97,\qquad b=a+g\le97+63=160 .
+\]
+由 $b\ge160$ 只能处处取等，得到 $a=97,\ b=160,\ g=63,\ n=33$。
+
+\sub{唯一缺失的位置}
+$T$ 有 32 项，最大项为 33，故恰缺一个 $j\in\{1,\ldots,32\}$，且 $j+1\in T$。第一段要求 $63-j\in J$。这使得
+\[
+ j+1=64-(63-j)\in T\cap(64-J).
+\]
+由 (7) 得 $j+1=64-m$，亦即 $j=63-m=g-m$。但本页第一步已知 $g-m\in T$，矛盾。
+
+\note{故 72 元可行集不存在。由已知上界及第 1 页的构造，最大基数恰为 71。若有不含零的 71 元可行集，添零保持可行而得到 72 元集，故每个极值集都含零。\hfill$\square$}
+\newpage
+\titleline{08}{核验范围与复算方法}
+在仓库根目录用 Python 3.10 或更新版本运行 \texttt{python verify.py upper71}。程序重建前稿的四个分支，读取 \texttt{proofs/upper71/} 下的四份压缩整数证书，核对式 (1) 的前提、式 (2) 的归约、各次截取、端点与全部反证。下表按上端列出式 (4) 的使用次数。末列为按 $x\le U_v$ 剔除附加标签的次数，同一数值在不同截取中分别计数。
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+$P$&$r_s$&预备行&$U_v$&$T_3$&$T_4$&重叠剔除\\\midrule
+12&27&0&452&298&87&1853\\
+13&27&0&381&301&92&1746\\
+13&28&0&299&247&56&1443\\
+14&27&2&247&218&95&1387\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{第 7 页的独立复算}
+可直接枚举 (5) 中的 $T$。去掉最大项后元素和不超过 505 的有 94 种，配上满足另一求和上界的 $m$ 得 982 组。依次枚举 $b,g,h$，令 $a=b-g$，并检查 $a\ge96$。当 $g<64$ 时另需 $n\le33,\ a-n\ge64$。合计 $22\,396$ 组。第一段迫使 $J$ 包含
+\[
+ \{m\}\cup\{g-x:1\le x<g,\ x\notin T\}.
+\]
+这些数不超过 $m$ 且个数至多 31 的有 4720 组。再加入第二段迫使出现的 $h-x$（$1\le x<h,\ x\notin T,\ x\ne a-g$），没有一组能同时满足两项限制。此项只复核手算反证。
+
+\sub{上界所用的前置结果}
+本稿依赖\old{proofs/upper72/proof.pdf}{上界 72}、\old{proofs/size72/proof.pdf}{前稿}及其\old{proofs/README.md}{前置证明}。不能由单独排除 72 元推断更大的集合也不可行。运行 \texttt{python verify.py check} 可同时核对构造、结构算术、上界 79 以来的新增计算和旧回执。运行 \texttt{python verify.py replay upper71} 可另行重放更早的有限计算。上述程序使用整数证书核对有限步骤，几何与计数归约见各篇正文。
+\newpage
+\titleline{09}{固定中间 69 点的全部极值集}
+\newcommand{\deps}{\{713,714\}}
+\note{设 $B$ 如第 1 页。对含 $B$ 的 71 元实数集 $A$，可行的充要条件为
+\[
+ A=B\cup\{p,-q\},\qquad p,q\in\deps .
+\]
+两端可独立选择，故存在不对称的极值集。}
+
+$B$ 的子集和填满 $[-961,961]\cap\ZZ$。这是因为从 $1$ 开始依次加入正项时，每项都不超过此前的和加一。若两端如上，正半段由第 1 页的三个区间覆盖，只需将 $713$ 换成 $p$。确有 $2p-248\le p+465+1$ 且 $2p+248\ge p+961$。负半段对 $q$ 同理。
+
+\sub{较小的一端至少为 713}
+要表示 $\pm961$，两点必须一正一负且幅度都大于 $217$，否则某端至多到 $868$。反射后写成 $r,-s$，$217<r\le s$，暂不假定整性。以下用到
+\[
+ 2B\cap(248,\infty)=\{310,372,434\},\quad
+ 3B\cap(465,\infty)=\{527,589,651\}.
+\]
+超过相应界就不能用 $[-31,31]$ 中的点，枚举余下六点即得。
+
+若 $r\le600$，考察 $r+t$，$t=869,\ldots,961$。含 $-s$ 时至多为 $2r$，至多用一次 $r$ 时也不够。恰用两次时 $t-r>248$，只有三种可能。用三次或四次至多再给 $69+1$ 个值，共不足 93 个。若 $600<r<713$，则 $r+961$ 只能用两次 $r$，因为 $3r-217>r+961$。于是 $961-r\in2B$，故 $r$ 为整数。此时 $2r+249=r+(r+249)$ 是必需的子集和，也只能用两次 $r$，但 $249\notin2B$。故 $r\ge713$。
+
+\sub{较大的一端与整性}
+换向后考察 $s+t$，$466\le t\le545$ 为整数。零次或至少三次 $s$ 均不行，后者至少为 $2s$。若 $s>961$，恰用一次至多给三种 $t$。用两次时 $t-s<-248$，由 $2B$ 至多给三种，由 $-r+(B\cup\{-r\})$ 至多给 70 种。共至多 76 种，少于 80 种。
+
+若 $714<s\le961$，取 $t=466$。用一次不行，且 $2s-r+217\le s+465$，故 $466-s\in2B$。由上式 $s=776,838,900$ 三者居一。再取 $t=467$ 同样要求 $467-s\in2B$，矛盾。现两端均在 $[713,714]$ 内。对任一端 $p$，表示 $p+961$ 只能用两次 $p$ 加上 $2B$ 中的数，故 $p$ 为整数。\hfill$\square$
+\end{document}

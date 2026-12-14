@@ -2,37 +2,35 @@
 
 [项目首页](README.md) · [报告与所据版本](reports/README.md) · [证明依赖](proofs/README.md)
 
-所有命令都在仓库根目录运行。日常检查只需 Python 3.10+ 标准库。Linux 和 macOS 可将 `python` 换成 `python3`。在 Windows 命令提示符中可用 `verify_windows.bat size72` 核对最新一步，双击 [verify_windows.bat](verify_windows.bat) 则运行默认检查。
+所有命令都在仓库根目录运行。日常检查只需 Python 3.10+ 标准库。Linux 和 macOS 可将 `python` 换成 `python3`。在 Windows 命令提示符中可用 `verify_windows.bat upper71` 核对最新一步，双击 [verify_windows.bat](verify_windows.bat) 则运行默认检查。
 
 ## 首次复核
 
 ```sh
 python verify.py status
-python verify.py upper72
-python verify.py size72
+python verify.py upper71
 ```
 
-第一条输出 JSON。核对 `written_bounds` 为 `[71, 72]`、`construction.identities_checked` 为 `3349`。`size73.remaining_rank_cases` 与 `upper72.size73_rank_cases_closed` 同为 6，`upper72.size73_remaining` 为 0。`size72.remaining_rank_cases` 为 4。`status` 读取旧回执，不重新计算上界证明。
+第一条核对构造及历史回执。输出中 `written_bounds` 为 `[71, 71]`，`construction.identities_checked` 为 `3349`。`size72.remaining_rank_cases` 与 `upper71.size72_rank_cases_closed` 同为 4，`upper71.size72_remaining` 为 0。此命令不重算上界。
 
-第二条复算[上界 72](proofs/upper72/proof.pdf)并逐字比对[结果表](proofs/upper72/result.txt)。程序重建前稿的六个分支，沿用前稿的前缀数值引理。输出将在计算结束后一次显示。
+第二条从前稿重建不等式，核对[最后一步的四份证书](proofs/upper71/README.md)并逐字比对[复算表](proofs/upper71/result.txt)。计算结束后一次显示结果。程序沿用前稿的前缀数值引理。证明的第 3 至 7 页解释计数方法和最后的手算反证。
 
-| 输出 | 含义 |
+| 看到的输出 | 含义 |
 | --- | --- |
-| `P r shared branches forward three four boxes` | 按排列与核心正项数列出共用行、子支数、三种窗口的计数和进入枚举的子支数 |
-| `PASS_SIZE73_BOXES` | 正项数为 27 的三支均矛盾，正项数为 28 的 23 个子支中 19 个矛盾，另 4 个有共同参数范围 |
-| `237 28203 128 982 20 845 4` | 依次为单侧选择、内层集合、双侧可配对的内层集合、三元组配对、可补回极点的配对、完整集合、最少漏值数 |
-| `PASS_UPPER72_STEP` | 所有 73 元候选均已排除 |
+| `PASS_SIZE72_ENDS` | 全部四支都已核对，55 个子分支矛盾，另三组交给相邻两段的覆盖引理 |
+| `94 982 22396 4720 0` | 从 94 种 $T$ 得 982 组最大值配对、22,396 组参数，第一段余 4,720 组，同时满足两段者为零 |
+| `PASS_UPPER71_STEP` | 末段核验通过，72 元已排除。一般结论还依赖[上界 72 与更早各步](proofs/README.md) |
 
-第三条复算[72 元归约](proofs/size72/proof.pdf)，逐字核对[结果表](proofs/size72/result.txt)。`PASS_SIZE72_REDUCTION` 表示已验证必要条件。四条 `OPEN` 仍未排除。[独立测试](tests/test_size72.py)另算 2,304 组的实际子集和及四重和集，检查分支遗漏、两端计数的前提及分离极点后的覆盖。
+`python verify.py check` 连同前稿前缀、对称穷举及上界 79 以来的各步一起计算。需要重放更早的有限计算时，使用 `python verify.py replay upper71`。即使全部通过，仍须查阅各级原稿中从数学条件推出有限问题的论证。
 
-`python verify.py check` 另复算前稿的前缀、对称穷举及此前各步的新增算术。`python verify.py test` 中的[独立实现](tests/test_upper72.py)直接生成另一份候选清单，计算实际子集和并逐一核对漏值数。完整重放更早的历史计算另用 `python verify.py replay size72`。
+[最后一步的独立测试](tests/test_upper71.py)可用 `python -m unittest discover -s tests -p test_upper71.py -v` 单独运行。它直接核对不对称集合的四重和、反证前提、末段枚举以及第 9 页的四种构造与邻近反例。前两稿的独立测试分别核对 [2,304 组 72 元候选](tests/test_size72.py)与 [845 组 73 元候选](tests/test_upper72.py)。
 
 ## 日常命令
 
 | 命令 | 检查范围 |
 | --- | --- |
 | `python verify.py` 或 `python verify.py status` | 核对全部 3,349 条构造表示、两级来源、主目录及回执摘要 |
-| `python verify.py check` | 在默认检查上增加上界 79、76、75、74、73 和 72 的计算、72 元归约、73 元分类与对称穷举、三份前置文稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py check` | 在默认检查上增加上界 79、76、75、74、73、72 和 71 的计算、72 元归约、73 元分类与对称穷举、三份前置文稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
 | `python verify.py test` | 运行入口、链接、基线和错误处理的回归测试，并独立核对[中期报告的分表](tests/test_interim_20261214.py) |
 | `python verify.py set -1/2 0 1/2` | 精确计算所给有理数集的子集和及四重和，输出首个漏值与漏值数 |
 | `python verify.py candidates` | 仅从基线还原两个旧候选，核对文件哈希、元素和缺失值统计 |
@@ -43,6 +41,7 @@ python verify.py size72
 
 | 命令 | 检查范围 |
 | --- | --- |
+| `python verify.py upper71` | 重建四支，核对[上界 71](proofs/upper71/README.md)的预备反证、2,773 条计数不等式、各分支和末段引理 |
 | `python verify.py size72` | 核验[72 元归约](proofs/size72/README.md)的前缀、986 种排列、702 种插法、分支覆盖与四支参数范围 |
 | `python verify.py upper72` | 重建六支，检查[上界 72](proofs/upper72/README.md)的 1,653 条计数不等式、子支反证及最终枚举 |
 | `python verify.py size73` | 重建 986 种排列、检查交给下一步的六支条件，并逐项排除 73 元对称解 |
@@ -66,6 +65,7 @@ python verify.py size72
 | `upper75` 留下的两种 75 元排列 | 细分后共三个位置分支，均由[上界 74](proofs/upper74/README.md)排除 |
 | `upper74` 留下的三种 74 元排列 | [上界 73](proofs/upper73/README.md)用 364 条新增不等式排除全部七个分支 |
 | `size73` 留下的六个 73 元分支 | [上界 72](proofs/upper72/README.md)逐支核对整数证书并排除共同范围内全部 845 个完整候选 |
+| `size72` 留下的四个 72 元分支 | [上界 71](proofs/upper71/README.md)以整数证书和两段覆盖反证排除全部四支 |
 
 `archived_upper81` 保存更早的上界 81。默认 JSON 中的 `fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 均为假。前者说明默认检查没有全量重放，后者提示数学归约仍需人工审阅。`check` 先打印这份 JSON，再输出各步实际复算结果。
 
@@ -78,12 +78,13 @@ python verify.py size72
 
 ## 按需完整重放
 
-按需选一条命令。`replay upper72` 自动从上界 80 的衔接、有限检查和继承的上界 81 验证开始，再按依赖顺序执行结构稿、外点整性、延长区间及上界 79、76、75、74、73、73 元归约和上界 72 的检查。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
+全程重放选 `replay upper71`。它先执行 `replay upper72`，然后重建 72 元归约并排除四支。`replay upper72` 自动从上界 80 的衔接、有限检查和继承的上界 81 验证开始，再按依赖顺序执行结构稿、外点整性、延长区间及上界 79、76、75、74、73、73 元归约和上界 72 的检查。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
 
 | 命令 | 运行条件 | 完成标志 |
 | --- | --- | --- |
 | `python verify.py replay interface80` | 核对结构算术、模型、目录及旧末根 | `PASS_UPPER80_INTERFACE` |
 | `python verify.py replay finite80` | 12 项新增检查，含 84 项负控制，不重算继承部分 | `PASS_UPPER80_FINITE`，回执标明 `PASS_NEW_FINITE_CHECKS_ONLY` |
+| `python verify.py replay upper71` | 接续 `replay upper72`，含 72 元归约、四支排除和末段枚举 | `PASS_UPPER71_FULL` |
 | `python verify.py replay size72` | 接续 `replay upper72`，再核对 72 元归约 | `PASS_SIZE72_FULL_REDUCTION` |
 | `python verify.py replay upper72` | 含上界 80 及继承计算、73 元归约和最终排除 | `PASS_UPPER72_FULL` |
 | `python verify.py replay size73` | 上界 73 的长重放及 73 元分类与对称穷举 | `PASS_SIZE73_FULL` |

@@ -1,18 +1,24 @@
 # 阶段报告
 
-[项目首页](../README.md) · [证明与依赖](../proofs/README.md) · [当前问题](../RESEARCH_STATUS.md) · [核验方法](../VERIFY.md)
+[项目首页](../README.md) · [证明与依赖](../proofs/README.md) · [研究结论](../RESEARCH_STATUS.md) · [核验方法](../VERIFY.md)
+
+## 2026 年 12 月 14 日 · 最大基数为 71
+
+[最后一步与极值集示例（PDF，9 页）](../proofs/upper71/proof.pdf) · [源码](../proofs/upper71/proof.tex) · [四份整数证书](../proofs/upper71/README.md) · [复算表](../proofs/upper71/result.txt)
+
+第 1 页给出 71 元构造。第 2 至 5 页从前稿四支推出三组更强的参数限制。第 6 至 7 页用相邻两段覆盖排除三组，得到 $N=71$。第 8 页说明 `python verify.py upper71` 的核验范围。第 9 页给出固定中间 69 点时所有可能的端点。此前各级上界按[证明目录](../proofs/README.md)顺序查阅。
 
 ## 2026 年 12 月 14 日 · 七十二元解的符号分布与子集和
 
 [研究报告（PDF，7 页）](../proofs/size72/proof.pdf) · [源码](../proofs/size72/proof.tex) · [证书与分支](../proofs/size72/README.md) · [复算表](../proofs/size72/result.txt)
 
-72 元可行集的非零点必须分成 35 个与 36 个，归一化后子集和没有缺口。第 1 页给出核心二和的必含区间，第 2 至 6 页证明归约，第 7 页列出四支。`python verify.py size72` 复核这些必要条件。最大值仍待确定。
+72 元可行集的非零点必须分成 35 个与 36 个，归一化后子集和没有缺口。第 1 页给出核心二和的必含区间，第 2 至 6 页证明归约，第 7 页列出四支。`python verify.py size72` 复核这些必要条件。这四支均由下一稿排除。
 
 ## 2026 年 12 月 14 日 · 上界降至 72
 
 [排除 73 元的证明（PDF，6 页）](../proofs/upper72/proof.pdf) · [源码](../proofs/upper72/proof.tex) · [整数证书与枚举](../proofs/upper72/README.md) · [复算表](../proofs/upper72/result.txt)
 
-一般情形现为 **$71\le N\le72$**。第 2 页从对侧极点导出第四个平移，第 3 至 4 页给出六支的整数反证或参数界，第 5 至 6 页直接排除 845 个完整候选。运行 `python verify.py upper72` 可复核新增步骤。
+该阶段的范围为 **$71\le N\le72$**。第 2 页从对侧极点导出第四个平移，第 3 至 4 页给出六支的整数反证或参数界，第 5 至 6 页直接排除 845 个完整候选。运行 `python verify.py upper72` 可复核新增步骤。
 
 ## 2026 年 12 月 14 日 · 73 元归约与对称情形
 
