@@ -39,6 +39,14 @@ def status():
         raise ValueError("Different inherited finite proof")
     print(json.dumps({
         "written_bounds": [71, 73],
+        "size73": {
+            "proof": "proofs/size73/proof.pdf",
+            "new_step": "python verify.py size73",
+            "initial_profiles": 986,
+            "remaining_rank_cases": 6,
+            "maximum_if_A_equals_minus_A": 71,
+            "new_step_replayed_in_status": False,
+        },
         "upper73": {
             "proof": "proofs/upper73/proof.pdf",
             "new_step": "python verify.py upper73",
@@ -123,6 +131,10 @@ def upper79():
     certified_step(ROOT / "proofs/upper79")
 
 
+def size73():
+    certified_step(ROOT / "proofs/size73")
+
+
 def upper73():
     certified_step(ROOT / "proofs/upper73")
 
@@ -150,6 +162,11 @@ def check_set(values):
 
 
 def replay(target):
+    if target == "size73":
+        replay("upper73")
+        size73()
+        print("PASS_SIZE73_FULL", flush=True)
+        return
     if target == "upper73":
         replay("upper74")
         upper73()
@@ -209,6 +226,7 @@ def main(argv):
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
         ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
+        ("size73", "Reduce size 73 to six cases and exclude all origin-symmetric sets of size 73"),
         ("upper73", "Verify the seven rank cases excluding size 74"),
         ("upper74", "Verify the size-75 exclusion and the three remaining size-74 profiles"),
         ("upper75", "Verify the size-76 exclusion and the two remaining size-75 profiles"),
@@ -224,7 +242,7 @@ def main(argv):
         commands.add_parser(key, help=help_text)
     commands.add_parser("set", help="Test a set of distinct rationals").add_argument("values", nargs="+")
     long = commands.add_parser("replay", help="Opt in to a full, potentially long replay")
-    long.add_argument("target", choices=(*MODES, "upper73", "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
+    long.add_argument("target", choices=(*MODES, "size73", "upper73", "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
     args = parser.parse_args(argv)
     if args.action in (None, "status", "check"):
         status()
@@ -244,6 +262,8 @@ def main(argv):
         upper74()
     if args.action in ("check", "upper73"):
         upper73()
+    if args.action in ("check", "size73"):
+        size73()
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

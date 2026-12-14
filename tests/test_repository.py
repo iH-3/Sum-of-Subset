@@ -145,7 +145,7 @@ class RepositoryTests(unittest.TestCase):
     def test_local_document_links(self):
         docs = [*ROOT.glob("*.md"), *(ROOT / "reports").rglob("*.md"),
                 *(ROOT / "proofs").glob("*.md"),
-                *(ROOT / "proofs").glob("upper*/README.md"), *(ROOT / "research").rglob("*.md")]
+                *(ROOT / "proofs").glob("*/README.md"), *(ROOT / "research").rglob("*.md")]
         for doc in docs:
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
                 if link.startswith(("https://", "http://", "#")):
