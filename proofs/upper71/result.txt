@@ -1,0 +1,9 @@
+P rank early U T3 T4 joint smaller closed gaps
+12 27 0 452 298 87 1853 10 17 2
+13 27 0 381 301 92 1746 5 14 1
+13 28 0 299 247 56 1443 5 14 0
+14 27 2 247 218 95 1387 0 10 0
+PASS_SIZE72_ENDS
+T maxima tuples first_gap both_gaps
+94 982 22396 4720 0
+PASS_UPPER71_STEP

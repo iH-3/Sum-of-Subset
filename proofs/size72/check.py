@@ -173,7 +173,7 @@ def walk(w, node, c, remaining, rank=None):
         variables = [w.tau] + [getattr(v, k) for v, o in w.both for k in FIELDS]
         limits(w, variables, boxes, proofs)
         require(boxes[0][1] <= 49, 'mass')
-        remaining.append((w.p, rank, boxes))
+        remaining.append((w, rank, boxes))
         c['open'] += 1
     else:
         require(tag == 'split', 'node')
@@ -219,15 +219,17 @@ def verify(stats, roots):
         walk(w, tree, c, remaining)
         print(name, *(c[k] for k in ('ranks', 'subcases', 's', 'g', 'd', 'conditional',
                                       'closed', 'sets', 'minimum', 'open')))
-    require(sorted((p, r) for p, r, _ in remaining) == [(12, 27), (13, 27), (13, 28), (14, 27)],
+    require(sorted((w.p, r) for w, r, _ in remaining) == [(12, 27), (13, 27), (13, 28), (14, 27)],
             'remaining cases')
     print('Side bounds:', *FIELDS)
-    for p, r, boxes in sorted(remaining):
+    for w, r, boxes in sorted(remaining, key=lambda t: (t[0].p, t[1])):
+        p = w.p
         print(f'OPEN P={p} r={r},{55-r} tau<={boxes[0][1]} full_interval=required')
         for i, side in enumerate('st'):
             start = 1+i*len(FIELDS)
             print(side, *(f'{a}..{b}' for a, b in boxes[start:start+len(FIELDS)]))
     print('PASS_SIZE72_REDUCTION')
+    return remaining
 
 
 if __name__ == '__main__':

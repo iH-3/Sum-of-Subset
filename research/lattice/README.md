@@ -1,6 +1,6 @@
 # 一般可行集的整数格与有限范围
 
-[第一部分 · 内部整数格](proof.pdf) · [第二部分 · 外点整性](outer.pdf) · [新证明与分支表](outer.md) · [前稿复算表](radius.txt) · [待解决的问题](../../RESEARCH_STATUS.md)
+[第一部分 · 内部整数格](proof.pdf) · [第二部分 · 外点整性](outer.pdf) · [新证明与分支表](outer.md) · [前稿复算表](radius.txt) · [研究结论](../../RESEARCH_STATUS.md)
 
 设 $0\in A\subset\mathbb R$，$72\le n=|A|\le81$，每个子集和都能写成四项和。按大小排序，两端各删四点得到 $D$，再各删四点得到 $E$。下述结论不要求对称、等差或子集和支撑连续。
 
