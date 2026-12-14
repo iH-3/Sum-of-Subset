@@ -24,9 +24,10 @@ def run_script(script, *args, cwd=BASE, local_imports=False):
     )
 
 
-def capture(script):
+def capture(script, local_imports=False):
+    flags = ["-E", "-s"] if local_imports else ["-I"]
     return subprocess.check_output(
-        [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(script)],
+        [sys.executable, *flags, "-S", "-B", "-X", "utf8", str(script)],
         cwd=script.parent, encoding="utf-8",
     )
 
@@ -64,6 +65,14 @@ def lattice(scope):
     for script in ("check_radius.py", "controls.py"):
         run_script(LATTICE / script, cwd=LATTICE, local_imports=True)
     print("PASS_LATTICE_ARITHMETIC", flush=True)
+
+
+def coverage():
+    folder = RESEARCH / "coverage"
+    actual = capture(folder / "check.py", local_imports=True)
+    if actual != (folder / "result.txt").read_text(encoding="utf-8"):
+        raise ValueError("Changed coverage results")
+    print(actual, end="", flush=True)
 
 
 def check_set(values):
@@ -109,6 +118,7 @@ def main(argv):
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
         ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
+        ("coverage", "Verify the extended windows and the p=12,13,14 exclusions"),
         ("lattice", "Check structural inequalities, prefix bounds, masses and controls"),
         ("check", "Status plus package integrity, inventories, archived candidates and errata"),
         ("rank", "Replay the historical conditional rank bound inside (4,142,0)"),
@@ -126,6 +136,8 @@ def main(argv):
         run_script(BASE / "verification/check_status.py")
     if args.action in ("check", "lattice", "outer"):
         lattice(args.action)
+    if args.action in ("check", "coverage"):
+        coverage()
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

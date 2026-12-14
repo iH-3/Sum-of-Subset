@@ -1,0 +1,11 @@
+p=12: lower 1004, upper 1000, margin 4
+  2301/3211  Es=27 Et=27
+  2301/3301  Es=31 Et=29
+  3201/3301  Es=30 Et=28
+  3300/3301  Es=32 Et=28
+  3301/3301 (0, 0) Es=33 Et=30 Es=27 Et=26 G4s=12 G4t=12
+  3301/3301 (0, 1) Es=30 Et=26 G4s=9
+  3301/3301 (1, 1) Es=30 Et=26 G4s=11
+p=13: 72 profiles. p=14: 23 profiles.
+90 direct, 97 total leaves, 958 checked label exclusions.
+PASS_COVERAGE_12_14
