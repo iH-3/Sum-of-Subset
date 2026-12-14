@@ -1,0 +1,27 @@
+Dense odd nodes 20: 11789518
+No start: early=1644 late=1638 half=227 bridge=407
+n=73 jump=1660 width=813 two=1755 one=1366
+Order caps: 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 23 23 24 25 26 27 28 29 30 31 32 34 35 36 37 39
+Short runs: lower=1403 nodes=2493992 hits=1616964 skipped=75171 jump=1404
+Hole caps 10..18 (border=16 for 10..14): 2 4 6 10 16 20 28 32 40
+Largest inner point <= 499 for P<=14, first gap cost >= 56
+Ranks 10..14: 21 17 14 12 10
+P total direct extra split orders cuts conditional ranks open
+11 269 229 40 0 0 0 0 0 0
+12 134 115 16 3 99 453 101 4 2
+13 297 289 5 3 260 1004 86 6 2
+14 162 155 6 1 64 719 0 4 2
+15 77 74 3 0 0 0 0 0 0
+16 34 34 0 0 0 0 0 0 0
+17 11 11 0 0 0 0 0 0 0
+18 2 2 0 0 0 0 0 0 0
+OPEN P=12 3300/3300 r=27 tau<=15 full_interval=required
+OPEN P=12 3300/3300 r=28 tau<=22 full_interval=required
+OPEN P=13 3300/3301 r=27 tau<=16 full_interval=required
+OPEN P=13 3300/3301 r=28 tau<=23 full_interval=required
+OPEN P=14 3301/3301 r=27 tau<=12 full_interval=required
+OPEN P=14 3301/3301 r=28 tau<=23 full_interval=required
+PASS_SIZE73_REDUCTION
+SIGNED P=12 inner triples intervals direct 213171 11489603 209 1877
+SIGNED P=14 inner triples intervals direct 676000 1145538 426 721
+PASS_SYMMETRIC71

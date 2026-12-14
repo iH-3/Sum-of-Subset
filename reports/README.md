@@ -2,6 +2,12 @@
 
 [项目首页](../README.md) · [证明与依赖](../proofs/README.md) · [当前问题](../RESEARCH_STATUS.md) · [核验方法](../VERIFY.md)
 
+## 2026 年 12 月 14 日 · 73 元归约与对称情形
+
+[研究报告（PDF，8 页）](../proofs/size73/proof.pdf) · [源码](../proofs/size73/proof.tex) · [复算说明](../proofs/size73/README.md)
+
+若 $A=-A$，最大值恰为 71。一般情形仍为 $71\le N\le73$。第 6 页列出 73 元的六个未决分支，第 7 页给出二重和集的必要区间，第 8 页逐个排除剩余对称候选。
+
 ## 2026 年 12 月 14 日 · 上界降至 73
 
 [后续证明（PDF，5 页）](../proofs/upper73/proof.pdf) · [源码](../proofs/upper73/proof.tex) · [验证材料](../proofs/upper73/README.md)

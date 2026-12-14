@@ -15,6 +15,8 @@
 | 75 | 75 | [上界 74](upper74/README.md) · [复算表](upper74/result.txt) | 74 元余三种必要排列 |
 | 74 | 74 | [上界 73](upper73/README.md) · [复算表](upper73/result.txt) | 排除三种排列，得到 $N\le73$ |
 
+**在上界 73 之后**，[73 元归约与对称定理](size73/README.md)把一般的 73 元情形缩至六个分支，并在 $A=-A$ 时证明最大值恰为 71。[八页正文](size73/proof.pdf)第 2 至 6 页给出归约，第 7 至 8 页排除对称情形。运行 `python verify.py size73` 核对[复算表](size73/result.txt)。
+
 下面按上界由新到旧列出核查重点。只审阅最后一步时，先看[上界 74 第 5–9 页](upper74/proof.pdf)，再看[上界 73](upper73/proof.pdf)中窗口延长和两个截点的计数。
 
 ## 71 元下界
