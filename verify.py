@@ -48,12 +48,19 @@ def status():
     }, indent=2), flush=True)
 
 
-def lattice():
-    for script, table in (("check_route.py", "check.txt"), ("radius.py", "radius.txt")):
+def lattice(scope):
+    selected = [("check_route.py", "check.txt")]
+    if scope != "outer":
+        selected.append(("radius.py", "radius.txt"))
+    if scope != "lattice":
+        selected.append(("check_outer.py", "outer.txt"))
+    for script, table in selected:
         actual = capture(LATTICE / script)
         if actual != (LATTICE / table).read_text(encoding="utf-8"):
             raise ValueError("Changed lattice table: " + table)
         print(actual, end="", flush=True)
+    if scope == "outer":
+        return
     for script in ("check_radius.py", "controls.py"):
         run_script(LATTICE / script, cwd=LATTICE, local_imports=True)
     print("PASS_LATTICE_ARITHMETIC", flush=True)
@@ -101,6 +108,7 @@ def main(argv):
     for key, help_text in (
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
+        ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
         ("lattice", "Check structural inequalities, prefix bounds, masses and controls"),
         ("check", "Status plus package integrity, inventories, archived candidates and errata"),
         ("rank", "Replay the historical conditional rank bound inside (4,142,0)"),
@@ -116,8 +124,8 @@ def main(argv):
         status()
     elif args.action == "baseline":
         run_script(BASE / "verification/check_status.py")
-    if args.action in ("check", "lattice"):
-        lattice()
+    if args.action in ("check", "lattice", "outer"):
+        lattice(args.action)
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

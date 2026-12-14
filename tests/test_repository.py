@@ -84,6 +84,41 @@ class RepositoryTests(unittest.TestCase):
         for n, *_, radius, mass, outer, total in table:
             self.assertIn(f"{n}&{radius}&{mass}&{outer}&{total}", paper)
 
+    def test_outer_proof_tables(self):
+        folder = ROOT / "research/lattice"
+        result = self.cli("outer").stdout
+        self.assertIn("PASS_OUTER_ARITHMETIC", result)
+        paper = (folder / "outer.tex").read_text(encoding="utf-8")
+        expected = (folder / "outer.txt").read_text(encoding="utf-8")
+        self.assertTrue(result.endswith(expected))
+        rows = [line.split() for line in expected.splitlines()
+                if re.fullmatch(r"\s*\d+(?:\s+\d+){8}", line)]
+        self.assertEqual([int(r[0]) for r in rows], list(range(72, 82)))
+        for row in rows:
+            self.assertIn("&".join(row[:6]+row[7:]), paper)
+        cases80 = [s for s in expected.splitlines() if s.startswith("p=")]
+        self.assertEqual(len(cases80), 4)
+        for line in cases80:
+            p, x, cases, kept, h, E, D = map(int, re.findall(r"[<]?=(\d+)", line))
+            cap = 72*p+85
+            self.assertIn(f"{p}&{cap}&{cap+152}&{x}&{cases}&{kept}&{h}&{E}&{D}", paper)
+
+    def test_outer_thresholds_and_intervals(self):
+        outer = load(ROOT / "research/lattice/check_outer.py")
+        for length in (1, 2, 11, 37, 64, 91, 92):
+            self.assertTrue(outer.consecutive(((1<<length)-1)<<13, length))
+            self.assertFalse(outer.consecutive(((1<<length)-1) ^ (1<<(length//2)), length))
+        # Expand all possible last marks, without the forward recurrence.
+        for m in range(55,65):
+            def tail(first):
+                return sum(min(25+(i-25)//2, max(i-1, (3*i-8)//2))
+                           for i in range(first,m+1))
+            direct = min([185+tail(25)] + [2*(1+j*j//4)+tail(j+1)
+                                          for j in range(25,m+1)])
+            self.assertEqual(outer.dense_floor(m), direct)
+        self.assertEqual(outer.row(72)[1:4], (873,1517,4))
+        self.assertEqual(outer.endpoint(), (183,1))
+
     def test_git_snapshot(self):
         if not (ROOT / ".git").exists() or not shutil.which("git"):
             self.skipTest("No Git metadata in exported source")

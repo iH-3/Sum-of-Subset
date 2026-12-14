@@ -6,13 +6,16 @@ $$
 V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le80}.
 $$
 
-**精确值未知。** 71 来自显式构造。计算机辅助上界 80 采用先前的上界 81、12 月的一般归约与 11 月的有限证书。旧仓库的开放根已在这套证书中闭合。新结构稿缩小了后续搜索范围，数值上界仍为 80。
+**精确值未知。** 71 来自显式构造。计算机辅助上界 80 采用先前的上界 81、12 月的一般归约与 11 月的有限证书。旧仓库的开放根已在这套证书中闭合。
+
+**新增结果**　对 72 至 81 元的含零可行集，最外八点也在内部集合生成的整数格上。80 元时，四极值覆盖至少要有 12 个活动普通平移。恰有 12、13、14 个时，归一化后的 64 元核心半径分别至多 110、184、258。[证明及适用范围](research/lattice/outer.md)
 
 | 阅读目的 | 入口 |
 | --- | --- |
 | 检查上下界 | [证明顺序与勘误](proofs/README.md) · [一般上界 PDF](proofs/upper80/general.pdf) · [在线正文](proofs/upper80/general/proof.md) |
-| 复核计算 | [验证手册](VERIFY.md) · [证书来源与末根](proofs/upper80/README.md) · [本次新增检查回执](proofs/upper80/finite-replay.json) |
+| 复核计算 | [验证手册](VERIFY.md) · [证书来源与末根](proofs/upper80/README.md) · [上界 80 的有限重放回执](proofs/upper80/finite-replay.json) |
 | 继续处理 72 至 80 元 | [当前问题](RESEARCH_STATUS.md) · [结构引理 PDF](research/lattice/proof.pdf) · [半径与质量表](research/lattice/README.md) · [两个等差特例](research/README.md) |
+| 核对外点及覆盖 | [新证明 PDF](research/lattice/outer.pdf) · [分支表](research/lattice/outer.md) · [算术结果](research/lattice/outer.txt) |
 
 ## 一个达到 71 的集合
 
@@ -20,11 +23,12 @@ $$
 
 ## 如何核对
 
-在仓库根目录使用 Python 3.10+。下列命令仅需标准库。第一条核对构造、证明来源和回执。第二条重算结构稿的表和对照样本。
+在仓库根目录使用 Python 3.10+。下列命令仅需标准库。第一条核对构造、证明来源和回执。第二、三条分别复算前稿和外点整性稿。
 
 ```sh
 python verify.py
 python verify.py lattice
+python verify.py outer
 ```
 
 完整有限重放需显式运行 `python verify.py replay upper80`。程序不检查自然语言证明中每个引理的适用性。[测试](tests/)覆盖入口、表格、历史数据和异常处理。
