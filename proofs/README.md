@@ -2,6 +2,20 @@
 
 [首页](../README.md) · [中期报告](../reports/README.md) · [原快照审查](audit.md) · [核验命令](../VERIFY.md) · [当前研究问题](../RESEARCH_STATUS.md)
 
+## 怎样读这条证明
+
+当前结论为 **$71\le N\le74$**。下界可直接用下节的三个区间核对。上界需要逐级排除，因为任意删点可能破坏四项表示。每次已知 $N\le n$ 时，若存在 $n$ 元解则它必含零，否则加入零就得到 $n+1$ 元解。
+
+| 已知上界 | 本步排除的基数 | 证明与计算依据 | 后续要用的结果 |
+| ---: | --- | --- | --- |
+| 81 | 81 | [一般归约](upper80/general.pdf) · [有限覆盖](upper80/README.md) | 得到 $N\le80$，旧根 `(4,142,0)` 已排除 |
+| 80 | 80 | [共同单位与半径](../research/lattice/README.md) · [外点整性](../research/lattice/outer.md) · [延长区间](../research/coverage/README.md) · [上界 79](upper79/README.md) | 79 元余五种排列 |
+| 79 | 79、78、77 | [上界 76](upper76/README.md) · [复算表](upper76/result.txt) | 得到 $N\le76$ |
+| 76 | 76 | [上界 75](upper75/README.md) · [复算表](upper75/result.txt) | 75 元余两种排列，细分为三个位置分支 |
+| 75 | 75 | [上界 74](upper74/README.md) · [复算表](upper74/result.txt) | 74 元余三种必要排列，尚未确定能否实现 |
+
+下面按上界由新到旧列出核查重点。只审阅最后一步时，先看[上界 75 第 10–11 页](upper75/proof.pdf)，再看[上界 74 第 1–4 页](upper74/proof.pdf)。该稿第 5–9 页单独讨论[尚未排除的 74 元问题](../RESEARCH_STATUS.md)。
+
 ## 71 元下界
 
 令 $C=[-31,31]\cap\mathbb Z$，$B=C\cup\{\pm93,\pm155,\pm217\}$，$A=B\cup\{\pm713\}$。正元素的和为 $496+93+155+217+713=1674$。从 1 开始，每个新正数不超过此前的和加一，故正侧子集和连续，负侧由对称性得到。
@@ -56,7 +70,7 @@
 | 2 | [延长区间](../research/coverage/README.md)排除 80 元的 $p=12,13,14$ | `python verify.py coverage` |
 | 3 | [最后四个计数](upper79/README.md)用稠密前缀和凸包计数排除 $P\ge15$。因 $P\ge p$，80 元解不存在 | `python verify.py upper79` |
 
-[上界 79 第 8 至 11 页](upper79/proof.tex)继续研究 79 元，得到[五种必要排列](upper79/low.json)，作为上界 76 第 4 页的输入。
+[上界 79 第 8 至 11 页](upper79/proof.tex)继续研究 79 元，得到[五种必要排列](upper79/low.json)，作为上界 76 第 1–5 页的输入。
 
 ## 从 81 到 80
 

@@ -17,7 +17,7 @@
 | 5 | 质量界强制哪些整数存在？核心数如何按正负项数拆分？ | [分拆枚举器](../proofs/upper74/cores74.py) · [独立计数测试](../tests/test_interim_20261214.py) |
 | 6 | 补回十六个点后怎样检查完整覆盖？ | [漏掉中段的例子](../research/lattice/proof.pdf) · [待办顺序](../RESEARCH_STATUS.md) |
 
-**复核范围**　报告中的 48 项测试指所据版本。仓库根目录执行 `python verify.py upper74` 复算从上界 75 到 74 的新增算术，执行 `python verify.py test` 另可检查本报告的表格。历史长重放的范围见[验证手册](../VERIFY.md)。
+**复核范围**　报告正文中的 48 项测试对应证明版本 `3119cbc`。[报告提交 260c6e6](https://github.com/iH-3/Sum-of-Subset/commit/260c6e6cdff926d313fe9004f5ce47eb96475de7)又加入三项独立核对，合计 51 项。仓库根目录执行 `python verify.py upper74` 复算从上界 75 到 74 的新增算术，执行 `python verify.py test` 另可检查本报告的表格。历史长重放的范围见[验证手册](../VERIFY.md)。
 
 **编译**　在 `reports/2026-12-14/` 中连续运行两次 `xelatex interim.tex`。使用思源宋体、黑体的 Noto CJK 版本或 Windows 宋体和微软雅黑。保留 [71 元构造的矢量图](2026-12-14/figures/cover71.pdf) 可复现图示。只下载源文件时，同一组覆盖区间以公式显示。
 
