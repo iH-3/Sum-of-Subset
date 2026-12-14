@@ -138,7 +138,7 @@ def middle(w, rank):
     guards(w, goals, proofs)
 
 
-def ranks(w, data, stats, remaining):
+def ranks(w, data, stats, remaining, survivors=None):
     require(w.p in PATTERNS and parent.name(*w.pattern[1:]) == PATTERNS[w.p], 'rank profile')
     for h, (v, o) in enumerate(w.both):
         extra = w.p == 14 or (h == 1 and w.p == 13)
@@ -173,11 +173,13 @@ def ranks(w, data, stats, remaining):
             middle(child, r)
             if r == 28 and w.p in (12, 14):
                 verify_ranges(deepcopy(child), cap)
+            if survivors is not None:
+                survivors.append((child, r, cap))
             remaining.append((w.p, r, cap))
             stats['open'] += 1
 
 
-def verify_case(desc, actions, proof, children, stats, remaining):
+def verify_case(desc, actions, proof, children, stats, remaining, survivors=None):
     w = steps(fresh(desc), actions, stats)
     if proof is not None:
         require(children is None, 'ambiguous profile')
@@ -198,7 +200,7 @@ def verify_case(desc, actions, proof, children, stats, remaining):
             require(data is None, 'ambiguous order')
             verify_sum(child.rows, final, opposite=False)
         else:
-            ranks(child, data, stats, remaining)
+            ranks(child, data, stats, remaining, survivors)
 
 
 def read(group):
@@ -206,7 +208,7 @@ def read(group):
         return json.load(f)
 
 
-def verify():
+def verify(survivors=None):
     inventory = list(profiles())
     require(Counter(p for p, x, y in inventory) == TOTALS, 'total profiles')
     stats = {p: Counter() for p in TOTALS}
@@ -217,7 +219,7 @@ def verify():
         require([row[:3] for row in data] == [[p, list(x), list(y)] for p, x, y in expected],
                 'profile inventory')
         for desc, row in zip(expected, data):
-            verify_case(desc, *row[3:], stats[desc[0]], remaining)
+            verify_case(desc, *row[3:], stats[desc[0]], remaining, survivors)
     require(sorted((p, r) for p, r, _ in remaining) ==
             [(p, r) for p in PATTERNS for r in (27, 28)], 'remaining inventory')
     return stats, sorted(remaining)

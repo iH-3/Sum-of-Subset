@@ -38,7 +38,16 @@ def status():
     if current["inherited_digest"] != old["archived_upper81"]["finite_digest"]:
         raise ValueError("Different inherited finite proof")
     print(json.dumps({
-        "written_bounds": [71, 73],
+        "written_bounds": [71, 72],
+        "upper72": {
+            "proof": "proofs/upper72/proof.pdf",
+            "new_step": "python verify.py upper72",
+            "sizes_excluded": [73],
+            "size73_rank_cases_closed": 6,
+            "size73_remaining": 0,
+            "direct_checks": 845,
+            "new_step_replayed_in_status": False,
+        },
         "size73": {
             "proof": "proofs/size73/proof.pdf",
             "new_step": "python verify.py size73",
@@ -131,6 +140,10 @@ def upper79():
     certified_step(ROOT / "proofs/upper79")
 
 
+def upper72():
+    certified_step(ROOT / "proofs/upper72")
+
+
 def size73():
     certified_step(ROOT / "proofs/size73")
 
@@ -162,6 +175,11 @@ def check_set(values):
 
 
 def replay(target):
+    if target == "upper72":
+        replay("size73")
+        upper72()
+        print("PASS_UPPER72_FULL", flush=True)
+        return
     if target == "size73":
         replay("upper73")
         size73()
@@ -226,6 +244,7 @@ def main(argv):
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
         ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
+        ("upper72", "Close all six size-73 rank cases and exhaust the common integer box"),
         ("size73", "Reduce size 73 to six cases and exclude all origin-symmetric sets of size 73"),
         ("upper73", "Verify the seven rank cases excluding size 74"),
         ("upper74", "Verify the size-75 exclusion and the three remaining size-74 profiles"),
@@ -234,7 +253,7 @@ def main(argv):
         ("upper79", "Verify the size-80 exclusion step and the remaining size-79 profiles"),
         ("coverage", "Verify the extended windows and the p=12,13,14 exclusions"),
         ("lattice", "Check structural inequalities, prefix bounds, masses and controls"),
-        ("check", "Status, structural and size-74 to size-80 checks, package integrity, candidates and errata"),
+        ("check", "Status, structural and size-73 to size-80 checks, package integrity, candidates and errata"),
         ("rank", "Replay the historical conditional rank bound inside (4,142,0)"),
         ("candidates", "Reconstruct both failed 81-element candidates from saved model points"),
         ("test", "Run regression tests without any full replay"),
@@ -242,7 +261,7 @@ def main(argv):
         commands.add_parser(key, help=help_text)
     commands.add_parser("set", help="Test a set of distinct rationals").add_argument("values", nargs="+")
     long = commands.add_parser("replay", help="Opt in to a full, potentially long replay")
-    long.add_argument("target", choices=(*MODES, "size73", "upper73", "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
+    long.add_argument("target", choices=(*MODES, "upper72", "size73", "upper73", "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
     args = parser.parse_args(argv)
     if args.action in (None, "status", "check"):
         status()
@@ -264,6 +283,8 @@ def main(argv):
         upper73()
     if args.action in ("check", "size73"):
         size73()
+    if args.action in ("check", "upper72"):
+        upper72()
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)
