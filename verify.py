@@ -1,4 +1,4 @@
-"""Project entry points. Only explicit replay requests run full certificate checks."""
+"""Project entry points. Long historical replays are opt-in."""
 import argparse
 import json
 import subprocess
@@ -38,7 +38,14 @@ def status():
     if current["inherited_digest"] != old["archived_upper81"]["finite_digest"]:
         raise ValueError("Different inherited finite proof")
     print(json.dumps({
-        "written_bounds": [71, 80],
+        "written_bounds": [71, 79],
+        "upper79": {
+            "proof": "proofs/upper79/proof.pdf",
+            "new_step": "python verify.py upper79",
+            "size80_excluded": True,
+            "size79_open_profiles": 5,
+            "new_step_replayed_in_status": False,
+        },
         "construction": old["construction"],
         "archived_upper81": old["archived_upper81"],
         "upper80": current,
@@ -67,12 +74,19 @@ def lattice(scope):
     print("PASS_LATTICE_ARITHMETIC", flush=True)
 
 
-def coverage():
-    folder = RESEARCH / "coverage"
+def certified_step(folder):
     actual = capture(folder / "check.py", local_imports=True)
     if actual != (folder / "result.txt").read_text(encoding="utf-8"):
-        raise ValueError("Changed coverage results")
+        raise ValueError("Changed results in " + folder.name)
     print(actual, end="", flush=True)
+
+
+def coverage():
+    certified_step(RESEARCH / "coverage")
+
+
+def upper79():
+    certified_step(ROOT / "proofs/upper79")
 
 
 def check_set(values):
@@ -86,6 +100,13 @@ def check_set(values):
 
 
 def replay(target):
+    if target == "upper79":
+        replay("upper80")
+        lattice("check")
+        coverage()
+        upper79()
+        print("PASS_UPPER79_FULL", flush=True)
+        return
     if target in MODES:
         run_script(UPPER, MODES[target], cwd=ROOT)
         return
@@ -118,9 +139,10 @@ def main(argv):
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
         ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
+        ("upper79", "Verify the size-80 exclusion step and the remaining size-79 profiles"),
         ("coverage", "Verify the extended windows and the p=12,13,14 exclusions"),
         ("lattice", "Check structural inequalities, prefix bounds, masses and controls"),
-        ("check", "Status plus package integrity, inventories, archived candidates and errata"),
+        ("check", "Status, structural and size-80 checks, package integrity, candidates and errata"),
         ("rank", "Replay the historical conditional rank bound inside (4,142,0)"),
         ("candidates", "Reconstruct both failed 81-element candidates from saved model points"),
         ("test", "Run regression tests without any full replay"),
@@ -128,7 +150,7 @@ def main(argv):
         commands.add_parser(key, help=help_text)
     commands.add_parser("set", help="Test a set of distinct rationals").add_argument("values", nargs="+")
     long = commands.add_parser("replay", help="Opt in to a full, potentially long replay")
-    long.add_argument("target", choices=(*MODES, "upper81", "interval", "ap10"))
+    long.add_argument("target", choices=(*MODES, "upper79", "upper81", "interval", "ap10"))
     args = parser.parse_args(argv)
     if args.action in (None, "status", "check"):
         status()
@@ -138,6 +160,8 @@ def main(argv):
         lattice(args.action)
     if args.action in ("check", "coverage"):
         coverage()
+    if args.action in ("check", "upper79"):
+        upper79()
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

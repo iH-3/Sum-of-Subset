@@ -45,7 +45,9 @@ class RepositoryTests(unittest.TestCase):
 
     def test_default_separates_written_bounds_and_receipts(self):
         status = json.loads(self.cli().stdout)
-        self.assertEqual(status["written_bounds"], [71, 80])
+        self.assertEqual(status["written_bounds"], [71, 79])
+        self.assertFalse(status["upper79"]["new_step_replayed_in_status"])
+        self.assertEqual(status["upper79"]["size79_open_profiles"], 5)
         self.assertFalse(status["written_reduction_machine_checked"])
         self.assertFalse(status["fresh_upper_bound_arithmetic_replay"])
         new = status["upper80"]
@@ -128,7 +130,7 @@ class RepositoryTests(unittest.TestCase):
 
     def test_local_document_links(self):
         docs = [*ROOT.glob("*.md"), *(ROOT / "proofs").glob("*.md"),
-                ROOT / "proofs/upper80/README.md", *(ROOT / "research").rglob("*.md")]
+                ROOT / "proofs/upper80/README.md", ROOT / "proofs/upper79/README.md", *(ROOT / "research").rglob("*.md")]
         for doc in docs:
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
                 if link.startswith(("https://", "http://", "#")):
