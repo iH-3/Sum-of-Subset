@@ -1,6 +1,6 @@
 # 子集和包含于四重和集 · 证明与证书审查
 
-> 本文只审查下述历史快照。后续采用的一般上界 80 及其来源见[完整说明](upper80/README.md)。
+> 本文只审查下述历史快照。文中的上界 81 和未决根反映该版本。后续处理见[上界 80 的衔接](upper80/README.md)，最新结论见[项目首页](../README.md)。
 
 2026-12-12 ｜ [iH-3/Sum-of-Subset 固定快照](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1) ｜ main，df8511579988f89593eb4721cf8ae21693d6dea1（12 月 6 日）
 

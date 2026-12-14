@@ -1,38 +1,38 @@
 # 子集和包含于四重和集
 
-设 $A$ 为有限实数集，$V(A)$ 为所有子集和组成的集合，包括空和。若每个子集和都能写成四个 $A$ 中元素的和，允许重复，最大基数 $N$ 是多少？
+设 $A$ 为有限实数集，$\Sigma(A)$ 为所有子集和组成的集合，包括空和。若每个子集和都能写成四个 $A$ 中元素的和，允许重复，最大基数 $N$ 是多少？
 
 $$
-V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le74}.
+\Sigma(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le74}.
 $$
 
-**精确值未知。** [最新证明](proofs/upper74/proof.pdf)排除了 75 元的最后三个分支。若有 74 元解，归一化后它的子集和必须填满从全部负项和到全部正项和的整数区间。962 种排列中已排除 959 种，余下三种见[当前研究问题](RESEARCH_STATUS.md)。
+**[中期研究报告（PDF，6 页）](reports/2026-12-14/interim.pdf)**　[报告目录与源码](reports/README.md) · [完整证明顺序](proofs/README.md) · [待解决的问题](RESEARCH_STATUS.md) · [验证手册](VERIFY.md)
 
-| 阅读目的 | 入口 |
+## 已知结论
+
+- **下界 71**　取 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。其子集和恰为从 $-1674$ 到 $1674$ 的全部整数。[构造证书](baseline/data/construction71.json)给出全部 3,349 个四项表示。
+- **上界 74**　[最新证明](proofs/upper74/proof.pdf)第 1–4 页排除了 75 元的最后三个分支。[整数证书索引](proofs/upper74/README.md)给出核验入口与前置条件。
+- **精确值未知**　74 元的 962 种排列中已排除 959 种。余下三种都要求归一化后的子集和填满整个整数区间。[研究进度](RESEARCH_STATUS.md)列出各支的核心范围与尚待检验的十六个点。
+
+## 仓库导航
+
+| 目录 | 用途 |
 | --- | --- |
-| 核对上界 74 | [9 页证明](proofs/upper74/proof.pdf) · [源码](proofs/upper74/proof.tex) · [整数证书索引](proofs/upper74/README.md) · [复算结果](proofs/upper74/result.txt) |
-| 从 76 到 75 | [11 页证明](proofs/upper75/proof.pdf) · [源码](proofs/upper75/proof.tex) · [整数证书索引](proofs/upper75/README.md) · [复算结果](proofs/upper75/result.txt) |
-| 从 79 到 76 | [15 页证明](proofs/upper76/proof.pdf) · [源码](proofs/upper76/proof.tex) · [程序与整数证书](proofs/upper76/README.md) · [复算结果](proofs/upper76/result.txt) |
-| 查前置引理 | [内部整数格](research/lattice/README.md) · [外点整性](research/lattice/outer.md) · [延长区间](research/coverage/README.md) |
-| 追溯原上界 | [证明顺序与勘误](proofs/README.md) · [上界 79](proofs/upper79/README.md) · [上界 80](proofs/upper80/general.pdf) |
-| 复核或继续研究 | [验证手册](VERIFY.md) · [74 元的三种排列](RESEARCH_STATUS.md) · [一般结构与两个特例](research/README.md) |
+| [reports/](reports/README.md) | 按日期归档阶段报告，标明报告所据的提交 |
+| [proofs/](proofs/README.md) | 构造、逐级上界、勘误、源稿及对应证书 |
+| [research/](research/README.md) | 一般结构引理、外点整性、延长区间与两个独立特例 |
+| [tests/](tests/) | 核对文稿表格、证书错误处理和命令入口 |
+| [baseline/](baseline/) | [原提交 df85115](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1)的完整文件树。旧路径前加 `baseline/`，旧命令在该目录内运行 |
 
-## 一个达到 71 的集合
+## 快速复核
 
-取 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。其子集和恰为从 $-1674$ 到 $1674$ 的全部整数。[构造证书](baseline/data/construction71.json)给出全部 3,349 个四项表示。
+从仓库根目录使用 Python 3.10+ 标准库。以下命令按所需范围选用。
 
-## 如何核对
+| 命令 | 范围 |
+| --- | --- |
+| `python verify.py status` | 核对下界构造和历史回执 |
+| `python verify.py upper74` | 复核 75 元排除和 74 元归约 |
+| `python verify.py check` | 另含前置结构、上界 79、76、75 的计算及仓库数据检查 |
+| `python verify.py test` | 运行回归测试 |
 
-在仓库根目录使用 Python 3.10+。下列命令仅需标准库。第一条核对构造与历史回执，第二条复核 75 元排除和 74 元归约，第三条一并核对前置结构稿与仓库数据。
-
-```sh
-python verify.py
-python verify.py upper74
-python verify.py check
-```
-
-完整有限重放需显式运行 `python verify.py replay upper74`。程序不检查自然语言证明中每个引理的适用性。[测试](tests/)覆盖入口、表格、历史数据和异常处理。
-
-## 旧文件位置
-
-[baseline/](baseline/) 保留[原提交 df85115](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1)的完整文件树。查找旧文件时在原路径前加 `baseline/`，运行旧命令则先进入该目录。历史文稿及其中的研究进度按原样保存，项目当前结论见本页。
+包含历史有限计算的长重放用 `python verify.py replay upper74`。书面归约的适用条件仍需对照[原稿](proofs/README.md)审阅。

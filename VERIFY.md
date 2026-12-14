@@ -1,5 +1,7 @@
 # 验证手册
 
+[项目首页](README.md) · [报告与所据版本](reports/README.md) · [证明依赖](proofs/README.md)
+
 所有下列命令均从新仓库根目录运行。日常检查只需 Python 3.10+ 标准库。Windows 双击根目录的 `verify_windows.bat` 执行默认检查，也可在命令行用它替代 `python verify.py`。Linux 和 macOS 可将 `python` 换成 `python3`。
 
 ## 先用已有回执
@@ -19,7 +21,7 @@
 | `python verify.py candidates` | 仅从基线还原两个旧候选，核对文件哈希、元素和缺失值统计 |
 | `python verify.py rank` | 重放旧快照中末根内的条件秩上界 |
 | `python verify.py set -1/2 0 1/2` | 精确计算所给有理数集的子集和及四重和，输出首个漏值与漏值数 |
-| `python verify.py test` | 运行入口、链接、基线和错误处理的回归测试 |
+| `python verify.py test` | 运行入口、链接、基线和错误处理的回归测试，并独立核对[中期报告的分表](tests/test_interim_20261214.py) |
 
 默认 JSON 中，`written_bounds` 是书面结论 $71\le N\le74$，`upper74` 列出当前证明及三种必要排列的质量超额上限，`upper75` 列出前稿传入的两种排列，`upper76` 记录此前的三次降界，`upper79` 标明传给下一步的五种排列，`upper80` 是已归档的 4,654 根覆盖，`archived_upper81` 是前一上界。`historical_size81_research` 的一根开放记录只反映旧版。`fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 都为假，默认检查只比对历史材料，不执行新增的算术。请配合[归约正文](proofs/upper80/general/proof.md)使用。
 

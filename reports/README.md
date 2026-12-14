@@ -1,0 +1,26 @@
+# 阶段报告
+
+[项目首页](../README.md) · [证明与依赖](../proofs/README.md) · [当前问题](../RESEARCH_STATUS.md) · [核验方法](../VERIFY.md)
+
+## 2026 年 12 月 14 日 · 子集和包含于四重和集
+
+**[阅读中期报告（PDF，6 页）](2026-12-14/interim.pdf)** · [XeLaTeX 源码](2026-12-14/interim.tex) · [所据版本 3119cbc](https://github.com/iH-3/Sum-of-Subset/tree/3119cbcdf84f7029a23c1836a8e01148cf60452d)
+
+报告给出 $71\le N\le74$ 的证明概要。先读第 1 页可以直接核对下界。审查上界时，第 2 页表格中的链接通向各级原稿。第 4、5 页的必要条件仍待判定能否同时实现。
+
+| 页 | 问题 | 详细材料 |
+| ---: | --- | --- |
+| 1 | 怎样用 71 个点覆盖全部 3,349 个子集和？ | [逐值表示](../baseline/data/construction71.json) |
+| 2 | 从实数集合到整数格、从上界 81 到 74，分别用了哪些结论？ | [结构引理](../research/lattice/README.md) · [上界证明顺序](../proofs/README.md) |
+| 3 | 75 元第一支的首个截点为什么至多留下 18 项？ | [前稿的位置分类](../proofs/upper75/frontier.json) · [三个反证](../proofs/upper74/size75.json) |
+| 4 | 如何由 962 种排列得到三种未决排列？ | [核验程序](../proofs/upper74/check.py) · [逐行统计](../proofs/upper74/result.txt) |
+| 5 | 质量界强制哪些整数存在？核心数如何按正负项数拆分？ | [分拆枚举器](../proofs/upper74/cores74.py) · [独立计数测试](../tests/test_interim_20261214.py) |
+| 6 | 补回十六个点后怎样检查完整覆盖？ | [漏掉中段的例子](../research/lattice/proof.pdf) · [待办顺序](../RESEARCH_STATUS.md) |
+
+**复核范围**　报告中的 48 项测试指所据版本。仓库根目录执行 `python verify.py upper74` 复算从上界 75 到 74 的新增算术，执行 `python verify.py test` 另可检查本报告的表格。历史长重放的范围见[验证手册](../VERIFY.md)。
+
+**编译**　在 `reports/2026-12-14/` 中连续运行两次 `xelatex interim.tex`。使用思源宋体、黑体的 Noto CJK 版本或 Windows 宋体和微软雅黑。保留 [71 元构造的矢量图](2026-12-14/figures/cover71.pdf) 可复现图示。只下载源文件时，同一组覆盖区间以公式显示。
+
+## 早期材料
+
+[原仓库报告目录](../baseline/reports/)和[原始回执](../baseline/results/)保留当时文件。旧版上界 81 及开放根只描述相应版本。对照旧稿时，先看[原快照审查](../proofs/audit.md)与[上界 80 的衔接](../proofs/upper80/README.md)，再按[证明目录](../proofs/README.md)查后续采用的版本。

@@ -1,5 +1,5 @@
 * text=auto eol=lf
-*.pdf -text
+*.pdf -text -diff
 *.csv -text whitespace=cr-at-eol
 /verify_windows.bat text eol=crlf
 # The following inputs are hashed byte-for-byte by the standalone proof package.

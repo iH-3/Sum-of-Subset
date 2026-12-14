@@ -138,7 +138,8 @@ class RepositoryTests(unittest.TestCase):
         subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "baseline"], cwd=ROOT, check=True)
 
     def test_local_document_links(self):
-        docs = [*ROOT.glob("*.md"), *(ROOT / "proofs").glob("*.md"),
+        docs = [*ROOT.glob("*.md"), *(ROOT / "reports").rglob("*.md"),
+                *(ROOT / "proofs").glob("*.md"),
                 *(ROOT / "proofs").glob("upper*/README.md"), *(ROOT / "research").rglob("*.md")]
         for doc in docs:
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):

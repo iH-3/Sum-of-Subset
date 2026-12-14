@@ -1,6 +1,6 @@
 # 证明与依赖
 
-[首页](../README.md) · [证明审查](audit.md) · [核验命令](../VERIFY.md) · [当前研究问题](../RESEARCH_STATUS.md)
+[首页](../README.md) · [中期报告](../reports/README.md) · [原快照审查](audit.md) · [核验命令](../VERIFY.md) · [当前研究问题](../RESEARCH_STATUS.md)
 
 ## 71 元下界
 
