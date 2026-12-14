@@ -45,7 +45,10 @@ class RepositoryTests(unittest.TestCase):
 
     def test_default_separates_written_bounds_and_receipts(self):
         status = json.loads(self.cli().stdout)
-        self.assertEqual(status["written_bounds"], [71, 75])
+        self.assertEqual(status["written_bounds"], [71, 74])
+        self.assertFalse(status["upper74"]["new_step_replayed_in_status"])
+        self.assertEqual(status["upper74"]["size74_profiles_remaining"],
+                         {"3300/3300": 17, "3300/3301": 17, "3301/3301": 23})
         self.assertFalse(status["upper75"]["new_step_replayed_in_status"])
         self.assertEqual(status["upper75"]["size75_profiles_remaining"],
                          ["3300/3301", "3301/3301"])

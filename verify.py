@@ -38,7 +38,16 @@ def status():
     if current["inherited_digest"] != old["archived_upper81"]["finite_digest"]:
         raise ValueError("Different inherited finite proof")
     print(json.dumps({
-        "written_bounds": [71, 75],
+        "written_bounds": [71, 74],
+        "upper74": {
+            "proof": "proofs/upper74/proof.pdf",
+            "new_step": "python verify.py upper74",
+            "sizes_excluded": [75],
+            "size75_orders_closed": 3,
+            "size74_profiles_total": 962,
+            "size74_profiles_remaining": {"3300/3300": 17, "3300/3301": 17, "3301/3301": 23},
+            "new_step_replayed_in_status": False,
+        },
         "upper75": {
             "proof": "proofs/upper75/proof.pdf",
             "new_step": "python verify.py upper75",
@@ -106,6 +115,10 @@ def upper79():
     certified_step(ROOT / "proofs/upper79")
 
 
+def upper74():
+    certified_step(ROOT / "proofs/upper74")
+
+
 def upper75():
     certified_step(ROOT / "proofs/upper75")
 
@@ -125,6 +138,11 @@ def check_set(values):
 
 
 def replay(target):
+    if target == "upper74":
+        replay("upper75")
+        upper74()
+        print("PASS_UPPER74_FULL", flush=True)
+        return
     if target == "upper75":
         replay("upper76")
         upper75()
@@ -174,12 +192,13 @@ def main(argv):
         ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
         ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
         ("outer", "Check outer integrality, the 80-point cases and the sharp inequality"),
+        ("upper74", "Verify the size-75 exclusion and the three remaining size-74 profiles"),
         ("upper75", "Verify the size-76 exclusion and the two remaining size-75 profiles"),
         ("upper76", "Verify the size-79, size-78 and size-77 exclusions"),
         ("upper79", "Verify the size-80 exclusion step and the remaining size-79 profiles"),
         ("coverage", "Verify the extended windows and the p=12,13,14 exclusions"),
         ("lattice", "Check structural inequalities, prefix bounds, masses and controls"),
-        ("check", "Status, structural and size-75 to size-80 checks, package integrity, candidates and errata"),
+        ("check", "Status, structural and size-74 to size-80 checks, package integrity, candidates and errata"),
         ("rank", "Replay the historical conditional rank bound inside (4,142,0)"),
         ("candidates", "Reconstruct both failed 81-element candidates from saved model points"),
         ("test", "Run regression tests without any full replay"),
@@ -187,7 +206,7 @@ def main(argv):
         commands.add_parser(key, help=help_text)
     commands.add_parser("set", help="Test a set of distinct rationals").add_argument("values", nargs="+")
     long = commands.add_parser("replay", help="Opt in to a full, potentially long replay")
-    long.add_argument("target", choices=(*MODES, "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
+    long.add_argument("target", choices=(*MODES, "upper74", "upper75", "upper76", "upper79", "upper81", "interval", "ap10"))
     args = parser.parse_args(argv)
     if args.action in (None, "status", "check"):
         status()
@@ -203,6 +222,8 @@ def main(argv):
         upper76()
     if args.action in ("check", "upper75"):
         upper75()
+    if args.action in ("check", "upper74"):
+        upper74()
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

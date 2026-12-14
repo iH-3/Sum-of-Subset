@@ -7,7 +7,8 @@
 | 命令 | 检查范围 |
 | --- | --- |
 | `python verify.py` 或 `python verify.py status` | 核对全部 3,349 条构造表示、两级来源、主目录及回执摘要 |
-| `python verify.py check` | 在默认检查上增加上界 79、76 和 75 的计算、三份前置文稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py check` | 在默认检查上增加上界 79、76、75 和 74 的计算、三份前置文稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py upper74` | 核验[上界 74](proofs/upper74/README.md)。`PASS_UPPER74_STEP` 表示 75 元余下三支已排除，`PASS_SIZE74_REDUCTION` 表示另已核对 74 元的 962 种排列及三条未决记录 |
 | `python verify.py upper75` | 核验[上界 75](proofs/upper75/README.md)，含 76 元的全部 470 种排列、75 元的 468 个排除及余下三种位置的满区间条件。末尾为 `PASS_UPPER75_STEP` |
 | `python verify.py upper76` | 核验[三次降界](proofs/upper76/README.md)，包括 79 元剩余五种排列、78 与 77 元的前缀和全部整数反证。依次输出 `PASS_UPPER78_STEP`、`PASS_UPPER77_STEP`、`PASS_UPPER76_STEP` |
 | `python verify.py upper79` | 核验[上界 79 新稿](proofs/upper79/README.md)的前缀、125 组共用证书、79 元低活动数计数及 90 组额外反证。输出供下一步使用的五种排列，完成标志为 `PASS_UPPER79_STEP` |
@@ -20,19 +21,20 @@
 | `python verify.py set -1/2 0 1/2` | 精确计算所给有理数集的子集和及四重和，输出首个漏值与漏值数 |
 | `python verify.py test` | 运行入口、链接、基线和错误处理的回归测试 |
 
-默认 JSON 中，`written_bounds` 是书面结论 $71\le N\le75$，`upper75` 列出本稿证明与两条未排除记录，`upper76` 记录此前的三次降界，`upper79` 标明传给下一步的五种排列，`upper80` 是已归档的 4,654 根覆盖，`archived_upper81` 是前一上界。`historical_size81_research` 的一根开放记录只反映旧版。`fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 都为假，默认检查只比对历史材料，不执行新增的算术。请配合[归约正文](proofs/upper80/general/proof.md)使用。
+默认 JSON 中，`written_bounds` 是书面结论 $71\le N\le74$，`upper74` 列出当前证明及三种必要排列的质量超额上限，`upper75` 列出前稿传入的两种排列，`upper76` 记录此前的三次降界，`upper79` 标明传给下一步的五种排列，`upper80` 是已归档的 4,654 根覆盖，`archived_upper81` 是前一上界。`historical_size81_research` 的一根开放记录只反映旧版。`fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 都为假，默认检查只比对历史材料，不执行新增的算术。请配合[归约正文](proofs/upper80/general/proof.md)使用。
 
 检查指定集合时，退出码 0 表示满足包含关系，1 表示给定集合违反包含关系，2 表示输入错误或检查未完成。元素须互异。有理数写成分数字符串。子集和超过默认的一百万个状态会中止，不能据此排除该集合。需要从 JSON 读取或修改限制时，使用 [check_set.py](baseline/verification/check_set.py)。
 
 ## 按需完整重放
 
-按所需范围选择一条命令。`upper75` 先完整重放 `upper76`，再核对 76 元排除和 75 元归约。`upper76` 先调用 `upper79`，再复核上界 76 的三次降界。`upper79` 先调用 `upper80`，再核对结构稿、外点整性、活动数 12 至 14 和上界 79 新稿。`upper80` 自身含衔接、新增有限检查和上界 81 的验证。选择 `upper75` 后无需再逐级执行。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
+按所需范围选择一条命令。`upper74` 在 `upper75` 的完整重放之后核验 75 元排除和 74 元归约。`upper75` 先完整重放 `upper76`，再核对 76 元排除和 75 元归约。`upper76` 先调用 `upper79`，再复核上界 76 的三次降界。`upper79` 先调用 `upper80`，再核对结构稿、外点整性、活动数 12 至 14 和上界 79 新稿。`upper80` 自身含衔接、新增有限检查和上界 81 的验证。选择 `upper74` 后无需再逐级执行。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
 
 | 命令 | 运行条件 | 完成标志 |
 | --- | --- | --- |
 | `python verify.py replay interface80` | 核对结构算术、模型、目录及旧末根 | `PASS_UPPER80_INTERFACE` |
 | `python verify.py replay finite80` | 12 项新增检查，含 84 项负控制，不重算继承部分 | `PASS_UPPER80_FINITE`，回执标明 `PASS_NEW_FINITE_CHECKS_ONLY` |
-| `python verify.py replay upper75` | 上界 76 的长重放及本稿全部新增计算 | `PASS_UPPER75_FULL` |
+| `python verify.py replay upper74` | 上界 75 的长重放及本稿全部新增计算 | `PASS_UPPER74_FULL` |
+| `python verify.py replay upper75` | 上界 76 的长重放及 76、75 元的新增计算 | `PASS_UPPER75_FULL` |
 | `python verify.py replay upper76` | 上界 79 的长重放及 79、78、77 元的全部新增计算 | `PASS_UPPER76_FULL` |
 | `python verify.py replay upper79` | 上界 80 的长重放、结构稿、覆盖和上界 79 的标准库核验 | `PASS_UPPER79_FULL` |
 | `python verify.py replay upper80` | 衔接及含继承部分的完整有限验证 | `PASS_UPPER80_FULL`，最终回执的上界为 80 |

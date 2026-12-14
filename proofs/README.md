@@ -16,9 +16,19 @@
 
 [原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
 
+## 从 75 到 74
+
+[上界 74](upper74/proof.pdf)承接下节的三个位置分支。运行 `python verify.py upper74` 核对[整数证书与新目录](upper74/README.md)。
+
+| 页 | 目标 | 核查重点 |
+| --- | --- | --- |
+| 1–4 | 排除 75 元 | 分别从窗口两端计数。前两支逐项验证例外值，第三支累计分配数，最后得到常数为 1、2、70 的整数反证 |
+| 5–7 | 重建 74 元的缺口与间距界 | $P=10$ 的需求至少 163，容量至多 118。$P=13$ 允许编号 4 保留 |
+| 8–9 | 归约 74 元 | 核验 962 种排列及其中七种的 423 种位置。仅余三支，均要求子集和为满区间 |
+
 ## 从 76 到 75
 
-[最新证明](upper75/proof.pdf)承接下节。运行 `python verify.py upper75` 复核[本稿计算](upper75/README.md)。参数 $P$ 按凸包是否相交计数。
+[上界 75](upper75/proof.pdf)承接下节。运行 `python verify.py upper75` 复核[本稿计算](upper75/README.md)。参数 $P$ 按凸包是否相交计数。
 
 | 页 | 目标 | 核查重点 |
 | --- | --- | --- |
