@@ -10,15 +10,53 @@ ROOT = Path(__file__).resolve().parent
 BASE = ROOT / "baseline"
 RESEARCH = ROOT / "research"
 WORK = ROOT / ".work"
+UPPER = ROOT / "proofs/upper80/replay.py"
+LATTICE = RESEARCH / "lattice"
+MODES = {"interface80": "interface", "finite80": "finite", "upper80": "full"}
 
 
 def run_script(script, *args, cwd=BASE, local_imports=False):
-    # The two self-contained research drivers import sibling scripts.
+    # Only drivers with sibling imports need their script directory.
     flags = ["-E", "-s"] if local_imports else ["-I"]
     subprocess.run(
         [sys.executable, *flags, "-S", "-B", "-X", "utf8", str(script), *map(str, args)],
         cwd=cwd, check=True,
     )
+
+
+def capture(script):
+    return subprocess.check_output(
+        [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(script)],
+        cwd=script.parent, encoding="utf-8",
+    )
+
+
+def status():
+    old = json.loads(capture(BASE / "verification/check_status.py"))
+    current = json.loads(capture(UPPER))
+    if current["inherited_digest"] != old["archived_upper81"]["finite_digest"]:
+        raise ValueError("Different inherited finite proof")
+    print(json.dumps({
+        "written_bounds": [71, 80],
+        "construction": old["construction"],
+        "archived_upper81": old["archived_upper81"],
+        "upper80": current,
+        "historical_size81_research": old["size81_research"],
+        "historical_size81_sources": old["size81_research_source_files"],
+        "fresh_upper_bound_arithmetic_replay": False,
+        "written_reduction_machine_checked": False,
+    }, indent=2), flush=True)
+
+
+def lattice():
+    for script, table in (("check_route.py", "check.txt"), ("radius.py", "radius.txt")):
+        actual = capture(LATTICE / script)
+        if actual != (LATTICE / table).read_text(encoding="utf-8"):
+            raise ValueError("Changed lattice table: " + table)
+        print(actual, end="", flush=True)
+    for script in ("check_radius.py", "controls.py"):
+        run_script(LATTICE / script, cwd=LATTICE, local_imports=True)
+    print("PASS_LATTICE_ARITHMETIC", flush=True)
 
 
 def check_set(values):
@@ -32,6 +70,9 @@ def check_set(values):
 
 
 def replay(target):
+    if target in MODES:
+        run_script(UPPER, MODES[target], cwd=ROOT)
+        return
     if target == "ap10":
         run_script(RESEARCH / "ap10/verify.py", cwd=RESEARCH / "ap10", local_imports=True)
         return
@@ -44,8 +85,10 @@ def replay(target):
         data = json.loads(receipt.read_bytes())
         if data["status"] != "PASS_COMPLETE_FINITE_REPLAY" or data["written_upper_bound"] != 81:
             raise ValueError("Expected the full upper-81 replay")
-    else:
+    elif target == "interval":
         run_script(RESEARCH / "interval/verify.py", cwd=dest)
+    else:
+        raise ValueError("Unknown replay target")
 
 
 def main(argv):
@@ -56,19 +99,25 @@ def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action")
     for key, help_text in (
-        ("status", "Check 71, upper-81 receipts and open root IDs (default)"),
+        ("status", "Check 71 and the two archived upper bounds, without arithmetic replay"),
+        ("baseline", "Show the historical snapshot before integration of the upper-80 proof"),
+        ("lattice", "Check structural inequalities, prefix bounds, masses and controls"),
         ("check", "Status plus package integrity, inventories, archived candidates and errata"),
-        ("rank", "Replay the conditional rank bound inside (4,142,0)"),
+        ("rank", "Replay the historical conditional rank bound inside (4,142,0)"),
         ("candidates", "Reconstruct both failed 81-element candidates from saved model points"),
         ("test", "Run regression tests without any full replay"),
     ):
         commands.add_parser(key, help=help_text)
     commands.add_parser("set", help="Test a set of distinct rationals").add_argument("values", nargs="+")
     long = commands.add_parser("replay", help="Opt in to a full, potentially long replay")
-    long.add_argument("target", choices=("upper81", "interval", "ap10"))
+    long.add_argument("target", choices=(*MODES, "upper81", "interval", "ap10"))
     args = parser.parse_args(argv)
     if args.action in (None, "status", "check"):
+        status()
+    elif args.action == "baseline":
         run_script(BASE / "verification/check_status.py")
+    if args.action in ("check", "lattice"):
+        lattice()
     if args.action == "check":
         run_script(ROOT / "proofs/check_errata.py")
         run_script(RESEARCH / "check.py", cwd=ROOT)

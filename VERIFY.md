@@ -6,30 +6,35 @@
 
 | 命令 | 检查范围 |
 | --- | --- |
-| `python verify.py` 或 `python verify.py status` | 核对 71 元构造的每个表示、上界 81 的来源与历史摘要，重建大小 81 的开放根 |
-| `python verify.py check` | 在默认检查上增加勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py` 或 `python verify.py status` | 核对全部 3,349 条构造表示、两级来源、主目录及回执摘要 |
+| `python verify.py check` | 在默认检查上增加结构稿复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py lattice` | 复算一般结构稿的表和对照，交叉检查三张前缀表 |
+| `python verify.py baseline` | 仅显示旧快照的检查结果，供对比历史开放根 |
 | `python verify.py candidates` | 仅从基线还原两个旧候选，核对文件哈希、元素和缺失值统计 |
-| `python verify.py rank` | 单独重放开放根内的秩上界证书 |
+| `python verify.py rank` | 重放旧快照中末根内的条件秩上界 |
 | `python verify.py set -1/2 0 1/2` | 精确计算所给有理数集的子集和及四重和，输出首个漏值与漏值数 |
 | `python verify.py test` | 运行入口、链接、基线和错误处理的回归测试 |
 
-默认 JSON 中，`archived_upper81` 指已有上界；`size81_research` 指尝试排除 81 元集的研究。两个字段分别来自不同的有限系统。默认检查不启动完整证书重放，成功也不代表未闭合根已消失。
+默认 JSON 中，`written_bounds` 是书面结论，`upper80` 是已归档的 4,654 根覆盖，`archived_upper81` 是前一上界。`historical_size81_research` 的一根开放记录只反映旧版。`fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 都为假，默认检查只比对上界所需材料。请配合[归约正文](proofs/upper80/general/proof.md)使用。
 
 检查指定集合时，退出码 0 表示满足包含关系，1 表示给定集合违反包含关系，2 表示输入错误或检查未完成。元素须互异。有理数写成分数字符串。子集和超过默认的一百万个状态会中止，不能据此排除该集合。需要从 JSON 读取或修改限制时，使用 [check_set.py](baseline/verification/check_set.py)。
 
 ## 按需完整重放
 
-以下三个任务相互独立。按要复核的结论选择，避免重新运行无关计算。
+按所需范围选择一条命令。完整的 `upper80` 已包含前两项所需的衔接与有限检查，以及上界 81 的有限验证。无需另跑 `upper81`。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
 
 | 命令 | 运行条件 | 完成标志 |
 | --- | --- | --- |
+| `python verify.py replay interface80` | 核对结构算术、模型、目录及旧末根 | `PASS_UPPER80_INTERFACE` |
+| `python verify.py replay finite80` | 12 项新增检查，含 84 项负控制，不重算继承部分 | `PASS_UPPER80_FINITE`，回执标明 `PASS_NEW_FINITE_CHECKS_ONLY` |
+| `python verify.py replay upper80` | 衔接及含继承部分的完整有限验证 | `PASS_UPPER80_FULL`，最终回执的上界为 80 |
 | `python verify.py replay upper81` | Python 标准库；历史普通模式约 21 分钟 | `PASS_COMPLETE_FINITE_REPLAY`，最终回执的上界为 81 |
 | `python verify.py replay interval` | Python 与 C++17 编译器 | `PASS 7803 cases, 78820 path pairs, 0 survivors` |
 | `python verify.py replay ap10` | Python 与 C++17 编译器 | `FULL REPLAY OK 5419 rows, 239722 path pairs, no survivors` |
 
-前两项每次在根目录的 `.work/` 新建独立输出目录，入口打印具体路径。第三项使用临时编译目录，逐行与参考计数对照。两项 C++ 重放可用环境变量 `CXX` 选编译器、`JOBS` 设并发数。建议在 64 位 Linux 上运行。具体要求见[区间说明](research/interval/README.md)和[十个例外点说明](research/ap10/README.md)。
+除 `ap10` 外各项每次在根目录的 `.work/` 新建独立输出目录，入口打印具体路径。`ap10` 使用临时编译目录，逐行与参考计数对照。两项 C++ 重放可用环境变量 `CXX` 选编译器、`JOBS` 设并发数。建议在 64 位 Linux 上运行。具体要求见[区间说明](research/interval/README.md)和[十个例外点说明](research/ap10/README.md)。
 
-完整重放验证有限系统中的算术。任意实数集到该系统的归约仍需阅读[证明](proofs/README.md)。任何超时、异常、未通过的负面控制或仅重放新增部分的记录均不能代替完整回执。
+[上界 80 的材料说明](proofs/upper80/README.md)列出输入来源、普通模式的重试记录和本次复查范围。完整重放验证有限系统中的算术。任意实数集到该系统的归约仍需阅读[证明](proofs/README.md)。任何超时、异常、未通过的负面控制或仅重放新增部分的记录均不能代替完整回执。
 
 ## 基线与兼容性
 

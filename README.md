@@ -1,34 +1,34 @@
 # 子集和包含于四重和集
 
-给定有限实数集 $A$，记 $V(A)$ 为所有子集和组成的集合，包含空和 $0$。如果每个子集和都能写成四个 $A$ 中元素的和，允许重复，$A$ 最多可以有多少个元素？
+设 $A$ 为有限实数集，$V(A)$ 为所有子集和组成的集合，包括空和。若每个子集和都能写成四个 $A$ 中元素的和，允许重复，最大基数 $N$ 是多少？
 
 $$
-V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le81}.
+V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le80}.
 $$
 
-这里 $N$ 是最大基数。**精确值未知。** 已有 71 元构造。上界 81 由数学归约和有限证书共同支持。上界 80 仍有两个证明缺口。
+**精确值未知。** 71 来自显式构造。计算机辅助上界 80 采用先前的上界 81、12 月的一般归约与 11 月的有限证书。旧仓库的开放根已在这套证书中闭合。新结构稿缩小了后续搜索范围，数值上界仍为 80。
 
-| 目的 | 入口 |
+| 阅读目的 | 入口 |
 | --- | --- |
-| 读证明 | [从 71 元例到上界 81](proofs/README.md) · [上界正文 PDF](baseline/reports/upper81_complete_20261021.pdf) · [审查与勘误](proofs/audit.md) |
-| 继续研究 | [大小 81 的两个缺口和开放根](RESEARCH_STATUS.md) · [两个长数列特例](research/README.md) |
-| 核验结果 | [验证命令与输出含义](VERIFY.md) · [有限证书](baseline/data/upper81_certificates.json.gz) · [上界回执](baseline/results/2026-10-21/upper81/README.md) |
+| 检查上下界 | [证明顺序与勘误](proofs/README.md) · [一般上界 PDF](proofs/upper80/general.pdf) · [在线正文](proofs/upper80/general/proof.md) |
+| 复核计算 | [验证手册](VERIFY.md) · [证书来源与末根](proofs/upper80/README.md) · [本次新增检查回执](proofs/upper80/finite-replay.json) |
+| 继续处理 72 至 80 元 | [当前问题](RESEARCH_STATUS.md) · [结构引理 PDF](research/lattice/proof.pdf) · [半径与质量表](research/lattice/README.md) · [两个等差特例](research/README.md) |
 
 ## 一个达到 71 的集合
 
-取 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。它的子集和恰好是从 $-1674$ 到 $1674$ 的全部整数。[构造证书](baseline/data/construction71.json)给出这 3,349 个整数各自的四项表示。
+取 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。其子集和恰为从 $-1674$ 到 $1674$ 的全部整数。[构造证书](baseline/data/construction71.json)给出全部 3,349 个四项表示。
 
-在仓库根目录运行以下命令，需要 Python 3.10 或更新版本，日常核验只用标准库。
+## 如何核对
+
+在仓库根目录使用 Python 3.10+。下列命令仅需标准库。第一条核对构造、证明来源和回执。第二条重算结构稿的表和对照样本。
 
 ```sh
 python verify.py
+python verify.py lattice
 ```
 
-这会逐个核对表示、比对上界 81 的来源和历史回执，再列出大小 81 的未闭合根。输出中 `fresh_upper_bound_arithmetic_replay` 为 `false`。要重放所有有限反证，请显式运行 `python verify.py replay upper81`。
+完整有限重放需显式运行 `python verify.py replay upper80`。程序不检查自然语言证明中每个引理的适用性。[测试](tests/)覆盖入口、表格、历史数据和异常处理。
 
-## 目录约定
+## 旧文件位置
 
-- [proofs/](proofs/) 串联证明依赖、勘误和补充检查。
-- [research/](research/) 按研究问题组织独立文稿、验证器和原始计数。特例不改变一般上界。
-- [baseline/](baseline/) 完整保留[原提交 df85115](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1)的目录结构和文件内容，包括历史实验和 26 个旧版 Windows 入口。旧相对路径统一加 `baseline/`，或进入该目录再照原文运行。证书清单使用原相对路径和字节哈希。
-- [tests/](tests/) 检查新入口、数据完整性和失败分支。可在根目录运行 `python verify.py test`。
+[baseline/](baseline/) 保留[原提交 df85115](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1)的完整文件树。查找旧文件时在原路径前加 `baseline/`，运行旧命令则先进入该目录。历史文稿及其中的研究进度按原样保存，项目当前结论见本页。

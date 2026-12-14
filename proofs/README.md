@@ -1,6 +1,6 @@
 # 证明与依赖
 
-[首页](../README.md) · [证明审查](audit.md) · [核验命令](../VERIFY.md) · [大小 81 的开放问题](../RESEARCH_STATUS.md)
+[首页](../README.md) · [证明审查](audit.md) · [核验命令](../VERIFY.md) · [当前研究问题](../RESEARCH_STATUS.md)
 
 ## 71 元下界
 
@@ -15,6 +15,12 @@
 | $1426+2B$ | $[1178,1674]$ |
 
 [原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
+
+## 从 81 到 80
+
+[一般实数集的上界](upper80/general.pdf)将下面的上界 81 与大小 81 的结构归约及有限反证结合，推出 $N\le80$。[在线正文](upper80/general/proof.md)给出归约的顺序与适用条件。[证书说明](upper80/README.md)解释旧快照中最后一根如何闭合、如何核对两版目录以及哪些部分本次重放过。旧审查的结论仅限当时的文件。
+
+新研究中的[共同单位、半径与质量](../research/lattice/README.md)独立服务于后续基数。采用上界 80 无需假设已完成这条路线的搜索。
 
 ## 上界 81 需要哪些结论
 
@@ -37,6 +43,6 @@
 | [总体报告第 156 行](../baseline/reports/research_report.tex#L156) | 原剩余类 $C$ 中的元素须在平移后的 $C+\alpha$ 中比较。 |
 | [82 稿第 261 行](../baseline/reports/upper82_complete_20261019.tex#L261) | 等式中的常数为 $290+624-1123=-209$。原来的 $-171$ 只给出较松的上界。[81 稿已有勘误](../baseline/reports/upper81_complete_20261021.tex#L519)。 |
 | [小秩算术第 96 行](../baseline/verification/upper80/structure_arithmetic.py#L96) | 秩 8 须计入负缺陷，核对 $70-(-8)-51=27<36$。只测 $19<36$ 不足。 |
-| [秩 5 的松弛见证](../baseline/data/upper80_rank_gap.json.gz) | 实际 $\lvert D+D\rvert=306$，模型填 326。该点不能实现，尚不能消去整个秩 5。 |
+| [秩 5 的松弛见证](../baseline/data/upper80_rank_gap.json.gz) | 实际 $\lvert D+D\rvert=306$，模型填 326。该点不能实现。整个根另由[完整证书](upper80/general/root.json)处理。 |
 
 上表部分算术由 [check_errata.py](check_errata.py) 独立复核，已接入 `python verify.py check`。对归约条件和实际覆盖的检查过程见[详细审查](audit.md)。原文、历史程序及其哈希保持不变。

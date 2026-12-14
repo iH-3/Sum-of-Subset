@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "baseline"
@@ -30,9 +31,9 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stderr or result.stdout)
         return result
 
-    def test_default_matches_baseline_from_another_directory(self):
+    def test_baseline_from_another_directory(self):
         old = subprocess.check_output([*PYTHON, "verification/check_status.py"], cwd=BASE)
-        status = json.loads(self.cli().stdout)
+        status = json.loads(self.cli("baseline").stdout)
         self.assertEqual(json.loads(old), status)
         self.assertEqual(status["construction"]["identities_checked"], 3349)
         self.assertEqual(status["archived_upper81"]["written_upper_bound"], 81)
@@ -41,6 +42,47 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(research["open_roots"], [[4, 142, 0]])
         self.assertFalse(research["global_upper_bound_certified"])
         self.assertFalse(research["structural_applicability_certified"])
+
+    def test_default_separates_written_bounds_and_receipts(self):
+        status = json.loads(self.cli().stdout)
+        self.assertEqual(status["written_bounds"], [71, 80])
+        self.assertFalse(status["written_reduction_machine_checked"])
+        self.assertFalse(status["fresh_upper_bound_arithmetic_replay"])
+        new = status["upper80"]
+        self.assertEqual(new["inherited_digest"], status["archived_upper81"]["finite_digest"])
+        self.assertEqual(new["archived_roots_closed"], 4654)
+        self.assertEqual(new["archived_open_roots"], [])
+        self.assertEqual(new["archived_negative_controls"], 84)
+        self.assertEqual(new["december_replay_scope"], "PASS_NEW_FINITE_CHECKS_ONLY")
+        self.assertEqual(status["historical_size81_research"]["open_roots"], [[4, 142, 0]])
+
+    def test_fragments_and_receipts_fail_closed(self):
+        driver = load(ROOT / "proofs/upper80/replay.py")
+        with tempfile.TemporaryDirectory() as cwd, patch.object(driver, "HERE", Path(cwd)):
+            with self.assertRaisesRegex(ValueError, "fragment"):
+                driver.parts_data()
+        with patch.object(driver, "parts_data", return_value=b"wrong"):
+            with self.assertRaisesRegex(ValueError, "Changed input"):
+                driver.stage()
+        original = driver.read
+        def modified(path):
+            obj = original(path)
+            if path.name == "finite-replay.json":
+                obj["written_upper_bound"] = 80
+            return obj
+        with patch.object(driver, "read", side_effect=modified):
+            with self.assertRaisesRegex(ValueError, "partial receipt"):
+                driver.stage()
+
+    def test_lattice_rows_match_paper(self):
+        path = ROOT / "research/lattice"
+        table = load(path / "radius.py").rows()
+        self.assertEqual([r[0] for r in table], list(range(72, 82)))
+        self.assertEqual(table[0][1:4], (73, 1, 1))
+        self.assertEqual(table[8][5:], (698, 3230, 6460, 12920))
+        paper = (path / "proof.tex").read_text(encoding="utf-8")
+        for n, *_, radius, mass, outer, total in table:
+            self.assertIn(f"{n}&{radius}&{mass}&{outer}&{total}", paper)
 
     def test_git_snapshot(self):
         if not (ROOT / ".git").exists() or not shutil.which("git"):
@@ -51,7 +93,7 @@ class RepositoryTests(unittest.TestCase):
 
     def test_local_document_links(self):
         docs = [*ROOT.glob("*.md"), *(ROOT / "proofs").glob("*.md"),
-                *(ROOT / "research").rglob("*.md")]
+                ROOT / "proofs/upper80/README.md", *(ROOT / "research").rglob("*.md")]
         for doc in docs:
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
                 if link.startswith(("https://", "http://", "#")):
@@ -105,10 +147,12 @@ class RepositoryTests(unittest.TestCase):
                 check.package_hashes(path)
 
     def test_replay_dispatch_is_isolated(self):
-        from unittest.mock import patch
         project = load(ROOT / "verify.py")
         with tempfile.TemporaryDirectory() as cwd, patch.object(project, "WORK", Path(cwd)), \
                 patch.object(project, "run_script") as run:
+            for target, mode in (("upper80", "full"), ("interface80", "interface"), ("finite80", "finite")):
+                project.main(["replay", target])
+                run.assert_called_with(ROOT / "proofs/upper80/replay.py", mode, cwd=ROOT)
             project.main(["replay", "interval"])
             first = run.call_args.kwargs["cwd"]
             project.main(["replay", "interval"])

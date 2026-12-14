@@ -1,5 +1,7 @@
 # 子集和包含于四重和集 · 证明与证书审查
 
+> 本文只审查下述历史快照。后续采用的一般上界 80 及其来源见[完整说明](upper80/README.md)。
+
 2026-12-12 ｜ [iH-3/Sum-of-Subset 固定快照](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1) ｜ main，df8511579988f89593eb4721cf8ae21693d6dea1（12 月 6 日）
 
 本文中的相对路径及行号均以 [baseline/](../baseline/) 为起点。最近三次提交分别处理等差及逆测试失败分支（df85115）、最后一根的秩差（581abe0）、领先凸包和旧解漏值（1ae5bed）。
