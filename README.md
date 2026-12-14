@@ -3,17 +3,18 @@
 设 $A$ 为有限实数集，$V(A)$ 为所有子集和组成的集合，包括空和。若每个子集和都能写成四个 $A$ 中元素的和，允许重复，最大基数 $N$ 是多少？
 
 $$
-V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le76}.
+V(A)\subseteq A+A+A+A,\qquad \boxed{71\le N\le75}.
 $$
 
-**精确值未知。** 下方给出 71 元构造。[一般上界 76 的证明](proofs/upper76/proof.pdf)从[上界 79](proofs/upper79/proof.pdf)出发，依次排除 79、78 和 77 元。证明用核心点集的质量估计相邻平移的交叠，再向零的另一侧延长覆盖区间，比较必须表示的值数和不同来源的容量。
+**精确值未知。** [最新证明](proofs/upper75/proof.pdf)排除了 76 元集合。任何 75 元解在归一化后，其子集和都必须填满从全部负项和到全部正项和的整数区间。尚未排除的两种排列及三个位置分支见[当前研究问题](RESEARCH_STATUS.md)。
 
 | 阅读目的 | 入口 |
 | --- | --- |
-| 核对三次降界 | [15 页证明](proofs/upper76/proof.pdf) · [源码](proofs/upper76/proof.tex) · [程序与整数证书](proofs/upper76/README.md) · [复算结果](proofs/upper76/result.txt) |
+| 核对上界 75 | [11 页证明](proofs/upper75/proof.pdf) · [源码](proofs/upper75/proof.tex) · [整数证书索引](proofs/upper75/README.md) · [复算结果](proofs/upper75/result.txt) |
+| 从 79 到 76 | [15 页证明](proofs/upper76/proof.pdf) · [源码](proofs/upper76/proof.tex) · [程序与整数证书](proofs/upper76/README.md) · [复算结果](proofs/upper76/result.txt) |
 | 查前置引理 | [内部整数格](research/lattice/README.md) · [外点整性](research/lattice/outer.md) · [延长区间](research/coverage/README.md) |
 | 追溯原上界 | [证明顺序与勘误](proofs/README.md) · [上界 79](proofs/upper79/README.md) · [上界 80](proofs/upper80/general.pdf) |
-| 复核或继续研究 | [验证手册](VERIFY.md) · [76 元的起点](RESEARCH_STATUS.md) · [一般结构与两个特例](research/README.md) |
+| 复核或继续研究 | [验证手册](VERIFY.md) · [75 元的三个分支](RESEARCH_STATUS.md) · [一般结构与两个特例](research/README.md) |
 
 ## 一个达到 71 的集合
 
@@ -21,15 +22,15 @@ $$
 
 ## 如何核对
 
-在仓库根目录使用 Python 3.10+。下列命令仅需标准库。第一条核对构造与历史回执，第二条复核上界 76 的三步新增计算，第三条一并核对前置结构稿与仓库数据。
+在仓库根目录使用 Python 3.10+。下列命令仅需标准库。第一条核对构造与历史回执，第二条复核76 元排除和 75 元归约，第三条一并核对前置结构稿与仓库数据。
 
 ```sh
 python verify.py
-python verify.py upper76
+python verify.py upper75
 python verify.py check
 ```
 
-完整有限重放需显式运行 `python verify.py replay upper76`。程序不检查自然语言证明中每个引理的适用性。[测试](tests/)覆盖入口、表格、历史数据和异常处理。
+完整有限重放需显式运行 `python verify.py replay upper75`。程序不检查自然语言证明中每个引理的适用性。[测试](tests/)覆盖入口、表格、历史数据和异常处理。
 
 ## 旧文件位置
 

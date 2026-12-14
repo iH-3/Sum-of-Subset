@@ -1,6 +1,6 @@
 # 一般上界 76
 
-[15 页证明](proof.pdf) · [XeLaTeX 源码](proof.tex) · [逐项结果](result.txt) · [前稿](../upper79/README.md) · [证明依赖](../README.md)
+[15 页证明](proof.pdf) · [XeLaTeX 源码](proof.tex) · [逐项结果](result.txt) · [续稿](../upper75/README.md) · [前稿](../upper79/README.md) · [证明依赖](../README.md)
 
 对一般有限实数集，承接上界 79，依次排除 79、78 和 77 元。加零保持可行性，故每次只在排除更大基数后，才假设本次反例含零。下界仍由 [71 元构造](../../baseline/data/construction71.json) 给出。
 

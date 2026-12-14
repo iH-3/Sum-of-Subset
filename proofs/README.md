@@ -16,9 +16,19 @@
 
 [原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
 
+## 从 76 到 75
+
+[最新证明](upper75/proof.pdf)承接下节。运行 `python verify.py upper75` 复核[本稿计算](upper75/README.md)。参数 $P$ 按凸包是否相交计数。
+
+| 页 | 目标 | 核查重点 |
+| --- | --- | --- |
+| 1–6 | 控制 76、75 元的缺口，排除 $P=10,11$ | 含奇数的稠密前缀与最后一次标记。75 元若只有一个长尾，下界 1292 比上限大 1 |
+| 7–9 | 排除 76 元 | 不预设首项命中。最后一支的六对标签均互斥，容量至多 54，需求至少 56 |
+| 10–11 | 归约 75 元 | 470 种余下两种。对它们的 72 种插法分别核对，只余三种，均要求子集和填满整个整数区间 |
+
 ## 从 79 到 76
 
-[最新证明](upper76/proof.pdf)按基数从大到小处理。各步都使用下一节的整数格和覆盖计数。运行 `python verify.py upper76` 可重建并核验[新增计算](upper76/README.md)。
+[上界 76](upper76/proof.pdf)按基数从大到小处理。各步都使用下一节的整数格和覆盖计数。运行 `python verify.py upper76` 可重建并核验[新增计算](upper76/README.md)。
 
 | 页 | 目标 | 关键步骤 |
 | --- | --- | --- |
