@@ -1,8 +1,8 @@
 # 一般上界 79
 
-[证明 PDF](proof.pdf) · [XeLaTeX 源码](proof.tex) · [复算结果](result.txt) · [未解的五种排列](../../RESEARCH_STATUS.md) · [依赖顺序](../README.md)
+[证明 PDF](proof.pdf) · [XeLaTeX 源码](proof.tex) · [复算结果](result.txt) · [五种排列的后续排除](../upper76/README.md) · [依赖顺序](../README.md)
 
-设 $A$ 为有限实数集，所有子集和都属于允许重复的四重和集。[一般上界 80](../upper80/README.md)加上本文第 1 至 7 页排除 80 元，得到 **$71\le N\le79$**。第 8 至 11 页另给出 79 元可行集的必要条件，尚未排除该基数。
+设 $A$ 为有限实数集，所有子集和都属于允许重复的四重和集。[一般上界 80](../upper80/README.md)加上本文第 1 至 7 页排除 80 元，得到 **$71\le N\le79$**。第 8 至 11 页另给出 79 元可行集的必要条件，本稿留下的五种排列由[后稿第 4–5 页](../upper76/proof.pdf)全部排除。
 
 ## 证明的关键步骤
 

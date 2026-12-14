@@ -16,9 +16,19 @@
 
 [原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
 
+## 从 79 到 76
+
+[最新证明](upper76/proof.pdf)按基数从大到小处理。各步都使用下一节的整数格和覆盖计数。运行 `python verify.py upper76` 可重建并核验[新增计算](upper76/README.md)。
+
+| 页 | 目标 | 关键步骤 |
+| --- | --- | --- |
+| 1–5 | 排除 79 元 | 估计核心交叠，单侧或双侧延长目标区间，补齐前稿五种排列的排除 |
+| 6–12 | 排除 78 元 | 用前缀控制缺口，分别验证正目标、开窗前提和延长后的分配 |
+| 13–15 | 排除 77 元 | 删去长尾后保留对角和节省，允许第四中心保留，逐个截取连续块 |
+
 ## 从 80 到 79
 
-[最新证明](upper79/proof.pdf)承接下一节的上界 80。加零保持可行，所以 80 元反例必含零。按以下顺序核对。
+[上界 79](upper79/proof.pdf)承接下一节的上界 80。加零保持可行，所以 80 元反例必含零。按以下顺序核对。
 
 | 顺序 | 内容 | 验证入口 |
 | --- | --- | --- |
@@ -26,7 +36,7 @@
 | 2 | [延长区间](../research/coverage/README.md)排除 80 元的 $p=12,13,14$ | `python verify.py coverage` |
 | 3 | [最后四个计数](upper79/README.md)用稠密前缀和凸包计数排除 $P\ge15$。因 $P\ge p$，80 元解不存在 | `python verify.py upper79` |
 
-[新稿第 8 至 11 页](upper79/proof.tex)继续研究 79 元，得到[五种必要排列](../RESEARCH_STATUS.md)。这部分不参与上界 79 的推导。
+[上界 79 第 8 至 11 页](upper79/proof.tex)继续研究 79 元，得到[五种必要排列](upper79/low.json)，作为上界 76 第 4 页的输入。
 
 ## 从 81 到 80
 

@@ -1,0 +1,429 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={子集和包含于四重和集的一般上界 76},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 一般上界 76}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 15}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.42}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/bb75bec87623925ca8b806548725fd2976d7cb8f/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{三次降界与证明顺序}
+设 $A\subset\RR$ 为有限集，$\Sigma(A)$ 为含空和的全体子集和，$4A=A+A+A+A$ 允许重复取项。若 $\Sigma(A)\subseteq4A$，称 $A$ 可行。记最大可行基数为 $N$。
+
+\note{\accentword{定理}\quad $71\le N\le76$。依次排除 79、78 和 77 元。没有对集合施加对称、等差或子集和无缺口的假设。}
+
+下界沿用\old{proofs/README.md}{已有构造}
+\[
+ ([-31,31]\cap\ZZ)\ \cup\ \{\pm93,\pm155,\pm217,\pm713\}.
+\]
+上界从\old{proofs/upper79/proof.pdf}{《一般上界 79》}（下称前稿）出发。加入零保持可行性，故 79 元解必须含零。等到第 5 页排除它，才可同样断言 78 元解含零。同理，第 12 页排除 78 元后，77 元解也必须含零。三步都不需要删点后仍然可行。
+
+\sub{共用前提}
+援引\old{research/lattice/proof.pdf}{《证明路线与结构引理》}（甲）和\old{research/lattice/outer.pdf}{《外点整性与覆盖计数》}（乙）。两端各删四点得 $D$，再各删四点得 $E$。对上述含零解，缩放后 $A\subset\ZZ$，$E$ 含零、两侧非空且生成 $\ZZ$。置
+\[
+ d=n-8=|D|,\quad m=d-9=|E|-1,\quad
+ F(X)=|\Sigma(X)|,\quad K=|D+D|,\quad G=F(D)-2K .
+\]
+令 $D_s=D,D_t=-D$，对 $A,E$ 同样定向。本侧记为 $v$，对侧为 $o$。$D_v,E_v$ 的正项和记为 $S_v,L_{0v}$。$D_v$ 最大的五项为
+\[
+ M_v>N_v>B_v>A_v>R_v=\max E_v,\qquad j_v=M_v-N_v .
+\]
+两侧的 $S_v,L_{0v},M_v,R_v,j_v$ 分别相加记为 $T,L_0,M,R,J$。写 $T_i=i(i+1)/2,\ f(i)=1+\lfloor(i+1)^2/4\rfloor,\ \tau=L_0+1-f(m)$。乙第 3 页的尾部计数给
+\[
+ \Theta=2K-(T-L_0)\le\min(2d+8,J+18,4d+8-J).
+\]
+第 2 至 3 页建立共用的延长与交叠估计。第 4 至 5 页处理前稿的五种排列。第 6 至 12 页从头分类 78 元解。第 13 至 15 页处理 77 元，放宽排列条件并加强延长后的分配计数。
+\newpage
+\titleline{02}{把目标向零的另一侧延长}
+省略本侧下标。外侧四点 $L>c>b>a>M_v$ 的和为 $Q$。写
+\[
+ X=a-M_v,\quad g=b-a,\quad h=c-b,\quad\delta=L-c,
+ \qquad\lambda=\delta-a-b,\quad\alpha=h-a,\quad\beta=\alpha-\delta .
+\]
+若 $y\in\Sigma(D_v)$，则 $Q+y\in4A_v$。四项降序排列，按首次超过 $L,c,b,a$ 的位置分类，减去 $Q$。如\old{research/coverage/proof.pdf}{《延长目标区间》}（丙）第 4 页所列，有首项 $\lambda+D_v+D_v$、普通平移 $Z+D_v$ 及 55 个固定标签（见第 5 页）。中心 $Z$ 为 $\beta,\alpha$ 和下表八个非零编号项。零号标首项。
+\[
+\begin{array}{c|rrrr|c|rrrr}
+i&-4&-3&-2&-1&0&1&2&3&4\\\hline
+Z_i-\lambda&-L_o&-c_o&-b_o&-a_o&0&a&b&c&L
+\end{array}
+\]
+正目标 $1\le y\le S_v$ 必有一项超过。普通平移按 $Z+M_v\le0$、$Z>S_v+M_o$、其余情形分别记低（0）、高（2）、保留（1）。两侧共保留 $P$ 个，按标签计。前稿第 5 页给 $P\le18,\ G\le dP+85$。令 $w_v$ 数正目标区间内缺少的子集和，$w=w_s+w_t=T+1-F(D)$。
+
+\sub{两种宽度及其使用条件}
+短窗取 $W_v=j_v$，长窗取 $W_v=a-N_v=j_v+X$。使用 $[1-W_v,S_v]$ 前，须有 $\delta>W_v$，并有 $[1-W_v,0]\subseteq\Sigma(D_v)$。若已知中央段 $[-S_o+b_0,S_v-b_0]$ 完整，验证两向 $S_o-W_v\ge b_0$ 即足够。于是每侧恰需覆盖 $S_v+W_v-w_v$ 个不同的值。
+
+高中心无贡献。低中心在短窗中只有加 $M_v$ 可能命中。长窗另验 $Z+a\le0$，于是 $Z+N_v\le-W_v$，结论相同。
+
+若四项都没有超过对应点，则首项只能是 $L$，末项必大于 $N_v$，否则损失至少 $\delta$ 或 $a-N_v$。余三项从 $c,b,a,M_v$ 可重复选取，降序后逐项不超过 $c,b,a$，依第一项分成 $5+5+3+1=14$ 个标签。它们与原 55 个标签及低中心加 $M_v$ 一起，组成延长后的固定来源。
+\newpage
+\titleline{03}{用核心质量估计交叠}
+将 $E_v$ 的 $r_v$ 个正点递增记为 $i+e_{v,i}$，$1\le i\le r_v$，补 $e_{v,0}=0$。因 $r_s+r_t=m$，有
+\[
+ \tau=T_{r_s}+T_{r_t}+1-f(m)+\sum_{v,i}e_{v,i}
+ \ \ge\ \sum_{v,i}e_{v,i}\ \ge\ R-m .
+\]
+令 $\phi_v=\min_{0\le i\le r_v}(r_v-i+e_{v,i})$，每侧取实现最小值的前缀。把两侧前缀按原符号与零合成 $Y$。对任何非负整数 $x$，$Y\cup(Y+x)$ 包含在长为 $\max Y-\min Y+x$ 的区间内，因此
+\[
+ |D\cap(D+x)|\ge 2|Y|-1-\max Y+\min Y-x=m+1-\phi_s-\phi_t-x.
+\]
+也可从 $D$ 两端各删 $i=0,\ldots,4$ 个点作 $Y$。依次以 $P_{v,i}$ 表示 $M_v,N_v,B_v,A_v,R_v$。记 $\mathcal B$ 为零、$m+1-\phi_s-\phi_t$ 及五个 $2d-1-4i-P_{s,i}-P_{t,i}$ 的最大值。交叠至少为 $\mathcal B-x$。
+
+\sub{两个可直接用于计算的下界}
+对 $1\le k\le\min(r_s,r_t)$，由 $e_{v,r_v-q}\ge\phi_v-q$ 求和。先取 $q=0,\ldots,k-1$，再取 $q=1,\ldots,k$ 并单计两端的 $e_{v,r_v}$，得
+\[
+ k\mathcal B\ge k(m+2-k)-\tau,\qquad
+ k\mathcal B\ge k(m-k)+R-m-\tau .
+\]
+在第二式中若用到 $e_{v,0}$，其值为零，不增加质量。
+
+\sub{长窗的收益}
+首项含 $\lambda+M_v+D_v$。与保留的 $Z_1+D_v$ 比较，至少重叠 $\mathcal B-X$ 点。两者总容量可扣去这一下界，即使交叠落在窗口外也成立。每开一个长窗，需求增加 $X$，恰好抵消损失估计中的 $-X$。
+
+若有 $l$ 个方向取长窗且该向编号 1 保留，用 $T+J\ge2K+L_0-18$，两向固定来源合计至少要提供
+\[
+                   L_0-18-dP-w+l\mathcal B \tag{1}
+\]
+个值。短窗方向在此式中没有扣任何交叠。
+\newpage
+\titleline{04}{七十九元的五种排列各需多少标签}
+这里 $d=71,m=62,L_0=992+\tau$。前稿第 10 至 11 页已证明只有下页五种排列，且保留数等于实际活动数。四位依次记保留的负编号数、正编号数、$\beta,\alpha$ 的状态。两段保留编号都紧邻零。按表中左右顺序定为 $s,t$。以下使用前稿的结论。
+\begin{center}
+\begin{tabular}{crrrrrr}\toprule
+$P$& $w$ 上界 & 最小秩下界 & $\delta-M-X$ 下界 & $b_0$ & $S_o-j_v$ 下界 & 长窗方向\\\midrule
+13&4&18&108&5&109&$t$\\
+14&8&16&33&8&34&$s,t$\\\bottomrule
+\end{tabular}
+\end{center}
+两侧 $Z_4$ 均高，$\delta>W_v$。短窗已满足中央段要求。长窗方向的低中心只有编号 $-4$ 及可能低的 $\beta$。用前稿每种排列的必要行，分别证明
+\[
+ Z_{-4}+a\le0,\qquad
+ \beta+b+W_v\le0\quad(\beta\text{ 低时}),\qquad
+ W_v-S_o+b_0\le0\quad(\text{长窗时}).
+\]
+前两式对两侧都核算。第二式也保证 $\beta+a\le0$。这 25 个整数反证的校验规则见第 12 页。至此才应用式 (1)。
+
+\sub{单侧和双侧延长}
+若 $P=13$，第 3 页取 $k=1$，得 $\tau+\mathcal B\ge63$，所以至少需要
+\[
+                 992-18-71\cdot13+63-4=110.
+\]
+若 $P=14$，取 $k=2$ 得 $\tau+2\mathcal B\ge124$。为处理 $w$，先设 $\tau<24$。任一侧秩 $16\le r\le46$。若第 $i$ 个正点大于 $1+T_{i-1}$，其后各点的超额至少为 $T_{i-1}+2-i$。而在此范围逐个 $r,i$ 检查有
+\[
+ T_r+T_{62-r}-992+(r-i+1)(T_{i-1}+2-i)\ge24 .
+\]
+故各点都能接在此前的满区间上，$\Sigma(E)$ 无缺口，由前稿第 4 页 $w=0$。若 $\tau\ge24$，取 $k=4$，则 $\tau+2\mathcal B-w\ge120+\tau/2-8\ge124$。两种情形至少都需要 $992-18-71\cdot14+124=104$。
+\newpage
+\titleline{05}{五种排列都缺少固定来源}
+记 $z=(L,c,b,a,-L_o,-c_o,-b_o,-a_o)$，原 55 个固定标签为
+\[
+ C_{ij}=\lambda+z_i+z_j\ (1\le i\le j\le8),\quad
+ U_i=\alpha+z_i,\ V_i=\beta+z_i\ (2\le i\le8),
+\]
+以及 $F_1,\ldots,F_5$，依次为 $g,g-h,g-\delta,g-h-\delta,g-2h-\delta$。两侧从 $2(55+14)+(18-P)$ 起算，最后一项是低中心数上界，因为两侧 $Z_4$ 均高。
+
+\sub{不重复扣除的标签}
+每侧 $C_{11},\ldots,C_{14}$ 因 $Z_4$ 高而超上端。$C_{55},\ldots,C_{58}$ 因 $Z_{-4}+a\le0$ 而低于下端。编号 $-2$ 保留给 $\delta>a+b-M_v+b_o$，故 $\delta-g>a$，排除 $F_3,F_4,F_5$。每侧共扣 11 个。
+
+若 $\beta$ 低，由 $V_3+W_v\le0$ 排除 $V_3,\ldots,V_8$ 和 $\beta+M_v$。又 $Z_{-4}+a\le0$ 给 $L_o\ge\delta-b$，故 $U_5\le V_3$，合计再扣 8 个。若 $Z_3$ 高，另排除 $C_{22},C_{23},C_{24}$。
+
+两侧 $C_{25}$ 还要合扣一个。因为 $C_{25}+a=\delta+h-L_o$，两侧相加为 $-b_s-b_t<0$，而在窗内须各自加 $a$ 后为正。同理 $U_6+a=h-c_o$，再合扣一个。以上标签两两不重复。
+
+\begin{center}\small
+\begin{tabular}{clrrrrr}\toprule
+$P$ & $s/t$ & 端点反证数 & 最小常数 & 至少需要 & 至多可用 & 差额\\\midrule
+13&2301/3211&4&168&110&108&2\\
+13&2301/3301&5&194&110&103&7\\
+13&3201/3301&5&294&110&100&10\\
+13&3300/3301&5&418&110&103&7\\
+14&3301/3301&6&340&104&102&2\\\bottomrule
+\end{tabular}
+\end{center}
+\note{每行容量均不足。因此不存在 79 元解，$N\le78$。从下一页起只需研究含零的 78 元解。}
+\newpage
+\titleline{06}{七十八元的核心中有长连续段}
+现在 $d=70,m=61$。乙的锐下界及第 2 页给
+\[
+ 814=962-148\le G\le70P+85,\qquad 11\le P\le18 .
+\]
+令 $\Delta$ 为 $D+D$ 中只能由自加得到的值数。由甲第 3 页的两次剥离，
+\[
+ F(E)+2(70-\Delta)\le G+6\cdot70-8\le1757 .
+\]
+把 $E$ 的非零绝对值递增排为 $x_1,\ldots,x_{61}$（允许相等，重数至多二）。变号只平移子集和支撑。前 $i$ 项支撑大小 $F_i\ge f(i)$。
+
+\sub{首次小于序号的位置}
+复用前稿第 2 页的递推。若从 $k$ 起 $x_j\ge b_j$，以 $L_{k-1}=f(k-1)$ 起算，
+\[
+ L_j=\min\{2f(j-1),\ L_{j-1}+\min(b_j,\max(j-1,\lfloor(3j-8)/2\rfloor))\}.
+\]
+则 $F(E)\ge L_{61}$。这是按甲第 7 页最后一次标记分支，标记步删去离格项支撑恰好减半，之后才使用本原前缀的增长式。估计 $F(E)+2(70-\Delta)$ 时，取 $k=15$，初值加 8，第一分支加 $2(j-5)$，所用对角和估计见甲第 4、8 页。
+
+若 $15\le j\le43$ 都有 $x_j\ge j$，可用 $b_j=\min(j,43)+\lfloor\max(j-43,0)/2\rfloor$，加强递推末值为 $1761>1757$。故有首个 $15\le i\le43$ 使 $x_i<i$。
+
+\sub{连续段的起点}
+令 $b=\lceil i/2\rceil$。从前 $i$ 项的每个重复值先取一份，再用单值补足到 $b$ 个不同值。它们都属于 $[1,2b-1]$，余下的 $i-b$ 项也互异。前稿第 3 页已核对 $8\le b\le21$ 时任意这样的 $b$ 元子集都有 $2b-1$ 个连续子集和。本次补查 $b=22$。按严格递增顺序每次加入一个数，将支撑位集与自身左移该数位的结果取并。若还缺 $l$ 项，下一项至多 $2b-l$。出现所需连续段即可停止该支。共访问 $5\,620\,832$ 个节点，无失败叶。
+
+余项均不超过已有长度，每加入一项，连续点数至少增加该数。故初始长度下界为 $W_i=2b-1+T_{i-b}$。
+\newpage
+\titleline{07}{从连续段到缺口与质量的约束}
+若 $i>15$，则 $x_i=i-1$，后续取增长下界 $i-1+\lfloor(j-i)/2\rfloor$。若 $i=15$，需分开两种起点。
+
+当 $x_{15}=8$，前 15 项是 $1,\ldots,8$ 各两份少一项，支撑是满区间，长度至少 65。后续用 $\lceil j/2\rceil$。当 $x_{15}\ge9$，从 $W_{15}=43$ 起用 $9+\lfloor(j-15)/2\rfloor$。
+
+每次按上述增量更新 $W_j$。若首次 $x_j>W_{j-1}$，此后各步的模数也大于旧段点数。旧段占有至少 $W_{j-1}$ 个剩余类，每个已占类的最大值平移后给一个新值。因此
+\[
+ F(E)\ge f(j-1)+(62-j)W_{j-1}\ge1862>1757.
+\]
+这里和下文的最小值遍历全部允许的起点与跳过位置。故无跳过，末段至少有 962 点。若八个内部尾点中有一点绝对值至少 962，先删掉它用乙第 2 页 (2)，放回时新增至少 962 个子集和、至多 70 个二和，推出
+\[
+ G\ge f(60)-6\cdot69+8+962-140=1347>1345.
+\]
+故放回八点时也一直相接。记 $h(E)=L_0+1-F(E)$，有
+\[
+ w\le h(E),\qquad F(E)\le G+\Theta\le70P+85+148\le1493 .
+\]
+
+\sub{第二轮前缀}
+若 $x_i\ge x$，第 6 页普通递推从 $k=i+1$ 起取 $b_j=x+\lfloor(j-i)/2\rfloor$。使末值超过 1493 的首个 $x$ 减一，给出 $i=1,\ldots,25$ 的逐项上界
+\[
+\begin{array}{rrrrrrrrrrrrr}
+11&12&12&13&13&14&14&15&15&16&16&17&18\\
+18&19&20&21&21&22&23&24&25&25&26&27&
+\end{array}
+\]
+按表枚举非降序列，每值至多两份。首次有连续 40 点即停止，共 $190\,987$ 次。用增长量 $\lceil j/2\rceil$，若以后首次跳过，所得下界至少 $1610>1493$。到 25 项仍未停止的 13 支都满足 $x_j\ge j$（$11\le j\le25$），用 $k=11$、第 6 页的 43 改成 25，普通递推得 $1525>1493$。
+\newpage
+\titleline{08}{按保留数分类并排除十五至十八}
+设上页停止时有 $i$ 项，质量为 $s_i$，位集有 $F_i$ 个 1。记 $l=61-i$，末项已出现两次时 $u=1$，否则 $u=0$。余项质量至少
+\[
+ b=lx_i+\lfloor(l+u)^2/4\rfloor .
+\]
+因后续一直相接，$F(E)\ge F_i+b$。删去 $F_i+b>70P+233$ 的前缀。对余者逐个检查，缺口 $h_i=s_i+1-F_i$ 满足 $16h_i\le s_i+b-961$。又 $w\le h(E)\le h_i$，故
+\[
+                  16w\le\tau=L_0-961 .
+\]
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+$P$&11&12&13&14&15&16&17&18\\\hline
+$h_i$ 上界&0&2&6&8&14&20&28&32
+\end{tabular}
+\end{center}
+当 $P\le14$，取 $[0,\lfloor s_i/2\rfloor]$ 内最后一个缺口加一为 $b_0$，无缺口取零。核对 $b_0\le8$，$s_i+1-2b_0\ge40$。由取补的对称性，中央段一直相接，至 $E$ 至少有 $962-16=946$ 点。乙第 10 页末段的删点计数给 $\Theta\le4d+13-(M_v-R_v)$。由 $L_0-R_v\ge f(60)-1$，
+\[
+ M_v\le R_v+293+G-F(E)\le293+1065-931+8=435 .
+\]
+因而中央段能接过全部八个尾点，换回符号后 $\Sigma(D_v)$ 包含 $[-S_o+8,S_v-8]$。
+
+\sub{保留数较大时}
+按前稿第 5 至 7 页，八个普通数字编号依次是低、保留、高三段，记录低的个数和非高的个数，另记 $\beta,\alpha$ 两状态。这两状态与编号 3 的状态非降。合并反射，并去掉乙第 4 页 (4) 给出的三类禁例。用前稿相同的正目标分配行，代 $d=70,w\le32$，另加 $16w\le\tau$。每行的形式见下页。用新的整数权重得到
+\begin{center}
+\begin{tabular}{c|rrrr}
+$P$&15&16&17&18\\\hline
+排列数 / 排除数&78 / 78&34 / 34&11 / 11&2 / 2
+\end{tabular}
+\end{center}
+故只余 $11\le P\le14$。全程只用凸包相交，允许保留平移实际不命中。
+\newpage
+\titleline{09}{正目标分配的共用不等式}
+本页说明两类排列共用的行。把每个正目标任选一个表示，分给首项、保留平移、固定标签的不同值数依次记为 $y_0,y_i,f_v$。所有变量非负，所有相邻间距至少为 1。前稿第 5 至 7 页给出如下必要条件。
+\[
+ \begin{gathered}
+ S_v=L_{0v}+A_v+B_v+N_v+M_v,\quad R\ge61,\quad L_0\ge961,\\
+ f_v\le55,\quad f_s+f_t\le84,\quad S_v-w_v\le f_v+\sum_i y_i,\quad y_0\le K,\\
+ y_i\le\min(70,Z_i+M_v,S_v-Z_i+M_o+1)\qquad(i\ne0).
+ \end{gathered}
+\]
+其中 84 来自甲第 3 页的 26 组不交损失。加上各状态的区间限制。记 $u_v=A_v+B_v-2R_v$。对 $A_v,B_v,N_v,M_v$ 各减 $R_v$ 的偏移，取前三个或全部四个，二和超过所取最大偏移的不同值数分别记为 $\pi_v,b_v^*$。乙第 3 页给 $2\pi_v\le u_v+4,\ 2b_v^*\le u_v+8$。删两端最大幅度点，再放回至多 139 对，得
+\[
+ 2K\le 2(R+N_s+N_t+140)+u_s+u_t+8 .
+\]
+
+\sub{块、对与空隙}
+在保留的数字编号和零号中取首尾 $i<j$ 的连续块，置
+\[
+ L'=Z_i-(1+\ind_{i=0})M_o,\qquad H'=Z_j+(1+\ind_{j=0})M_v .
+\]
+外点远于内部极点，首项向普通端的伸出部分被该端罩住。全块分配数至多 $\min(H'-L'+1,H',S_v-L'+1)$，因至少一个普通凸包命中。
+
+对相邻数字编号，含零的两对取距离 $X,X_o$，其余取中心差 $x$。另取 $(\beta,\alpha),(\alpha,3)$，距离均为 $\delta$。若两项都在目录内，容量和须扣除至少 $123-R-x$，这是第 3 页只取 $E$ 的下界。每对单用。
+
+若编号 3 与 4 同时保留，或 $\beta$ 与 3 同时保留，则 $\delta\le M+56+w_v$。前者考察 $(Z_3+M_v,Z_4-M_o)$，后者考察 $(\alpha+M_v,Z_3-M_o)$，其中 $h>\delta$。空隙内只能用 55 个固定标签。
+\newpage
+\titleline{10}{首项贡献和最外间距}
+下取 $11\le P\le14$。有 $T_r+T_{61-r}\le L_0\le70P+232+w$，这里 $r$ 为任一侧核心正秩，故 $r\ge12$。第 9 页的边缘估计也给 $\pi_v\le u_v,\ b_v^*\le u_v+2$，因 $u_v\ge3$ 且计数为整数。直接在中央区间外计尾点二和，得
+\[
+ \begin{aligned}
+ K&\le R+M+1+b_s^*+b_t^*,\\
+ T-K&\ge L_0+R+N_s+N_t-5\ge1084+\tau .
+ \end{aligned}
+\]
+故任一侧 $y_0\ge T-w-70P-84-K\ge12$。本侧四个正编号都不低，跨侧四个负编号都不高，因为首项确实命中。
+
+\sub{间距估计分两种情形}
+若编号 2 保留，编号 1 也保留。首项与这两项各至多有一个值高于 $Z_2+N_v=\delta-X-j_v$，故
+\[
+ \delta-X-j_v+3\ge T-w-70(P-2)-84-K.
+\]
+删去对侧最大幅度点，按第 9 页的两种边缘计数再放回至多 70 对，有
+$K\le R+M_v+N_o+71+b_v^*+\pi_o$。代入并消去 $j_v$ 得
+\[
+ \delta-M-X\ge L_0+R-2-71-70(P-2)-84-3-w
+ \ge 22+70(14-P)+\tau-w .
+\]
+若编号 2 高，只取 $\delta-M-X\ge S_v+1\ge22+70(14-P)$。末步按本页首行允许的 $r$ 核对 $S_v\ge T_{r+4}$。两种情形都有 $\delta>a-N_v$。
+
+\sub{缩小空隙内的固定来源数}
+若编号 4 保留，编号 2、3 均保留。第 9 页第一空隙只可用 $c,b,a$ 的六对、$L$ 减对侧外点的四对、$U,V$ 的六个正加数及五个 $F$，共 21 个。故 $\delta-M\le22+w_v$，与 $X\ge1,\ \tau\ge16w$ 矛盾。
+
+若编号 3 保留且 $h\ge\delta$，则 $Z_2\le\alpha$。第二空隙中正对只能取 $b,a$ 的三对，交叉对只能从 $L,c$ 减对侧点，同一对侧点至多贡献一次，因两值相差 $\delta$。加上六个正加数及五个 $F$，共 18 个，同样矛盾。故编号 4 高，编号 3 保留时 $h<\delta$，此时 $\beta$ 低且 $\alpha$ 不高。
+\newpage
+\titleline{11}{低保留数的目录与加强行}
+两侧编号 4 都高，排除 $C_{11},\ldots,C_{14}$，与原 26 组不交，故 $f_v\le51,\ f_s+f_t\le76$。
+
+若 $P=11$，则 $w=0$，$J\le288+G-F(E)\le181$，$L_0\le1002$，两侧秩至少 25。由 $S_o\ge T_{29}>181$，可取两侧短窗。式 (1) 要求至少 $961-18-11\cdot70=173$ 个固定值，可用至多 $110-8+28+7=137$，矛盾。
+
+\sub{其余三类}
+沿用第 4 页四位编码，前两位取保留编号数 $\ell,n'$。按第 10 页，保留的数字编号紧邻零，$0\le\ell\le4,\,0\le n'\le3$，两侧 $\ell$ 合计不超过 7。$\beta,\alpha$ 状态非降，$n'=3$ 时前者低且后者不高。两侧按字典序合并反射。取 $P=12,13,14$，分别得到 173、72、23 种排列。
+
+用第 8 页相应的缺口界、$16w\le\tau$、第 9 页各行、第 10 页的 $y_0$ 下界 12 和分情形间距界。另用 $R-61\le\tau$、$\Theta\le\min(148,J+18)$及
+\[
+ \begin{aligned}
+ 2K&\le2(R+M+1)+u_s+u_t+16,\\
+ 2K&\le2(R+M_v+N_o+71)+u_v+u_o+12 .
+ \end{aligned}
+\]
+这两行是第 10 页的直接计数与单侧删点计数。首项略去最大或最小自加后分别给 $y_0\le\lambda+M_v+N_v+1,\ y_0\le S_v-\lambda+M_o+N_o+2$。
+
+\sub{分别从两端截去四点}
+第 9 页的连续块，令 $L''=L'+M_o-R_o,\ H''=H'-M_v+R_v$。普通来源每端最多去掉四个值。首项每端最多去掉同端最远四点间的十个二和，余项在 $[\lambda-M_o-R_o,\lambda+M_v+R_v]$ 内。故令 $e=4(j-i+1)+6\ind_{i\le0\le j}$，全块分配数至多 $H''-L''+1+2e$。
+
+含零号时还可分别取 $H''+e$ 和 $S_v-L''+1+e$。每次只截一端，首项已有至少 12 个正目标，去掉至多 10 个仍有命中，故这两个界都有效。
+\newpage
+\titleline{12}{延长后的分配与整数核验}
+正目标已排除 246 种。余下 22 种中，$P=12$ 取两侧短窗，$P=13$ 仅 $t$ 取长窗，$P=14$ 两侧长窗。逐向先证 $W_v\le S_o-8$，长窗还要逐个低中心证 $Z+a\le0$。通过后才使用第 2 页的目录。
+
+保留原分配，增加新目标。记新计数为 $z_i\ge y_i$ 及固定来源 $k_v\ge f_v$，标签池大小为 $q_v=55+14+\#\{\text{本侧低中心}\}$。有
+\[
+ \begin{gathered}
+ S_v+W_v-w_v\le k_v+\sum_i z_i,\quad k_v\le q_v-4,\quad
+ z_0\le\min(K,\lambda+2M_v+W_v),\\
+ z_i\le\min(70,S_v-Z_i+M_o+1,Z_i+M_v+W_v,Z_i+N_v+W_v+1)\quad(i\ne0).
+ \end{gathered}
+\]
+末项只另计一个最大值。用第 3 页 $1\le k\le12$ 及五个截点界约束 $\mathcal B$。把数字编号从零向左右依次连接，沿边 $i\to j$ 取第 9 页距离 $x$，引入 $e_j=\max(0,\mathcal B-x)$，程序仅需其两个下界。容量 $c_0=K$，其余为 70。有 $z_i+z_j+e_j\le c_i+c_j$。全树的 $\sum z_i+\sum e_j\le\sum c_i$，因为依次加入每个子节点时，父节点的整个来源已在并集中，至少有 $e_j$ 个值不会再增加并集。$\alpha,\beta$ 不计入树。
+
+\sub{逐条核对}
+所有行写为 $c+\sum a_i t_i\le0$，变量非负。每份反证给出从零开始的行号和正整数权重，加权后变量系数非负、常数严格为正。证明整数式 $q\le0$ 时临时添加 $1-q\le0$，要求反证用到该行。固定标签 $x$ 若证得 $x+W_v\le0$ 或 $S_v-x+1\le0$，即可剔除。同侧一批独立验证、每批内每个编号只扣一次，再把剩余数作为 $k_v$ 的上界。先做 $s$，再做 $t$。
+\begin{center}\small
+\begin{tabular}{c|rrrrr}
+$P$&正目标排除&延长排除&前提反证&逐项剔除&余下\\\hline
+12&156&17&34&779&0\\
+13&68&4&15&291&0\\
+14&22&1&6&69&0
+\end{tabular}
+\end{center}
+由此排除 78 元，得到 $N\le77$。下一步可以假设 77 元解含零。
+\newpage
+\titleline{13}{七十七元的前缀与对角和节省}
+取 $d=69,m=60$，于是 $L_0=930+\tau$。乙及第 2 页给
+\[
+ 785\le G\le69P+85\le1327,\quad 11\le P\le18,\quad
+ F(E)+2(69-\Delta)\le1733 .
+\]
+按第 6 页把 43 改为 46，加强递推给 $1734>1733$。故有首个 $15\le i\le46$ 使 $x_i<i$。补查 $b=23$ 的稠密子集，共 $8\,603\,763$ 个节点。沿用第 7 页两个起点与增长下界，首次跳过将给 $F(E)\ge1802$，所以最终连续段至少有 931 个点。
+
+\sub{删去一项后的加强估计}
+若有尾点的绝对值至少 931，删去它得 $X$，含零且有 68 点。由甲第 3 页 (2) 连用两次，剥离八点得到 60 元含零集 $Y$。设两侧子集和数超过相应三角数加一的总量为 $\mu$。甲第 4 页 (4) 给
+\[
+ F(Y)\ge f(59)+\mu,\qquad 2\Delta(X)\le2\Delta(Y)+16\le\mu+22+16.
+\]
+故
+\[
+ F(X)-2K(X)\ge F(Y)+2(68-\Delta(X))-6\cdot68+8
+ \ge901+98-408+8=599 .
+\]
+放回该点得 $G\ge599+931-138=1392$，矛盾。因此仍有 $w\le h(E)$ 及 $F(E)\le69P+231\le1473$。
+
+\sub{短前缀}
+按第 7 页逐项递推，前 25 项上界为
+\[
+\begin{array}{rrrrrrrrrrrrr}
+12&12&13&13&14&14&15&15&16&16&17&17&18\\
+19&20&20&21&22&23&24&24&25&26&27&28&
+\end{array}
+\]
+有 $240\,152$ 个首次含连续 40 点的前缀，首次跳过下界为 1570。另 104 个未停止分支均有 $x_j\ge j$（$11\le j\le25$），普通递推给 1482，排除。第 8 页取 $l=60-i$，逐行得 $16h_i\le s_i+b-930$。故 $16w\le\tau$，且
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+$P$&11&12&13&14&15&16&17&18\\\hline
+$h_i$ 上界&2&4&6&10&14&20&28&32
+\end{tabular}
+\end{center}
+\newpage
+\titleline{14}{保留十四个中心时扩大分类}
+对 $P\ge15$ 使用第 8、9 页各行，换成 $d=69$，即质量下界 930，$R\ge60$，普通容量 69，删两点增加至多 137 对，核心交叠下界 $121-R-x$。用 $w\le32$ 与 $16w\le\tau$。四类 $78,34,11,2$ 种排列全部有独立整数反证。
+
+以下 $P\le14$。第 13 页停止前缀的中央段均至少含 40 点，边界 $b_0\le11$，到 $E$ 时至少有 $931-22=909$ 点。由乙第 10 页的估计，$M_v\le289+1051-901+10=449$，故中央段能接到 $D$。又 $T_r+T_{60-r}\le L_0\le69P+230+h(E)$，各侧秩至少为 14。
+
+\sub{首项的三个正目标}
+第 10 页的直接计数可再省两点。若 $N_v-R_v=3$，前三个偏移为 $1,2,3$，第四偏移为 4 或 5 时逐数得 $b_v^*=4$，至少为 6 时只有含第四偏移的对能超出，仍为 4。故此时 $b_v^*\le u_v+1$。若 $N_v-R_v\ge4$，多出的一个单位计入 $N_v$。合起来有
+\[
+ T-K\ge L_0+2R+6-1-2\ge1053+\tau,\qquad
+ y_0\ge1053+\tau-w-69P-84\ge3 .
+\]
+因此负编号不高，正编号不低，且去掉一个极点自加后仍有命中。
+
+\sub{两套目录}
+若 $P\le13$，第 10 页的间距下界改为 $3+69(14-P)$，编号 2 保留时另加 $\tau-w$。编号 2 高时由秩下界 $23,19,16$ 分别核对。于是仍排除编号 4 保留与编号 3 保留且 $h\ge\delta$。$P=11$ 时 $J\le284+844-931=197$，$S_o\ge T_{27}$，两侧可用短窗。式 (1) 需求至少 $930-18-759-2=151>137$。$P=12,13$ 沿用第 11 页目录。
+
+若 $P=14$，允许 $n'=4$，不预设 $\beta$ 低。只要求 $\beta,\alpha$ 及编号 3 的状态非降、两侧四位按字典序排列，去掉乙第 4 页 (4) 中三类禁例，共 160 种。每侧仅在编号 4 高时扣去四个固定标签。
+\newpage
+\titleline{15}{截取延长窗口中的连续块}
+第 11 页各行按 $d=69$ 取值，即 $\Theta\le\min(146,J+18)$，单侧删点的 $72$（79 元）或 $71$（78 元）换成 $70$。$P\le13$ 仍用 $y_0\ge12$。$P=14$ 只用 $y_0\ge3$，省去四点截取后含首项块的两个单侧界，也不加第 10 页的间距与 $h$ 的加强行。
+
+开窗方向按第 12 页。先逐向证明 $W_v\le S_o-11$，长窗验各低中心的 $Z+a\le0$。对 $P=14$ 再逐向证 $\delta>W_v$。延长后用第 12 页的行，把普通容量改为 69，交叠估计取 $m=60$，树向两端接到最后一个保留数字编号。只有编号 4 高时才用 $k_v\le q_v-4$，否则用 $k_v\le q_v$。
+
+\sub{最后两种十四中心排列}
+在 $P=14$ 延长后，对每个数字连续块 $i,\ldots,j$（含单点块），每端各截 $a'=1,2,3,4$ 点。以第 3 页 $P_{v,a'}$ 记余下极点。普通来源每端去掉至多 $a'$ 个值，首项每端去掉至多 $T_{a'}$ 个。同第 11 页，余下的并集包含在两端给出的区间中，故
+\[
+ \begin{aligned}
+ l&=Z_i-P_{o,a'}-\ind_{i=0}M_o,\qquad
+ u=Z_j+P_{v,a'}+\ind_{j=0}M_v,\\
+ \sum_{r=i}^j z_r&\le u-l+1+2\big(a'(j-i+1)+T_{a'-1}\ind_{i\le0\le j}\big).
+ \end{aligned}
+\]
+排列 $2301/4211$ 开窗后即可排除。$3301/3301$ 的两侧各有 71 个固定标签。按 $s,t,s$ 的顺序分三批核验，分别排除 31、35、38 个，依次得到 $k_s\le40,k_t\le36,k_s\le33$。第三批从原来的 71 重新扣除，因而没有重复扣减。每批只用此前已证的行。
+
+\begin{center}\small
+\begin{tabular}{c|rrrrr}
+$P$&正目标排除&延长排除&前提反证&标签反证次数&余下\\\hline
+12&156&17&34&1523&0\\
+13&68&4&15&321&0\\
+14&158&2&15&104&0
+\end{tabular}
+\end{center}
+\note{排除 77 元后得到 $71\le N\le76$。在仓库根目录运行 \texttt{python verify.py upper76} 复核三步新增的有限计算。前置证明及各行的数学依据仍须人工审阅。}
+\end{document}
