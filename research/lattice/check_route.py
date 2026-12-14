@@ -51,6 +51,8 @@ def extreme():
         coeff=[sum(t) for t in zip(*(labels[n] for n in names))]
         require(max(coeff)<=0 and min(coeff)<0,group)
     require(len(groups)==26,'fixed losses')
+    high = {sign+'C1'+str(i) for sign in '+-' for i in range(1,5)}
+    require(high <= labels.keys() and not high & used,'separate high labels')
     return len(labels)-len(groups)+1
 
 def coarse(d,t,q):
