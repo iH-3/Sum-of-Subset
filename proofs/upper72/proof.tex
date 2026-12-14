@@ -1,0 +1,194 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={子集和包含于四重和集的一般上界 72},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 一般上界 72}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 6}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.42}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/aff0512ce10339a7fd7bc8f48f568948a1fa1241/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{七十三元情形的排除}
+设 $A$ 为有限实数集，$\Sigma(A)$ 表示全部子集和，含空和。记 $4A=A+A+A+A$，四项允许重复。称 $\Sigma(A)\subseteq4A$ 的集合可行。
+
+\note{\accentword{定理}\quad 任一可行集都满足 $|A|\le72$。结合下列 71 元构造，一般情形的最大基数 $N$ 只能为 $71$ 或 $72$。}
+\[
+ ([-31,31]\cap\ZZ)\cup\{\pm93,\pm155,\pm217,\pm713\}.
+\]
+构造的核对见\old{proofs/README.md}{区间覆盖证明}。由\old{proofs/upper73/proof.pdf}{《一般上界 73》}，只须排除 73 元解。若有这样的解，必含零，否则加零仍可行。下文引用\old{proofs/size73/proof.pdf}{《七十三元归约与对称情形》}（前稿）定理二及其第 2 至 7 页。只用一般情形的归约。
+
+\sub{六个分支共用的记号}
+经缩放及必要的反射，可设 $A\subset\ZZ$ 且 $\Sigma(A)$ 填满从负项和至正项和的整数区间。下文区间均取整数点。对集合 $X$ 写 $X_s=X,\ X_t=-X$。方向 $v$ 的对侧记 $o$。从 $A$ 两端各去四点得 $D$，再各去四点得 $E$。按降序写
+\[
+ \underbrace{L_v>c_v>b_v>a_v}_{A_v\text{ 的前四点}}>
+ \underbrace{M_v>N_v>B_v>A'_v>R_v}_{D_v\text{ 的前五点}}.
+\]
+其中 $|D|=65,\ |E|=57,\ R_v=\max E_v$。记 $r_v$ 为 $E_v$ 正项数，$S_v$ 为 $D_v$ 正项和。于是 $r_s+r_t=56$，$D_v$ 有 $r_v+4$ 个正项。令
+\[
+ g_v=b_v-a_v,\quad h_v=c_v-b_v,\quad
+ \lambda_v=L_v-a_v-b_v-c_v,\quad U_v=S_v-\lambda_v .
+\]
+前稿从 986 种排列中只留下下表六支。$P$ 为前稿的保留来源数，表中数字为 $\tau=\sum_{x\in E}|x|-812$ 的上限。
+\begin{center}
+\begin{tabular}{ccrr}\toprule
+$P$&两侧排列&$r_s=27$&$r_s=28$\\\midrule
+12&3300/3300&15&22\\
+13&3300/3301&16&23\\
+14&3301/3301&12&23\\\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\titleline{02}{从另一端增加一个平移}
+记 $C=A\setminus\{L_s,-L_t\}$。本侧正项和为 $2L_v+U_v$。前稿检查 $2L_v+x$ 的表示，证明 $0\le x\le U_v$ 时
+\[
+ x\in(C_v+C_v)\cup\{L_v-L_o\}. \tag{1}
+\]
+改看对侧的 $2L_o-x$。取 $Y_o$ 为 $D_o$ 前五点之一，定义
+\[
+ \kappa_v=L_o-2c_o,\quad T_3=\kappa_v-Y_o-1,\quad
+ T_4=\kappa_v+h_o-Y_o-1,\quad T_*=\kappa_v+h_o-R_o-1 .
+\]
+每支先用整数证书核验
+\[
+ c_v<\kappa_v,\qquad T_*<\min(2L_o-4c_o,\ L_v-c_o,\ \kappa_v+a_v). \tag{2}
+\]
+
+\sub{按极点的使用次数分类}
+若 $1\le x\le T_3$ 或 $1\le x\le T_4$，则 $4c_o<2L_o-x<2L_o$。因 $U_o>0$ 且子集和填满区间，这也是必须表示的数。至少用一次 $L_o$，四次过大。用三次时第四项只能是 $-L_v$，因 $c_v<L_o$，故 $x=L_v-L_o$。用两次时，余下两点若含 $-L_v$ 就有 $x\ge L_v-c_o$，与 (2) 矛盾。故此时 $x\in C_v+C_v$。
+
+恰用一次时，余下三项 $c_o\ge y_1\ge y_2\ge y_3$ 的和为 $L_o-x$。
+
+\accentword{上端为 $T_3$。} 三项和严格大于 $2c_o+Y_o$，故 $y_3>Y_o$。从
+\[
+ \{c_o,b_o,a_o\}\cup\{d\in D_o:d>Y_o\}
+\]
+取可重复的无序三元组，每组将 $L_o-y_1-y_2-y_3$ 加入候选清单。
+
+\accentword{上端为 $T_4$。} 三项和严格大于 $c_o+b_o+Y_o$。除非 $y_1=y_2=c_o$，仍有 $y_3>Y_o$。若前两项均为 $c_o$，则 $x=\kappa_v-y_3$。由 (2) 排除 $y_3\le-a_v$。若 $y_3\in D_o$，把整个 $\kappa_v+D_v$ 计作第四个平移。故只须从上述三元组清单去掉形如 $(c_o,c_o,d)$、$d\in D_o$ 的项，其余仍保留。
+\newpage
+\titleline{03}{两截点之间有多少个表示值}
+只计 $x>M_v$。展开式 (1) 的右侧，只需 $D_v+D_v$ 及中心为 $a_v,b_v,c_v$ 的三个平移 $z+D_v$，再加 16 个固定值。它们是 $L_v-L_o$、本侧三点中可重复的六个两两和及本侧与对侧三点的九个差。其余含负外点的和至多为 $M_v$。第 2 页的两种对侧区间也用这些来源，再补入相应三元组清单，$T_4$ 情形另加第四个平移。
+
+记各中心为 $z_1<\cdots<z_n$，$z_0=M_v$，上端 $T$ 取 $U_v,T_3,T_4$ 之一。取 $0\le i\le j\le n$，检查 $(l,H]$。$Y_v,Y'_o$ 各自任选相应方向的前五点。下述尾点指各方向的 $M,N,B,A'$ 四个数。
+
+\sub{左截点与二和}
+若 $i=0$，取 $l=M_v+Y_v$，二和超过 $l$ 要求两点都大于 $Y_v$，只列这些点的无序对。若 $i>0$，取 $l=z_i+Y_v$，或取 $l=z_i$ 并验证 $z_i\ge z_{i-1}+R_v$。两种取法均有 $l\ge M_v+R_v$，故二和只列四个尾点的十个无序对。
+
+对于 $k\le i$，将 $z_k$ 加本侧四个尾点列入清单即可。唯一例外是 $l=z_i$ 时的第 $i$ 个平移，它在截点右边恰有 $r_v+4$ 个点，直接计入容量。
+
+\sub{右截点与中间的平移}
+若 $j=n$，取 $H=T$。否则取 $H=z_{j+1}-Y'_o-1$ 或 $H=z_{j+1}-1$，须验 $H\le T$。后者在 $j+2\le n$ 时还须验 $z_{j+2}\ge z_{j+1}+R_o$。故 $k>j$ 时只须列 $z_k$ 减对侧四个尾点。若 $H=z_{j+1}-1$，第 $j+1$ 个平移改计容量 $r_o+4$。
+
+每个 $i<k\le j$ 的平移计 $|E|=57$，另列两侧共八个尾点的平移。记总容量为 $B$，清单为 $\mathcal L$。已证明不在 $(l,H]$ 内的条目有 $e$ 个，则
+\[
+ H-l-B\le|\mathcal L|-e . \tag{3}
+\]
+重复值分开计只会放宽上界。若 $H\le l$，式 (3) 自动成立。
+\newpage
+\titleline{04}{用整数反证限制内部最大值}
+每行写为整系数仿射式 $q\le0$，所有变量为非负整数。选若干行用正整数权重相加，若变量系数均非负且常数严格为正，即得反证。验证 $q\le0$ 时，或直接看各系数与常数均非正，或临时加入 $1-q\le0$ 后反证。证明清单中的 $x$ 可去掉，只须验证 $x-l\le0$ 或 $H+1-x\le0$。每条新行仅使用在它之前已成立的行。
+
+\sub{示例与核验总数}
+取 $P=12,\ r_s=27$ 的第一条新行。用 $T=U_s$，$i=2,j=3$，验过 $a_s+R_s\le b_s$ 后取 $l=b_s$。计入容量 $31+57$。清单有固定值 16 个、尾点二和 10 个、$a_s$ 的尾点 4 个及 $c_s$ 的尾点 8 个。证书逐一剔除 29 项，故 $U_s-b_s\le88+9=97$。
+
+下表列出式 (3) 按上端分类的使用次数。先在每支加入共用行，再在各子支分别加入其余行。三列次数均已包含共用行，每条共用行只计一次。
+\begin{center}\small
+\begin{tabular}{rrrrrrrl}\toprule
+$P$&$r_s$&共用行&子支&$U_v$&$T_3$&$T_4$&结论\\\midrule
+12&27&98&0&35&10&53&矛盾\\
+13&27&79&0&23&9&47&矛盾\\
+14&27&20&0&13&0&7&矛盾\\
+12&28&68&8&297&65&130&余 1 支\\
+13&28&48&10&399&77&161&余 2 支\\
+14&28&75&5&193&56&78&余 1 支\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{子支覆盖全部情况}
+余下 $r_s=r_t=28$。令 $m=\max(M_s,M_t)\ge32$。同码可反射取 $M_s\ge M_t$，异码另查 $M_t\ge M_s+1$。每个方向先分为 $32$ 至 $35$、$36$ 至 $39$、$40$ 至 $46$ 及 $m\ge47$。最后一段在 $P=12$ 时先证 $m\le121$，从 47 起每 15 个整数一组。其余按 $47$ 至 $69$、$70$ 以上（含 70）分组。
+
+19 个 $m\ge36$ 的子支均有反证。另四支都得到下页同一组界。全过程没有令正负两侧的点集相同。
+\newpage
+\titleline{05}{从共同参数范围生成候选}
+对每个 $m\le35$ 的子支，分别核对两个方向各 16 个不等式，得到下列闭区间。下文只用这些界与 $r_s=r_t=28$，放弃排列和两侧大小次序的限制。
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}\toprule
+ & $S$&$a$&$b$&$c$&$g$&$h$&$\lambda$&$U-c$\\\midrule
+下界&528&95&162&229&61&63&264&23\\
+上界&545&108&174&240&71&70&281&33\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{第一步，先处理例外值}
+$D$ 两侧各有 32 项，分别在 $[1,35]$ 中去掉三项。单侧和至多 545 的选择有 237 种。对两侧使用同一范围，反射后只需 $237\cdot238/2=28\,203$ 对。
+
+$D$ 在 $[-35,35]$ 内只缺六点。对 $|x|\le58$，该区间与它关于 $x/2$ 的反射有 $71-|x|\ge13$ 个公共点。去掉双方所缺的至多 12 个点，仍有 $d,x-d\in D$。又因 $L_v=\lambda_v+a_v+b_v+c_v$，
+\[
+ |L_s-L_t|\le17+13+12+11=53 .
+\]
+故式 (1) 的例外已经在 $D+D$ 中。两侧均须 $[0,U_v]\subseteq C_v+C_v$。
+
+\sub{第二步，先枚举同侧三点}
+$U_v\le273$。在 $[0,273]$ 内，$C_v+C_v$ 可由下列并集截取得到，式中省略本侧下标。
+\[
+ \mathcal B_v=(D_v+D_v)\cup\bigcup_{z=a,b,c}(z+D_v)\cup\{2a,a+b\},
+ \qquad
+ \mathcal B_v\cup\{b-a_o,c-b_o,c-a_o\}.
+\]
+其余正外点和至少为 $\min(a+c,2b)>273$，同名外点的差绝对值至多 13，其他差为负。负外点加 $D_v$ 也为负。
+
+枚举表内 $a,b,c$，检查两间距及 $S-281-33\le c\le S-264-23$。到 $\max(c+23,S-281)$ 为止，$\mathcal B_v$ 的非负缺口只能在 $[54,79]$ 内至多两个、$[121,145]$ 内至多一个。这是三项跨侧差能填补的全部范围。
+\newpage
+\titleline{06}{补回两个极点，核对四重和集}
+\sub{第三步，配对并恢复极点}
+对同一 $D$ 的两侧三元组取笛卡尔积。用真实的跨侧差补入 $\mathcal B_v$，令 $\rho_v$ 为所得并集从 0 开始连续覆盖的最后一点。超过 273 的部分可忽略。对每一侧枚举所有整数
+\[
+ \max(264,S_v-\rho_v,S_v-c_v-33)
+ \ \le\ \lambda_v\ \le\
+ \min(281,S_v-c_v-23).
+\]
+这恰是 $\lambda_v$ 的表中范围再加 $U_v\le\rho_v$ 和 $23\le U_v-c_v\le33$。取 $L_v=\lambda_v+a_v+b_v+c_v$。两侧取值相互独立，故不遗漏任何极点组合。
+
+\sub{第四步，直接计算}
+恢复 $A$ 后，令 $Q_v=L_v+c_v+b_v+a_v$。求 $J=\{x+y:x,y\in A\}$，再求 $J+J$。由前稿的满区间结论，若 $A$ 可行，必有
+\[
+ [-S_t-Q_t,\ S_s+Q_s]\subseteq J+J .
+\]
+用位集合保存和集，将 $J$ 的各值加 $2L_t$ 作下标。对每个 $y\in J$ 将位集合左移 $y+2L_t$ 位再取并，得到偏移 $4L_t$ 的 $J+J$。
+\begin{center}
+\begin{tabular}{lr}\toprule
+核对对象&数量\\\midrule
+内层集合 $D$（合并反射）&28\,203\\
+两侧各有至少一个三元组的 $D$&128\\
+由此生成的两侧三元组配对（含 $D$）&982\\
+两侧都能补回极点的配对&20\\
+逐个核对的完整集合 $A$&845\\
+满足区间包含关系的集合&0\\\bottomrule
+\end{tabular}
+\end{center}
+每组至少缺四个整数。运行 \texttt{python verify.py upper72} 可核对本稿的整数反证和枚举。另用回归测试直接对绝对值逐项取子集和，再平移回原位置，并逐次加四次 $A$，可独立核对全部漏值数。
+
+\note{六支均排除，故 $71\le N\le72$。若有 72 元解，它必含零，否则加零就与本定理矛盾。含零的原点对称集必为奇数阶，故只余非对称的 72 元问题。}
+\end{document}

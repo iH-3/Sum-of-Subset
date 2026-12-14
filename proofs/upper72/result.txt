@@ -1,0 +1,11 @@
+P r shared branches forward three four boxes
+12 27 98 0 35 10 53 0
+12 28 68 8 297 65 130 1
+13 27 79 0 23 9 47 0
+13 28 48 10 399 77 161 2
+14 27 20 0 13 0 7 0
+14 28 75 5 193 56 78 1
+PASS_SIZE73_BOXES
+sides inner joint triples paired direct min_missing
+237 28203 128 982 20 845 4
+PASS_UPPER72_STEP

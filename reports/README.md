@@ -2,17 +2,23 @@
 
 [项目首页](../README.md) · [证明与依赖](../proofs/README.md) · [当前问题](../RESEARCH_STATUS.md) · [核验方法](../VERIFY.md)
 
+## 2026 年 12 月 14 日 · 上界降至 72
+
+[排除 73 元的证明（PDF，6 页）](../proofs/upper72/proof.pdf) · [源码](../proofs/upper72/proof.tex) · [整数证书与枚举](../proofs/upper72/README.md) · [复算表](../proofs/upper72/result.txt)
+
+一般情形现为 **$71\le N\le72$**。第 2 页从对侧极点导出第四个平移，第 3 至 4 页给出六支的整数反证或参数界，第 5 至 6 页直接排除 845 个完整候选。运行 `python verify.py upper72` 可复核新增步骤。
+
 ## 2026 年 12 月 14 日 · 73 元归约与对称情形
 
 [研究报告（PDF，8 页）](../proofs/size73/proof.pdf) · [源码](../proofs/size73/proof.tex) · [复算说明](../proofs/size73/README.md)
 
-若 $A=-A$，最大值恰为 71。一般情形仍为 $71\le N\le73$。第 6 页列出 73 元的六个未决分支，第 7 页给出二重和集的必要区间，第 8 页逐个排除剩余对称候选。
+若 $A=-A$，最大值恰为 71。当时一般情形为 $71\le N\le73$。第 6 页列出 73 元的六个未决分支，第 7 页给出二重和集的必要区间，第 8 页逐个排除剩余对称候选。
 
 ## 2026 年 12 月 14 日 · 上界降至 73
 
 [后续证明（PDF，5 页）](../proofs/upper73/proof.pdf) · [源码](../proofs/upper73/proof.tex) · [验证材料](../proofs/upper73/README.md)
 
-中期报告留下的三种 74 元排列均已排除。新的范围为 $71\le N\le73$。运行 `python verify.py upper73` 可复核七个分支的整数反证。
+中期报告留下的三种 74 元排列均已排除。该阶段的范围为 $71\le N\le73$。运行 `python verify.py upper73` 可复核七个分支的整数反证。
 
 ## 2026 年 12 月 14 日 · 上界为 74 时的中期报告
 
