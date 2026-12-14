@@ -1,0 +1,11 @@
+P=12 shared=46 I=182 K=10 T=11 W=9 excluded=15968
+P=12 r<=27 additional=58 constant=6
+P=12 r=28 additional=108 constant=84
+P=13 shared=51 I=112 K=0 T=0 W=0 excluded=8718
+P=13 r<=27 additional=4 constant=3
+P=13 r=28 additional=31 constant=28
+P=13 r=29 additional=20 constant=168
+P=13 r>=30 additional=6 constant=2
+P=14 shared=31 I=40 K=0 T=0 W=0 excluded=3021
+P=14 r<=28 additional=9 constant=7
+PASS_UPPER73_STEP

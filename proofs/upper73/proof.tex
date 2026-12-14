@@ -1,0 +1,163 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={子集和包含于四重和集的一般上界 73},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 一般上界 73}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.42}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/6051a3fe6bd91b2c228390e69ccaee5468b3380e/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{三种排列都不能覆盖整个窗口}
+设 $\Sigma(A)$ 是有限实数集 $A$ 的全部子集和，含空和。记 $4A=A+A+A+A$，允许重复取项。若 $\Sigma(A)\subseteq4A$，称 $A$ 可行。记可行集的最大基数为 $N$。
+
+\note{\accentword{定理}\quad 每个可行集至多有 73 个元素。因此 $71\le N\le73$。}
+
+下界沿用\old{proofs/README.md}{七十一元构造}。由\old{proofs/upper74/proof.pdf}{《一般上界 74》}（前稿）第 1 至 4 页，只需排除 74 元。若 $0\notin A$，添零保持可行性而得到 75 元，故 $0\in A$。以下按前稿第 5 至 9 页归一化。两端各去四点得 $D$，再各去四点得 $E$。有
+\[
+ A\subset\ZZ,\quad 0\in E,\quad |D|=66,\quad |E|=58,\quad K=|D+D|\ge131.
+\]
+末式由最小项加全体、最大项加全体的两条递增链得到。前稿还证明 $\Sigma(A)$ 填满全部负项和到全部正项和之间的整数。
+
+\sub{必须同时满足的条件}
+从两个方向看同一集合，记 $A_s=A,A_t=-A$，$D,E$ 同理。本侧为 $v$，对侧为 $o$。令 $r_v$ 为 $E_v$ 的正项数，$S_v$ 为 $D_v$ 的正项和，$\tau=\sum_{x\in E}|x|-841$。有 $r_s+r_t=57$，$D_v$ 恰有 $r_v+4$ 个正项。令 $P$ 为两侧保留的普通来源总数，不计零号。前稿只余下表三种排列。
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+$P$&排列&保留附加中心的方向&$\tau$ 上限&本稿所用的 $r=r_s$ 分类\\\midrule
+12&3300/3300&无&17&$\le27,\ =28$\\
+13&3300/3301&$t$&17&$\le27,\ =28,\ =29,\ \ge30$\\
+14&3301/3301&$s,t$&23&$\le28$\\\bottomrule
+\end{tabular}
+\end{center}
+两侧同码时反射保留该排列和附加中心的位置，故可令 $r_s\le28$。异码时方向已定，保留全部秩。没有假定 $A=-A$。
+
+旧计数容许一些固定值占用已由其他来源计过的位置。下文在同一窗口内取两个截点，逐项检查哪些值能落在二者之间。对 $P=12$ 还要把中段和中段外的候选分开计算。
+\newpage
+\titleline{02}{向左延长后重新列出所有来源}
+省略本侧下标。$D_v$ 的前五大点为 $M>N_v>B>A_v'>R=\max E_v$，这里用 $A_v'$ 区别于集合 $A_v$。外侧四点为 $L>c>b>a>M$，和为 $Q$。置
+\[
+ X=a-M,\quad g=b-a,\quad h=c-b,\quad\delta=L-c,\quad
+ \lambda=\delta-a-b,\quad \alpha=h-a,\quad\beta=\alpha-\delta .
+\]
+数字中心和附加中心分别为
+\[
+ (Z_{-4},\ldots,Z_4)=\lambda+(-L_o,-c_o,-b_o,-a_o,0,a,b,c,L),
+ \qquad Z_\alpha=\alpha,\quad Z_\beta=\beta ,
+\]
+其中 $\lambda$ 逐项相加。首项为 $\lambda+D_v+D_v$，普通来源为 $Z_i+D_v$。
+
+把 $-3$ 至 $3$ 按序排成保留链。若保留 $\alpha$，将其放在最前面。编号 $4$ 高，即 $Z_4>S_v+M_o$。编号 $-4,\beta$ 及未保留的 $\alpha$ 低，即 $Z_i+M\le0$。
+
+\sub{改变窗口，保留前提}
+$3300$ 取 $H=M$，$3301$ 取 $H=a$。令 $Y\in\{N_v,B,A_v',R\}$，$W=H-Y$。前稿用 $Y=N_v$。扩大时先证 $\delta>W$。任意整数 $y\in[1-W,S_v]$ 都使 $Q+y$ 落入 $\Sigma(A_v)$，因为 $Q>W$ 且 $Q+S_v$ 为正项和。故必须逐点表示。
+
+如\old{proofs/upper76/proof.pdf}{《一般上界 76》}第 2 页，将降序四元组与 $(L,c,b,a)$ 逐项比较，减去 $Q$。有一项超过相应上限时，沿用首项、普通来源和原 55 个固定标签。高中心不能命中。每个低中心满足 $Z_i+H\le0$，短窗来自定义，长窗由前稿核验。因此低中心只须另列 $Z_i+x$，其中 $x\in D_v,\ x>Y$。
+
+若四项逐项不超过上限，首项小于 $L$ 将至少损失 $\delta$，末项至多为 $Y$ 将至少损失 $a-Y\ge W$。故四元组必为 $(L,u_1,u_2,u_3)$。从降序表 $(c,b,a,M,N_v,B,A_v')$ 中只留大于 $Y$ 的项，列可重复的降序三元组，要求 $u_2\le b,\ u_3\le a$，记录 $u_1+u_2+u_3-c-b-a$。
+
+原窗可直接用前稿最后留下的标签。扩大时重列上述全部固定值。新不等式只用原集合的参数，不把原窗的分配数移到新窗。
+\newpage
+\titleline{03}{两截点之间能覆盖多少个整数}
+把保留链分成连续三段。中段可空且不含零号。左段正向读，右段逆向读，分别取 $\epsilon=1,-1$，令 $u=v,o$。在每段中把数值乘以 $\epsilon$，使中心递增。变换后窗口左端减一为 $e$，即 $-W$ 或 $-S_v-1$。
+
+空段取截点 $t=e$。非空段以末项 $i$ 定截点，每次先证 $t\ge e$。两种作法如下，$\mathcal U_u=(A'_u,B_u,N_u,M_u)$。
+
+\sub{在中心右方截取}
+取 $Y'\in\{M_u,N_u,B_u,A'_u,R_u\}$，
+\[
+ t=\epsilon Z_i+Y'+\ind_{i=0}M_u.
+\]
+普通来源 $j$ 只列 $\epsilon Z_j+x$，$x\in\mathcal U_u$。零号只列 $\epsilon\lambda+x+x'$，$x,x'\in\mathcal U_u$，无序且可重复。未列的普通值不超过 $t$。未列的零号值至多为 $\epsilon\lambda+M_u+R_u$，当 $i=0$ 时被截住，否则要求末项为数字中心，它在该方向距零号至少 $a_u>M_u$。
+
+\sub{直接在中心截取}
+仅在 $\epsilon i=1,2,3$ 时取 $t=\epsilon Z_i$。分别验证 $X_u,g_u,h_u$ 中对应的一项至少为 $R_u$。于是此前普通中心距截点至少为 $R_u$，且 $t-\epsilon\lambda\ge M_u+R_u$。此前各项仍按上段列例外。末项越过中心的点恰有 $r_u+4$ 个，直接计入容量，不再列其尾点。
+
+\sub{合并两侧}
+把两个截点还原为原坐标 $l=t_+$ 与 $b_*=-t_-$，把例外值也还原，加入全部固定标签。清单中至多有 $m_*$ 项严格落在 $(l,b_*)$ 时，若中段有 $k$ 项，两个中心截取所计的容量合计为 $c_*$，则
+\[
+                    b_*-l-1\le66k+c_*+m_* . \tag{1}
+\]
+因为开区间内每个整数都在窗口中，每个中段来源至多给 66 个值。若截点倒序或重合，左侧已非正。清单中的重复值只会使上界变宽。
+\newpage
+\titleline{04}{把中央区间内的固定值一起计入}
+本页仅用于 $P=12$，每侧恰有六个普通来源。先给出三条适用于整窗的上界。左右两侧独立取 $Y_u\in\{M_u,N_u,B_u,A'_u,R_u\}$。令
+\[
+ t_u=M_u+Y_u,\qquad
+ b_u=\#\{\{x,x'\}:\ x,x'\in D_u,\ x,x'>Y_u,\ x+x'>t_u\},
+\]
+其中无序对允许重复。超过 $t_u$ 要求两个加数都超过 $Y_u$，故至多检查十对。得到
+\[
+ K\le t_v+t_o+1+b_v+b_o . \tag{K}
+\]
+若窗口内固定标签至多有 $f$ 项，直接按来源计数给出
+\[
+ S_v+W\le396+K+f . \tag{T}
+\]
+
+\sub{合并计数的好处}
+考虑闭区间 $J=[\lambda-t_o,\lambda+t_v]$。把整个 $J$ 都计入容量，只用 $f_{\rm out}$ 计窗口中位于 $J$ 外的固定标签。首项在 $J$ 之外至多给出 $b_v+b_o$ 个值，故
+\[
+ S_v+W\le396+t_v+t_o+1+b_v+b_o+f_{\rm out}. \tag{W}
+\]
+即使 $J$ 超出窗口，或 $D_v+D_v$ 中间有缺口，仍可用此式。剔除一个已经计入 $J$ 的标签，必须同时证明它不小于左端且不大于右端。
+
+\sub{第一条截点不等式的计算}
+在 $P=12$ 的 $s$ 侧原窗，整条链作左段，在 $Z_3$ 本身截取。先证 $h_s\ge R_s$ 和 $Z_3\ge-W$。末项给 $r_s+4$，另列 24 个固定值、五个普通来源的 $5\cdot4$ 个尾点及零号的十对，共 54 项。按证书顺序从零编号，证明其中 45 项不在 $(Z_3,S_s+1)$，只留下
+\[
+ 4,\ 8,\ 43,\ 44,\ 45,\ 48,\ 49,\ 52,\ 53 .
+\]
+所以 $S_s\le Z_3+r_s+13$。九个编号只代表尚未排除的候选，任意两个仍可能相等。
+\newpage
+\titleline{05}{七个秩分支的整数反证}
+每种排列从前稿核验通过的最后一组条件出发，加入第 1 页的 $\tau$ 上限和 $K\ge131$。先加入共用不等式，再对每种秩范围单独复制，加入秩条件和该分支的附加不等式。兄弟分支互不借用结论。
+
+\sub{怎样检查一条不等式}
+写每行为 $c+\sum_j a_jx_j\le0$，变量均为非负整数。反证列出递增的行号与正整数权重。若相加后每个变量系数非负而常数为正，则不可能满足这些行。要证整值式 $q\le0$，可直接核对各系数及常数均非正，或加临时行 $1-q\le0$，要求反证使用该行。
+
+每次先检验截点、窗口等前提，再从头生成清单。对同一清单中的每个被剔除编号，只准扣一次。最后才写入新行。下表中 I 指式 (1)，其余列按第 4 页标记。四种行数含共用行及所有分支的附加行，共用部分只计一次。
+\begin{center}\small
+\begin{tabular}{crrrrrr}\toprule
+$P$&共用&I&K&T&W&剔除次数\\\midrule
+12&46&182&10&11&9&15968\\
+13&51&112&0&0&0&8718\\
+14&31&40&0&0&0&3021\\\bottomrule
+\end{tabular}\hspace{7mm}
+\begin{tabular}{ccrr}\toprule
+$P$&$r$&附加&常数\\\midrule
+12&$\le27$&58&6\\
+12&$28$&108&84\\
+13&$\le27$&4&3\\
+13&$28$&31&28\\
+13&$29$&20&168\\
+13&$\ge30$&6&2\\
+14&$\le28$&9&7\\\bottomrule
+\end{tabular}
+\end{center}
+七个常数均严格为正。合并前稿已排除的 959 种排列，74 元全部排除，故 $N\le73$。
+
+\note{在仓库根目录运行 \texttt{python verify.py upper73}。程序重建前稿排列与本稿 364 行，逐项检查整数反证。完整的依赖与复算范围见仓库中的 \texttt{VERIFY.md}。}
+
+本文未排除 72 元或 73 元，也未给出比 71 元更大的构造。
+\end{document}

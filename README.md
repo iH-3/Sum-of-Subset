@@ -1,8 +1,8 @@
 # 子集和包含于四重和集
 
-**截至 2026 年 12 月 14 日，已知 $71\le N\le74$，精确值仍未知。** 已构造 71 元解，并用计算机辅助证明排除了 75 元及以上的情形。
+**截至 2026 年 12 月 14 日，已知 $71\le N\le73$，精确值仍未知。** 已构造 71 元解，并用计算机辅助证明排除了 74 元及以上的情形。
 
-[中期报告（6 页 PDF）](reports/2026-12-14/interim.pdf) · [上界 74（9 页 PDF）](proofs/upper74/proof.pdf) · [逐级证明](proofs/README.md) · [研究进度](RESEARCH_STATUS.md) · [验证手册](VERIFY.md)
+[上界 73（5 页 PDF）](proofs/upper73/proof.pdf) · [整数证书与复算表](proofs/upper73/README.md) · [逐级证明](proofs/README.md) · [研究进度](RESEARCH_STATUS.md) · [验证手册](VERIFY.md)
 
 ## 问题与进展
 
@@ -16,9 +16,9 @@ $$
 
 其子集和恰为 $-1674$ 到 $1674$ 的全部整数。[区间覆盖证明](proofs/README.md)解释为什么四项就够，[构造证书](baseline/data/construction71.json)列出全部 3,349 个表示。
 
-**上界 74** 承接[上界 75](proofs/upper75/proof.pdf)。[最新证明](proofs/upper74/proof.pdf)第 1–4 页用窗口两端的计数排除 75 元的最后三个分支。第 5–9 页另行研究 74 元，在 962 种排列中排除了 959 种。
+**上界 73** 来自对 74 元情形的完整排除。[上界 74 第 5–9 页](proofs/upper74/proof.pdf)从 962 种排列中排除了 959 种。[新证明](proofs/upper73/proof.pdf)将余下三种排列按核心正项数分为七支，逐段比较必须覆盖的整数与能落入各段的表示数，七支均得到矛盾。
 
-**下一步是判定 74 元解是否存在。** 余下三种排列都要求归一化后的子集和填满从负项和到正项和的整数区间。找到一组满足四项覆盖的 74 元集合即可确定 $N=74$。若要把上界降到 73，须排除[三种排列的全部实现](RESEARCH_STATUS.md)。
+**下一步是判定 73 元解是否存在。** 找到一个 73 元可行集即可确定 $N=73$。若排除 73 元，则只剩 71 与 72 两种可能。详见[研究路线](RESEARCH_STATUS.md)。
 
 ## 如何复核
 
@@ -26,20 +26,21 @@ $$
 
 | 目的 | 命令 | 如何读结果 |
 | --- | --- | --- |
-| 核对 71 元构造与历史回执 | `python verify.py status` | `written_bounds` 应为 `[71, 74]`，`identities_checked` 应为 `3349` |
-| 复核最新一步 | `python verify.py upper74` | `PASS_UPPER74_STEP` 表示已核对 75 元排除。`PASS_SIZE74_REDUCTION` 前的三条 `OPEN` 均属 74 元 |
-| 连同前置证明一起检查 | `python verify.py check` | 重算结构引理及上界 79、76、75、74 的有限步骤，核对旧回执 |
+| 核对 71 元构造与历史回执 | `python verify.py status` | `written_bounds` 应为 `[71, 73]`，`identities_checked` 应为 `3349` |
+| 复核最新一步 | `python verify.py upper73` | `PASS_UPPER73_STEP` 表示 74 元的三种排列、七个分支均已排除 |
+| 连同前置证明一起检查 | `python verify.py check` | 重算结构引理及上界 79、76、75、74、73 的有限步骤，核对旧回执 |
 | 检验自己的候选集 | `python verify.py set -1/2 0 1/2` | `feasible` 表示是否满足原条件，`first_missing` 给出首个漏值 |
 | 运行回归测试 | `python verify.py test` | 覆盖证书、报告表格、文档链接和异常处理 |
 
-Windows 可双击 [verify_windows.bat](verify_windows.bat) 做默认检查。含上界 80 及更早有限计算的完整重放使用 `python verify.py replay upper74`。各命令的范围和资源要求见[验证手册](VERIFY.md)。书面归约仍需结合原稿审阅。
+Windows 可双击 [verify_windows.bat](verify_windows.bat) 做默认检查。含上界 80 及更早有限计算的完整重放使用 `python verify.py replay upper73`。各命令的范围和资源要求见[验证手册](VERIFY.md)。书面归约仍需结合原稿审阅。
 
 ## 仓库导航
 
 | 入口 | 内容 |
 | --- | --- |
-| [阶段报告](reports/README.md) | 按日期查报告、XeLaTeX 源码与逐页依据 |
+| [阶段报告](reports/README.md) | [中期报告](reports/2026-12-14/interim.pdf)记录上界 74 时的进度，后续[五页证明](proofs/upper73/proof.pdf)排除最后三种排列 |
 | [证明目录](proofs/README.md) | 下界构造、历次降界、依赖关系与勘误 |
+| [上界 73 的验证材料](proofs/upper73/README.md) | [源码](proofs/upper73/proof.tex)、[核验程序](proofs/upper73/check.py)、三份整数证书与[复算结果](proofs/upper73/result.txt) |
 | [上界 74 的验证材料](proofs/upper74/README.md) | [源码](proofs/upper74/proof.tex)、[整数证书](proofs/upper74/size75.json)、[核验程序](proofs/upper74/check.py)与[复算结果](proofs/upper74/result.txt) |
 | [结构与特例](research/README.md) | 共同整数格、外点整性、延长区间与两个独立等差特例 |
 | [回归测试](tests/) | 核验程序的异常测试与独立计数 |

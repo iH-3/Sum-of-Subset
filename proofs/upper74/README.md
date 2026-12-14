@@ -1,8 +1,8 @@
 # 一般上界 74
 
-[9 页证明](proof.pdf) · [XeLaTeX 源码](proof.tex) · [复算结果](result.txt) · [前稿](../upper75/README.md) · [证明顺序](../README.md) · [中期报告](../../reports/README.md) · [三种未决排列](../../RESEARCH_STATUS.md)
+[9 页证明](proof.pdf) · [XeLaTeX 源码](proof.tex) · [复算结果](result.txt) · [前稿](../upper75/README.md) · [证明顺序](../README.md) · [中期报告](../../reports/README.md) · [后续排除](../upper73/README.md)
 
-前稿已证 $N\le75$。本稿第 1–4 页排除余下三个位置分支，故 **$71\le N\le74$**。第 5–9 页单独研究 74 元，给出三种必要排列。它们能否实现仍未知。
+前稿已证 $N\le75$。本稿第 1–4 页排除余下三个位置分支，故 **$71\le N\le74$**。第 5–9 页单独研究 74 元，给出三种必要排列。[上界 73](../upper73/proof.pdf)已排除这三种排列。下文保留本阶段的原始输出。
 
 在仓库根目录运行 `python verify.py upper74`，只需 Python 3.10+ 标准库。程序重建不等式，用整数核验证书并比对输出。`PASS_UPPER74_STEP` 表示已核对从 75 降到 74 的新增算术。`PASS_SIZE74_REDUCTION` 包含后半篇计算，保留三条 `OPEN`。完整依赖见[验证手册](../../VERIFY.md)。
 

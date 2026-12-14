@@ -55,7 +55,7 @@ def guard_order(w, code, positions, record):
     return len(cuts)
 
 
-def verify_orders(w, code, children, stats):
+def verify_orders(w, code, children, stats, survivors=None):
     expected = list(orders(w))
     require([row[0] for row in children] == [[list(pair) for pair in ij] for ij in expected],
             'position inventory')
@@ -71,10 +71,12 @@ def verify_orders(w, code, children, stats):
         else:
             require(survivor is not None, 'missing leaf proof')
             stats['cuts'] += guard_order(child, code, positions, survivor)
+            if survivors is not None:
+                survivors.append(child)
             stats['open'] += 1
 
 
-def verify_case(desc, steps, proof, stats):
+def verify_case(desc, steps, proof, stats, survivors=None):
     w = System(*desc)
     w.kept = [None, None]
     refined = full = extended = clipped = False
@@ -116,7 +118,7 @@ def verify_case(desc, steps, proof, stats):
             require(extended and clipped and full and all(x is not None for x in w.kept),
                     'order prerequisites')
             require(n == len(steps)-1 and proof == [], 'split ending')
-            verify_orders(w, parent.name(*desc[1:]), record, stats)
+            verify_orders(w, parent.name(*desc[1:]), record, stats, survivors)
             return
         else:
             require(extended, 'batch scope')
@@ -125,14 +127,14 @@ def verify_case(desc, steps, proof, stats):
     stats['extra' if steps else 'direct'] += 1
 
 
-def verify74(data):
+def verify74(data, survivors=None):
     inventory = list(profiles())
     require([r[:3] for r in data] == [[p, list(x), list(y)] for p, x, y in inventory],
             'size 74 inventory')
     require(Counter(p for p, x, y in inventory) == TOTALS, 'totals')
     stats = {p: Counter() for p in TOTALS}
     for desc, (_, _, _, steps, proof) in zip(inventory, data):
-        verify_case(desc, steps, proof, stats[desc[0]])
+        verify_case(desc, steps, proof, stats[desc[0]], survivors)
     for p, row in stats.items():
         require(row['open'] == int(p in REMAINING), 'remaining positions')
     return [(p, TOTALS[p], *(c[k] for k in ('direct', 'extra', 'split', 'orders', 'open')))
