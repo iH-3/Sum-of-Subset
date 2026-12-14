@@ -1,6 +1,6 @@
 # 一般结构与独立特例
 
-[项目首页](../README.md) · [一般问题的进度](../RESEARCH_STATUS.md) · [验证方法](../VERIFY.md)
+[项目首页](../README.md) · [一般问题的结论](../RESEARCH_STATUS.md) · [验证方法](../VERIFY.md)
 
 ## 一般问题的结构引理
 

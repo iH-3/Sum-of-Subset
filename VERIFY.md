@@ -1,8 +1,12 @@
 # 验证手册
 
-[项目首页](README.md) · [报告与所据版本](reports/README.md) · [证明依赖](proofs/README.md)
+[项目首页](README.md) · [结题报告](reports/final/report.pdf) · [报告与所据版本](reports/README.md) · [证明依赖](proofs/README.md)
 
 所有命令都在仓库根目录运行。日常检查只需 Python 3.10+ 标准库。Linux 和 macOS 可将 `python` 换成 `python3`。在 Windows 命令提示符中可用 `verify_windows.bat upper71` 核对最新一步，双击 [verify_windows.bat](verify_windows.bat) 则运行默认检查。
+
+## 核对原稿和结题报告
+
+`python reports/final/reader.py` 对照[原稿清单](reports/final/catalogue.csv)检查结题所据版本的 54 份 PDF。`python -m unittest discover -s tests -p test_final_report.py` 将报告中的表格与复算记录、直接计算的集合对照。两项检查的范围限于文档与所引数据。生成带书签的合订本见[原稿索引](reports/final/README.md)。
 
 ## 首次复核
 

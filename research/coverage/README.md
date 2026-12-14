@@ -1,6 +1,6 @@
 # 80 元可行集至少要有 15 个活动普通平移
 
-[完整证明 PDF](proof.pdf) · [XeLaTeX 源码](proof.tex) · [上篇](../lattice/outer.md) · [待证问题](../../RESEARCH_STATUS.md)
+[完整证明 PDF](proof.pdf) · [XeLaTeX 源码](proof.tex) · [上篇](../lattice/outer.md) · [研究结论](../../RESEARCH_STATUS.md)
 
 取一个含零的 80 元可行集，两端各去四点得 $D$，再各去四点得 $E$。按[共同单位](../lattice/outer.pdf)归一化。每个方向上的四个正外点之和为 $Q$，内部正项总和为 $S$。对正的内部子集和 $y$，表示 $Q+y$ 再减去 $Q$。所得来源包括首项、十个普通平移与 55 个固定标签。普通平移与 $[1,S]$ 相交便算活动，两向合计为 $p$。相同数值的不同标签仍分别计数。
 

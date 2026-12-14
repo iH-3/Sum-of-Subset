@@ -1,0 +1,403 @@
+% !TeX program = xelatex
+% Compile twice in reports/final/. The figure from the interim paper is optional.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,graphicx,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{142C42}\definecolor{sea}{HTML}{006965}
+\definecolor{mute}{HTML}{466177}\definecolor{pale}{HTML}{E6F3F0}
+\definecolor{amber}{HTML}{96501B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={子集和包含于四重和集的最大基数 · 结题报告},pdfauthor={Sum-of-Subset},pdfpagemode=UseOutlines}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}SUM OF SUBSET\quad /\quad 结题报告}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{sea}\thepage\quad /\quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.38}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\head}[2]{\hypertarget{part#1}{}\pdfbookmark[1]{#2}{entry#1}{\sffamily\bfseries\color{sea}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{1mm}}
+\newcommand{\sub}[1]{\par\vspace{2.2mm}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/8e1b74d7c09f4d50015680f7dfdf053891f7341e/#1}{#2}}
+\newcommand{\see}[1]{\par\vfill{\color{mute}\hrule height .35pt}\vspace{2mm}{\small\color{mute}原稿与复核\quad #1}\par}
+\newcommand{\go}[2]{\hyperlink{part#1}{#2}}
+\newcommand{\cmd}[1]{{\small\texttt{python verify.py #1}}}
+\newcommand{\rng}[2]{[#1,#2]_{\ZZ}}
+\begin{document}
+\head{01}{子集和包含于四重和集的最大基数}
+设 $A$ 为有限实数集，记
+\[
+ \Sigma(A)=\left\{\sum_{a\in X} a:X\subseteq A\right\},\qquad
+ 4A=\{a_1+a_2+a_3+a_4:a_i\in A\}.
+\]
+左边含空和 $0$，右边恰取四项，允许重复。若 $\Sigma(A)\subseteq4A$，称 $A$ 可行。记所有可行集的最大基数为 $N$。
+\note{\begin{minipage}[c]{.26\linewidth}\centering\color{sea}\sffamily\bfseries\fontsize{25}{32}\selectfont N = 71\end{minipage}\hfill
+\begin{minipage}[c]{.70\linewidth}\key{结论}\quad 一般实数情形的上、下界相等。每个极值集都含零。极值集可以关于零不对称。\end{minipage}}
+\sub{证明的两端}
+下界有直接构造。取 $-31$ 到 $31$ 的全部整数，加入 $\pm93,\pm155,\pm217,\pm713$，三段四项和即可覆盖所有子集和。
+
+上界采用计算机辅助证明。先建立对所有基数有效的上界，再按基数递减排除。最后，利用 72 元假想解两端的共同约束，得到两个相邻开区间的覆盖要求。第二段只能有一个重叠点，而第一段迫使缺失的点出现，矛盾。
+\sub{阅读顺序}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+页码&主题&可直接核对的内容\\\midrule
+\go{02}{02}&构造&三个整数区间为何足够\\
+\go{03}{03--05}&早期上界&初等界、采用稿与两代证书的区分\\
+\go{06}{06--08}&从 80 到 72&整数格、覆盖计数与候选排除\\
+\go{09}{09--12}&从 72 到 71&四支归约、整数证书及最后的手算反证\\
+\go{13}{13--14}&极值集与特例&四个构造的完备范围及端部检验的局限\\
+\go{15}{15--16}&复核与归档&计算范围、勘误和原稿索引\\\bottomrule
+\end{tabular}
+\end{center}
+\see{据\href{https://github.com/iH-3/Sum-of-Subset/tree/8e1b74d7c09f4d50015680f7dfdf053891f7341e}{版本 8e1b74d}撰写。本文汇总证明及其依赖，长篇引理和有限证书分别见\src{proofs/README.md}{各级原稿}和\src{VERIFY.md}{验证手册}。}
+\newpage
+\head{02}{71 个元素怎样覆盖全部子集和}
+令 $\rng uv=[u,v]\cap\ZZ$，记 $kB$ 为从 $B$ 中可重复取 $k$ 项所得的和集。取
+\[
+ C=\rng{-31}{31},\qquad B=C\cup\{\pm93,\pm155,\pm217\},\qquad
+ A=B\cup\{\pm713\}.
+\]
+$A$ 有 $63+6+2=71$ 个点。正项之和为 $496+93+155+217+713=1674$。从 1 起，每个新正项都不超过此前的和加一，故正项的子集和连续。由对称性，$\Sigma(A)=\rng{-1674}{1674}$，共 3349 个值。
+
+\sub{三段覆盖}
+$2C$ 覆盖 $\rng{-62}{62}$。将 $C$ 分别平移 $\pm93,\pm155,\pm217$ 得六段，故 $2B$ 覆盖 $\rng{-248}{248}$。再逐次加 $0,\pm217$，得 $3B$ 和 $4B$ 分别覆盖以零为中心、半径 465 和 682 的整数区间。因此
+\[
+ 4B\supseteq\rng0{682},\quad 713+3B\supseteq\rng{248}{1178},\quad
+ 1426+2B\supseteq\rng{1178}{1674}.
+\]
+\IfFileExists{../2026-12-14/figures/cover71.pdf}{\begin{center}\includegraphics[width=.98\linewidth]{../2026-12-14/figures/cover71.pdf}\end{center}}{}
+这三段都在 $4A$ 中。后两段在 1178 相遇，负半段由反射得到。
+\sub{这个构造为什么停在 31}
+把 31 换成 $m$，八个外点取 $\pm3m,\pm5m,\pm7m,\pm23m$。正项和为 $m(m+1)/2+38m$。同样的三段覆盖到 $54m$，两者在 $m=31$ 时相等。若 $m\ge32$，正项仍逐项接入，故 $54m+1$ 是子集和。全用外点只能给 $m$ 的倍数。用至少两个内部点至多得 $48m$。恰用一个时，三个外点若不全为 $23m$ 则至多得 $54m$，否则至少得 $68m$。故该族无法再增大。
+\see{\src{baseline/reports/research_report.pdf}{A01 构造族与区间证明}\quad \src{baseline/data/construction71.json}{3349 条逐值表示}\quad \go{13}{不对称的端点选择见第 13 页}}
+\newpage
+\head{03}{为什么最大值存在}
+\sub{先限制内部子集和的数目}
+给可行集补零，子集和不变，四重和集只能扩大。从正、负两侧各删绝对值最大的四点，不足四点的一侧删尽，所得集合为 $D$。记 $d=|D|$，$F(X)=|\Sigma(X)|$，$K=|D+D|$。
+
+以正向为例，设四个正外点为 $L>c>b>a$，和为 $Q$。对 $y\in\Sigma(D)$ 且 $y>0$，把 $Q+y$ 的四项表示按降序排列。它必在第 2、3 或 4 位首次超过对应外点。减去 $Q$，按自由项落在内部还是外部分开，可用一份 $D+D$ 的平移、十份 $D$ 的平移和 55 个固定值覆盖。反向同理。两对反向平移各节省 $d$ 的容量，110 个固定标签中有 26 个不相交的冲突组，每组至少损失一项。加上零，得
+\[
+ F(D)\le 2K+18d+85. \tag{1}
+\]
+某侧被删尽时，只需另一侧的计数。固定标签的分组见 A01 附录。
+
+\sub{再给出不能过小的下界}
+对含零集合 $X$，令 $R(X)$ 为取两个不同元素所得的和集。每次剥去两端共四个非零点，尽量每端各二，得到 $X'$。记删去的负、正项之和为 $\alpha,\beta$。模 $\beta-\alpha$，$\Sigma(X')$ 的每个非空类 $C$ 经两次平移后，在 $C+\alpha$ 内至少多一个端点。$R(X)\subseteq[\alpha,\beta]$ 占至少 $|R(X)|-1$ 类，未命中的类由 $R(X)$ 补入，故
+\[
+ F(X)\ge F(X')+|R(X)|-1.
+\]
+设 $d\ge9$，连续剥离两次得 $E$，写 $\Delta=K-|R(D)|\le d$。第一次删点至多损失 $4d-10$ 个无序异元对。与 (1) 合并得
+\[
+ F(E)\le 22d+2\Delta+77\le24d+77.
+\]
+递增加入第 $i$ 个正数时，模该数已有至少 $i$ 类，每类至少新增一个和。正负分别计算，得到 $F(E)\ge((d-8)^2+3)/4$。故 $d^2-112d-241\le0$，即 $d\le114$，从而 $N\le122$。$d<9$ 时结论显然。
+\see{\src{baseline/reports/research_report.pdf}{A01 第 3 节及附录}\quad \src{baseline/reports/proof_review_20261014.md}{剥离时的平移勘误}\quad \src{proofs/audit.md}{旧版审查第 2 节}}
+\newpage
+\head{04}{从初等上界到 81 的采用顺序}
+\sub{从 122 到 115}
+令 $P,Q$ 分别为 $E$ 的正项集合与负项绝对值集合。置 $T_j=j(j+1)/2$，$\mu_X=F(X)-1-T_{|X|}$。用 $\delta_0(X)$ 记 $x\in X$ 中满足 $2x\notin R(X\cup\{0\})$ 的点数。A02 第一部分给出单侧估计 $2\delta_0(X)-\mu_X\le10$。将八个剥离点和零另计，有
+\[
+ 2\Delta-\mu_P-\mu_Q\le10+10+18=38.
+\]
+由 $F(E)\ge1+T_{|P|}+T_{|Q|}+\mu_P+\mu_Q$ 和第 3 页的上界，
+\[
+ \frac{(d-8)^2+3}{4}\le22d+115,\qquad d^2-104d-393\le0.
+\]
+左侧二次式在 $d=108$ 时为 39，此后递增。故 $d\le107$，得到 $N\le115$。
+
+\sub{此后为什么要逐级排除}
+已知 $N\le n$ 时，若存在 $n$ 元可行集，它必含零，否则添零就会超过上界。反之，任意删点可能同时删掉四项表示中不可替代的加数。因此，排除 72 元之前还须排除所有更大的基数。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+原稿&阶段&采用范围\\\midrule
+A02&122 到 115&长稿第 6 至 12 页，剥离按勘误理解\\
+B01--B02&115 到 100&先排除 104 至 115 元，再排除 101 至 103 元\\
+B03--B15&100 到 88&逐级降至 89 后合用 88 的两篇文稿\\
+C01--C04&88 到 84&按 87、86、85、84 四篇修订采用稿接续\\
+C05--C07&84 到 81&依次处理大小 84、83、82 的完整分类\\\bottomrule
+\end{tabular}
+\end{center}
+这里每一档都继承上一档的结论。早期长稿题名中的终点不能替代后来对同一基数所作的修订。有限证明还依赖原稿引用的结构引理及数据清单。
+\see{\src{baseline/reports/upper86_complete_20261005.pdf}{A02 第一部分}\quad \src{baseline/reports/upper103_from115_20261014.pdf}{B01 起点}\quad \src{baseline/reports/upper81_complete_20261021.pdf}{C07 上界 81}\quad \src{baseline/data/upper81_sources.json}{输入清单}}
+\newpage
+\head{05}{上界 81 与 80 的两套有限证明}
+\sub{从实数反例到整数反例}
+固定每个子集和的一种四项表示。把各点当作未知量，所得等式连同零坐标条件构成有理齐次线性系统。实核内的有理点稠密，足够小的扰动保持严格次序和符号。清除分母便得同基数的整数反例。这一步允许替换反例，尚不能断言原集合公度。
+
+\sub{先辨明被排除的是哪个基数}
+C07 在上界 82 下排除 82 元解。D01 采用该结论，另将任意 81 元反例按秩、等差情形、缺口与截断条件归入 D02 的有限模型。对 81 元反例，从两端各删四点后有 73 点，再删后有 65 点。82 元的相应数字为 74 与 66。即使两个目录恰有同样多的根，也不能互换。
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+被排除的基数&参数点&根数&核对对象\\\midrule
+82&121403&4654&上界 81 的修订引理及目录\\
+81&140874&4654&上界 80 的一般归约及十一月证书\\\bottomrule
+\end{tabular}
+\end{center}
+这里的根是继续分支前的一组模型条件。81 元目录分为 4298 个基础根、338 个批量根、18 个高级根。其证书记录 7332 个直接反证与 6 个反射终端。一个根可以继续划分，终端数与根数不能相加。
+\sub{旧版最后一根的去向}
+旧快照曾单独留下 $(4,142,0)$。从初始秩 $0\le k\le14$ 出发核对该根，得到 1318 次二分和 1319 个叶，最小未缩放余量为 1。该根已包含在 4654 个根之中。D01 负责证明一般反例受这些模型覆盖，整数证书负责证明各模型无解。
+\see{\src{baseline/reports/upper81_complete_20261021.pdf}{C07}\quad \src{proofs/upper80/general.pdf}{D01 一般归约}\quad \src{proofs/upper80/nov/reports/upper80_complete_20261101.pdf}{D02 有限模型}\quad \src{proofs/upper80/general/catalogue.json}{目录对照}\quad \src{proofs/upper80/general/root.json}{末根记录}}
+\newpage
+\head{06}{共同整数格与 80 元的排除}
+对含零、$72\le n\le81$ 的假想可行集，从两端各去四点得 $D$，再各去四点得 $E$。写 $\langle X\rangle_{\ZZ}$ 表示由 $X$ 生成的加法群。E01 和 E02 先后得到
+\[
+  \dim_{\QQ}\operatorname{span}_{\QQ} A=1,\qquad
+  \langle E\rangle_{\ZZ}=\langle D\rangle_{\ZZ}=\langle A\rangle_{\ZZ}=\gamma\ZZ
+  \quad(\gamma>0).
+\]
+E01 按有理方向分组估计子集和的增长。若有离开主方向的元素，商群中的不同类会带来互不相交的平移。排除多方向后，再比较 $D$ 对 $\langle E\rangle_{\ZZ}$ 的剩余类。E02 让外点参加不同的子集，同时要求四项表示命中相应剩余类，排除最外八点中的非整点。由此可将\key{原集合}整体除以 $\gamma$。这比第 5 页替换反例的结论强。
+\sub{普通平移的两种计数}
+在方向 $v$ 取 $A_s=A,A_t=-A$ 之一，$D_v$ 同向，$S_v$ 为 $D_v$ 的正项和。第 3 页十个普通平移中，实际与 $\rng1{S_v}$ 相交的个数，两侧合计记为 $p$。只要求平移的凸包相交，则记为 $P$。同值的不同标签分别计数，故 $p\le P$。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+原稿&80 元时的结论&理由\\\midrule
+E01&$|E|=64$，最大幅度至多 698&前缀增长与半径界\\
+E02&$12\le p\le18$&两侧四极值的来源与必有损失\\
+E03&$p=12,13,14$ 均矛盾&向零以下延长目标区间\\
+E04&$15\le P\le18$ 均矛盾&连续段、缺口数与凸包计数\\\bottomrule
+\end{tabular}
+\end{center}
+例如 $p=12$ 时，扣去两份二重和集后仍需至少 1004 个目标。其余来源至多提供 $864+2(51+14)+6=1000$ 个。一般有 $P\le18$，故这些排除合起来给出 $N\le79$。
+\see{\src{research/lattice/proof.pdf}{E01 共同单位}\quad \src{research/lattice/outer.pdf}{E02 外点整性}\quad \src{research/coverage/proof.pdf}{E03 延长区间}\quad \src{proofs/upper79/proof.pdf}{E04 上界 79}}
+\newpage
+\head{07}{从 79 到 74 的五次排除}
+同样的计数在不同基数下会留下不同的排列。这里的排列指一侧各平移相对于目标区间的位置和先后顺序。每降一级，都要重新代入 $|D|,|E|$，核对允许的缺口数、两端间距和反射条件。
+\sub{先处理 79、78、77 元}
+79 元时，活动数 $p\le12$ 所需的 970 个目标超过 968 的容量。高端 $P\ge15$ 亦已排除。其余 95 种排列中，前稿排除 90 种。E05 对余下五种逐一证明可用固定来源不足。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+排列编号&1&2&3&4&5\\\midrule
+所需下限&110&110&110&110&104\\
+可用上限&108&103&100&103&102\\
+不足&2&7&10&7&2\\\bottomrule
+\end{tabular}
+\end{center}
+排除 78、77 元时，两者的 $P=11$ 分别需要 173、151，容量都是 137。$12\le P\le14$ 时分别有 $173+72+23=268$ 和 $173+72+160=405$ 种排列。差异来自 77 元允许第四个正编号保留。两者另各排除 $P\ge15$ 的 125 种排列。连同低活动数的排除，得 $N\le76$。
+\sub{再处理 76、75 元}
+76 元的 470 种排列全部排除。最紧的一支中，六对标签不能同时命中，最多可用 $30+30-6=54$ 个，少于所需的 56 个。
+
+75 元的 470 种排列余两种，检查它们的 72 种插法后只余三个位置分支。F02 分别取得常数为 $1,2,70$ 的整数反证。这里常数大于零才构成矛盾。至此得到 $N\le74$，也是中期报告的终点。
+\see{\src{proofs/upper76/proof.pdf}{E05 上界 76}\quad \src{proofs/upper76/result.txt}{五支复算}\quad \src{proofs/upper75/proof.pdf}{F01 上界 75}\quad \src{proofs/upper74/proof.pdf}{F02 上界 74}\quad \src{reports/2026-12-14/interim.pdf}{中期报告}}
+\newpage
+\head{08}{74 元的反证与 73 元的直接核对}
+\sub{74 元的三种排列}
+F02 将 962 种排列归约到七种，检查 423 种插法，余三种。四位码前两位表示保留的负、正编号数，末两位记录两个附加平移中心的状态。两侧同码且位置相同时允许反射。记 $r$ 为 $E$ 的正项数。F03 增加 364 条计数不等式，按 $r$ 细分得到七个反证。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+排列&$r$ 的分组&反证常数\\\midrule
+3300/3300&$\le27,\ 28$&$6,\ 84$\\
+3300/3301&$\le27,\ 28,\ 29,\ \ge30$&$3,\ 28,\ 168,\ 2$\\
+3301/3301&$\le28$&$7$\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{73 元的六个分支}
+F04 从 986 种排列重建 73 元的分类。三种主排列各保留 $r=27,28$ 两支，均要求子集和填满整数区间。F05 用 1653 条计数不等式排除 $r=27$ 的三支。另三支按内部最大幅度分成 23 支，其中 19 支矛盾，4 支进入同一个放宽的范围。此时 $D$ 的正负项各 32 个，绝对值不超过 35。
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}\toprule
+数量&每一项代表什么\\\midrule
+237&从 1 至 35 中选 32 个数，和不超过 545 的单侧选择\\
+28203&允许两侧相同的无序配对，即 $237\cdot238/2$\\
+128&两侧都能补入三个外点的内部集合\\
+982&通过筛选的两侧三元组配对\\
+20&可同时补回两个极点的配对\\
+845&补回极点后逐个核对的完整集合\\\bottomrule
+\end{tabular}
+\end{center}
+对每个完整集合计算 $4A=(A+A)+(A+A)$，至少漏掉四个必需值。另一套测试直接生成子集和逐个比较，得到相同的候选及漏值数。故 $N\le72$。
+\see{\src{proofs/upper73/proof.pdf}{F03}\quad \src{proofs/size73/proof.pdf}{F04}\quad \src{proofs/upper72/proof.pdf}{F05}\quad \src{proofs/upper72/result.txt}{73 元复算表}\quad \src{tests/test_upper72.py}{独立候选清单及覆盖检查}}
+\newpage
+\head{09}{72 元反例只能落在四个分支}
+反设有 72 元可行集。由 $N\le72$，它必含零。按第 6 页取共同单位，令 $A_s=A,A_t=-A$。两次各从两端删四点得到 $D$ 与 $E$，大小分别为 64 与 56。$D_v,E_v$ 表示相应方向。记
+\[
+ r_v=|E_v\cap(0,\infty)|,\qquad M_v=\max D_v,\qquad
+ \tau=\sum_{x\in E}|x|-784.
+\]
+$E$ 中有 55 个非零点。两侧分别至少付出 $T_{r_s},T_{r_t}$ 的绝对值和，最小值为 $T_{27}+T_{28}=784$。
+\sub{重新分类}
+F06 从 986 种排列出发，检查 702 种插法，得到六种次序。对正负项数及两侧最大值继续分组。60 个叶节点有整数反证，一个叶节点允许直接计算 2304 个完整集合，每个至少漏掉 39 个必需的值。剩下四支如下。
+\begin{center}\small
+\begin{tabular}{@{}cccrrr@{}}\toprule
+$P$&两侧排列&$(r_s,r_t)$&$\tau$ 上限&$M_s$&$M_t$\\\midrule
+12&3300/3300&$(27,28)$&36&33--120&32--111\\
+13&3300/3301&$(27,28)$&39&33--121&32--117\\
+13&3300/3301&$(28,27)$&39&32--112&33--124\\
+14&3301/3301&$(27,28)$&49&31--136&32--129\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{四支都要求子集和填满区间}
+若从小到大接入核心的非零绝对值，第 $i$ 项首次跳过已有子集和区间，则前 $i-1$ 项之和至少为 $\lfloor i^2/4\rfloor$，第 $i$ 项至少为此数加二。利用每个绝对值至多出现两次，F06 第 4 页得到 $\tau\ge55$。这与上表 $\tau\le49$ 矛盾。恢复原符号只会平移子集和。
+由 F06 的接入条件，再补回两层外点也没有缺口。故 $\Sigma(D)$ 与 $\Sigma(A)$ 各自填满从负项和到正项和的整数区间。$A$ 的正负项数分别为 35 和 36，或反向。
+\see{\src{proofs/size72/proof.pdf}{F06 第 4 至 7 页}\quad \src{proofs/size72/result.txt}{分支与参数范围}\quad \src{proofs/size72/check.py}{重建程序}\quad \src{tests/test_size72.py}{2304 组独立核对}}
+\newpage
+\head{10}{让同一个整数同时满足两端的要求}
+设 $o$ 表示方向 $v$ 的另一侧。按降序记外点 $L_v>c_v>b_v>a_v>M_v$，仍用 $S_v$ 表示 $D_v$ 的正项和。令
+\[
+ C_v=A_v\setminus\{L_v,-L_o\},\qquad
+ U_v=S_v-(L_v-a_v-b_v-c_v),\qquad \kappa_v=L_o-2c_o.
+\]
+$A_v$ 的正项和恰为 $2L_v+U_v$。四支均有 $0\le U_v<L_v-c_o$。F07 另证 $L_v\ge3c_v$。其中 $P=14$ 的 $s$ 侧须先在相反假设下用两条旧规则反证。
+\sub{本侧的限制}
+若 $M_v<x\le U_v$，则 $2L_v+x$ 是必需值。至多用一个 $L_v$ 时四项和至多为 $L_v+3c_v\le2L_v$，四个则过大。用三个时余项 $x-L_v<-c_o$ 只能为 $-L_o$。用两个时余项之和为 $x$，且不可能含 $-L_o$。于是
+\[
+ x\in(C_v+C_v)\cup\{L_v-L_o\}. \tag{2}
+\]
+把右端拆开，$x>M_v$ 时只需列出 $D_v+D_v$、$a_v,b_v,c_v$ 的三份 $D_v$ 平移和 16 个固定值。固定值包括一个极点差、六个同侧二和与九个跨侧差。
+\sub{对侧的附加来源}
+取 $Y$ 为 $D_o$ 的前五大点之一，置 $h_o=c_o-b_o$，
+\[
+ T_3=\kappa_v-Y-1,\qquad T_4=\kappa_v+h_o-Y-1.
+\]
+对 $M_v<x\le T_3$ 或 $M_v<x\le T_4$，已证前提保证 $4c_o<2L_o-x<2L_o$，且 $x<L_v-c_o$。对侧要表示 $2L_o-x$。用两个或三个 $L_o$ 的情形仍归入式 (2)。恰用一个时，余下三项给出附加值。上端取 $T_4$ 时，前两项都为 $c_o$ 的一类还可引入平移 $\kappa_v+D_v$。
+\note{若 $x\le U_v$，式 (2) 已经必需。故对侧附加来源只能在 $x>U_v$ 处扩大可覆盖范围。两端选取的四项无须相同。}
+\see{\src{proofs/upper71/proof.pdf}{F07 第 2 至 4 页}\quad \src{proofs/upper71/check.py}{两端来源与截点程序}\quad \src{proofs/size72/proof.pdf}{F06 第 6 页的前提}}
+\newpage
+\head{11}{整数证书怎样把四支缩至三组}
+在第 10 页的一段目标内取整数区间 $(l,H]$。令 $B_0$ 表示直接计入的容量，$\mathcal L$ 列出其余可能的来源，证明其中 $e$ 项不可能贡献后，必有
+\[
+ H-l\le B_0+|\mathcal L|-e. \tag{3}
+\]
+可剔除落在区间之外的标签，另可按式 (2) 剔除 $x\le U_v$ 的附加标签。同一行中每个标签只扣一次。不同标签数值相同仍可分别计入上限。
+
+\sub{一条可对照源码的计数}
+以第一支第一条共用行为例。令 $l=b_s$，$H=\kappa_s-N_t-1$，其中 $N_t$ 为 $D_t$ 第二大点。截点前提保证二和与较早平移只须列尾点，$b_s$ 平移按 31 个正项计，$c_s$ 平移另计 56 个核心点。故 $B_0=87$。清单的 58 项由 16 个固定值、20 个三元组、10 个尾点二和及 $4+8$ 个平移尾点组成。剔除 40 项，其中 4 项使用式 (2)，剩下 $H-b_s\le87+18=105$。
+
+\sub{四份证书}
+每行写作整系数仿射式 $q\le0$，变量非负。以正整数权重相加后，若各变量系数非负而常数为正，即得矛盾。欲证明新行，可临时加 $1-q\le0$ 再反证。每个分支单独检查端点与适用条件。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$P$&$r_s$&式 (3) 次数&重叠剔除次数&反证叶&转入第 12 页\\\midrule
+12&27&837&1853&17&2\\
+13&27&774&1746&14&1\\
+13&28&602&1443&14&0\\
+14&27&560&1387&10&0\\\midrule
+\multicolumn{2}{l}{合计}&2773&6429&55&3\\\bottomrule
+\end{tabular}
+\end{center}
+以上计数不含预备反证的两行。程序重建前稿的不等式组。仅用第 9 页各变量的上下界，不能替代这些联合条件。
+\see{\src{proofs/upper71/README.md}{证书格式}\quad \src{proofs/upper71/result.txt}{逐支复算表}\quad \src{proofs/upper71/proof.pdf}{F07 第 5 至 8 页}}
+\newpage
+\head{12}{最后三个分支的共同矛盾}
+令 $J$ 是 $D_s$ 的正项集合，$T$ 是其负项的绝对值集合，$|J|=31,|T|=32$。置 $m=\max J,n=\max T$。以下 $a,b,c$ 取自 $t$ 侧，$g=b-a,h=c-b$。证书给出
+\[
+ \begin{gathered}
+ 41\le m\le51,\quad32\le n\le35,\quad
+ \sum_{y\in T\setminus\{n\}}y\le496+\min(9,m-34),\\
+ a_s\ge109,\quad b_s\ge173,\quad L_t-L_s\le96,\quad c\le U_t,\\
+ a\ge96,\quad160\le b\le164,\quad c\le229,\quad60\le g\le65,\quad64\le h\le65 .
+ \end{gathered}
+\]
+两支 $P=12$ 另有 $n\le33,a-n\ge64$。另一支 $P=13$ 有 $g\ge64$。若某个正整数 $j\le31$ 不在 $T$ 中，去掉最大项后的和至少为 $528-j$。所以 $T$ 包含 1 至 21 和 1 至 $65-m$ 的所有整数。
+
+\sub{相邻开区间的两项要求}
+将式 (2) 用于 $(a,b)$ 与 $(b,c)$。因 $2n<a,\ c-m>b,\ a+n<b$，仅需相邻两个平移。固定值中只有 $2a$ 落在第二段，另一个可能进入第一段的 $c-a_s$ 满足 $c-a_s-a\le21$，已由 $a+T$ 覆盖。减去各自左端，得
+\[
+ \rng1{g-1}\subseteq T\cup(g-J),\qquad
+ \rng1{h-1}\subseteq T\cup(h-J)\cup\{a-g\}. \tag{4}
+\]
+由于 $g-m,h-m\in\rng1{65-m}\subseteq T$，两个平移都至少与 $T$ 重叠一点。第一段至多有 62 点，第二段至多有 63 点，故 $g\le63,h=64$，并排除 $P=13$。
+
+\sub{第二段取等迫使第一段失败}
+置 $e=a-g$。取等要求 $T\cap(64-J)=\{64-m\}$ 且 $e\notin T\cup(64-J)$。因 $1\le a-64<g$ 且 $g-(a-64)=64-e\notin J$，第一段逼出 $a-64\in T$。故 $n=a-64$，由 $160\le b=a+g\le97+63$ 得 $a=97,g=63,n=33$。
+
+$T$ 在 1 至 33 中恰缺一个 $j$，且 $j+1\in T$。第一段要求 $63-j\in J$，所以 $j+1\in T\cap(64-J)$。于是 $j=63-m=g-m\in T$，矛盾。至此 72 元无解，结合第 2 页得 $\boxed{N=71}$。
+\see{\src{proofs/upper71/proof.pdf}{F07 第 6 至 7 页}\quad \src{proofs/upper71/finish71.py}{参数界与独立枚举}\quad \src{tests/test_upper71.py}{另一种覆盖核对}}
+\newpage
+\head{13}{固定中间 69 点时的全部极值集}
+设 $B=\rng{-31}{31}\cup\{\pm93,\pm155,\pm217\}$，则 $\Sigma(B)=\rng{-961}{961}$。向 $B$ 中添加任意两个实数后，恰好下列四个 71 元集合可行。
+\begin{center}\small
+\begin{tabular}{@{}rrcrr@{}}\toprule
+添加 $p$&添加 $-q$&$\Sigma(A)$&$|\Sigma(A)|$&$|4A|$\\\midrule
+713&$-713$&$\rng{-1674}{1674}$&3349&3495\\
+713&$-714$&$\rng{-1675}{1674}$&3350&3497\\
+714&$-713$&$\rng{-1674}{1675}$&3350&3497\\
+714&$-714$&$\rng{-1675}{1675}$&3351&3499\\\bottomrule
+\end{tabular}
+\end{center}
+第 2 页的三段改为 $4B,p+3B,2p+2B$。若 $p=714$，后两段分别到 1179、从 1180 开始，仍然相接，且 $2p+248\ge p+961$。负半段对 $q$ 同理。
+
+\sub{为何实数端点也只有这四种选择}
+要表示 $\pm961$，须各补一个绝对值大于 217 的正、负点。反射后记为 $r,-s$，$217<r\le s$。枚举六个外点即得
+\[
+ 2B\cap(248,\infty)=\{310,372,434\},\quad
+ 3B\cap(465,\infty)=\{527,589,651\}.
+\]
+若 $r\le600$，考察 $r+t$，$869\le t\le961$ 为整数。含 $-s$ 或至多用一次 $r$ 均不够。用二、三、四次至多给 $3+69+1<93$ 个值。若 $600<r<713$，则 $r+961$ 只能用两次 $r$ 加上 $2B$ 中的数，故 $r$ 为整数。必需值 $2r+249$ 同样只能用两次 $r$，但 $249\notin2B$。故 $r\ge713$。
+
+换向考察 $s+t$，$466\le t\le545$ 为整数。若 $s>961$，一次 $s$ 至多给三种，两次至多给 $3+70$ 种，其余次数不行，共少于 80 种。若 $714<s\le961$，由 $2s-r+217\le s+465$，取 $t=466,467$ 均须有 $t-s\in2B$。前者迫使 $s\in\{776,838,900\}$，后者不可能。最后两端均在 $[713,714]$，各自加 961 的表示迫使两者为整数。
+\see{\src{proofs/upper71/proof.pdf}{F07 第 9 页实数分类}\quad \src{tests/test_upper71.py}{四个正例与邻近反例}\quad \src{baseline/data/construction71.json}{原始构造}}
+\newpage
+\head{14}{结论的范围与独立特例}
+\sub{每个极值集都有零}
+若 $|A|=71$ 且 $0\notin A$，则 $\Sigma(A\cup\{0\})=\Sigma(A)$，而 $4(A\cup\{0\})\supseteq4A$。若 $A$ 可行，添零便得到已排除的 72 元解。故不含零的可行集至多有 70 个点。
+
+若 $A=-A$，第 2 页给出达到 71 的例子，一般上界同时适用。在一般结论之前，F04 还给出独立的对称情形证明，直接检查 1877 和 721 个候选。第 13 页中间两行表明不能在一般上界的证明中预设对称性。
+\sub{两类等差条件}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+独立特例的计算记录&参数行&双向序列对\\\midrule
+内部集合落在短等差数列中&7803&78820\\
+整个集合包含长等差数列&5419&239722\\\bottomrule
+\end{tabular}
+\end{center}
+以 72 元为例，第一项考察 64 个内部点是否落入 66 项等差数列，第二项考察 72 点中是否存在 62 项等差数列。两者的包含方向相反。它们分别有独立的验证包，不能把两列数量相加来推断一般情形的覆盖率。主证明不依赖这两项。
+\sub{为什么只检查两端不够}
+取 $A_0=\rng{-25}{25}\cup\{\pm75,\pm125,\pm225,\pm600\}$。这个 59 元集合的正侧四极值和为 1025。四项和能覆盖 $\rng{1026}{1350}$ 及其反射，却漏掉必需的 $\pm1001,\ldots,\pm1024$ 共 48 个值。故通过端部检验只表示满足该项必要条件，接受构造要检查全部子集和。
+\note{\key{尚未分类的对象}\quad 任意非零实数倍都保持可行。是否每个 71 元极值集经缩放后都含有第 13 页的 $B$，本研究尚未确定。最大基数的结论不依赖这一分类。}
+\see{\src{proofs/size73/proof.pdf}{F04 对称情形}\quad \src{research/interval/interval.pdf}{G01 短等差数列}\quad \src{research/ap10/ap10.pdf}{G02 长等差数列}\quad \src{research/lattice/proof.pdf}{E01 第 11 页}}
+\newpage
+\head{15}{怎样复核计算机辅助证明}
+在仓库根目录使用 Python 3.10 或更新版本。下列入口的证明核验仅用标准库。表中各命令可按目的分别执行。
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+命令&实际覆盖范围\\\midrule
+\cmd{status}&核对 3349 条构造表示及历史回执，显示 $[71,71]$\\
+\cmd{upper71}&重建四支，检查新增证书及相邻两段枚举\\
+\cmd{check}&复算一般结构和上界 79 至 71 各步，并核对旧回执\\
+\cmd{test}&独立计数、证书异常、文稿表格与链接检查\\
+\cmd{replay upper71}&在最后各步之前，重放上界 80 及继承的有限计算\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{复核末段的一种短办法}
+第 12 页的 $T$ 去掉最大项后，其余 31 项和至多为 505。枚举这样的 $T$ 得 94 种，与满足另一质量界的 $m$ 配成 982 组。再枚举 $b,g,h$，令 $a=b-g$，保留 $a\ge96$。当 $g<64$ 时，还须 $n\le33$ 且 $a-n\ge64$。
+\[
+ \begin{aligned}
+ J_1&=\{m\}\cup\{g-x:1\le x<g,\ x\notin T\},\\
+ J_2&=J_1\cup\{h-x:1\le x<h,\ x\notin T,\ x\ne a-g\}.
+ \end{aligned}
+\]
+由式 (4) 有 $J_1\subseteq J_2\subseteq J$。在 22396 组放宽的参数中，有 4720 组满足 $|J_1|\le31,\max J_1\le m$，对 $J_2$ 同时满足这两个条件的有零组。这里的 982 组与第 8 页的三元组配对含义不同。
+\sub{哪些工作仍靠书面论证}
+核验器按各步规则检查分支衔接和整数权重，并复算指定范围内的枚举。数学上为何任意实数反例会进入这些分支，仍要按原稿审阅。定稿依据包括已经通过的 \texttt{check} 与末段独立复算。上界 80 及更早部分沿用既有回执，本次结题没有重新运行全程重放。长重放也不能替代对归约前提的审查。
+\see{\src{VERIFY.md}{命令范围与资源}\quad \src{verify.py}{统一入口}\quad \src{proofs/upper71/result.txt}{最终复算表}\quad \src{proofs/upper80/finite-replay.json}{上界 80 新增部分回执}}
+\newpage
+\head{16}{原稿索引、勘误与版本}
+本报告以 2026 年 12 月 14 日的 \href{https://github.com/iH-3/Sum-of-Subset/tree/8e1b74d7c09f4d50015680f7dfdf053891f7341e}{8e1b74d} 为依据。该版本有 1407 个跟踪文件，其中原始快照 1132 个、证明目录 208 个、结构与特例 44 个、测试 12 个、报告目录 4 个、根目录 7 个。以上数字不计本报告及新编目录。
+\sub{合订本的阅读路线}
+选编收录 54 份原始 PDF 中的 38 份，保留原文页码。表中页码为合订本的绝对页码，前 16 页即本报告。旧稿中当时的数值界和未决记录按后续采用稿更新。原始证书和程序仍在仓库中。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+合订页&编号&内容及首篇入口\\\midrule
+17--32&A01--A02&\src{baseline/reports/research_report.pdf}{初等方法}及第一部分节选\\
+33--155&B01--B15&\src{baseline/reports/upper103_from115_20261014.pdf}{从 115 到 88}\\
+156--232&C01--C07&\src{baseline/reports/upper87_adoption_20261019.pdf}{修订采用稿与上界 81}\\
+233--254&D01--D02&\src{proofs/upper80/general.pdf}{上界 80 的归约与证书}\\
+255--312&E01--E05&\src{research/lattice/proof.pdf}{共同整数格与上界 76}\\
+313--367&F01--F07&\src{proofs/upper75/proof.pdf}{最后五次降界}，\src{proofs/upper71/proof.pdf}{第 359 页起为最终排除}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{读旧稿时应直接采用的修正}
+\key{剥离的剩余类。} 第 3 页中令删去的负、正项之和分别为 $\alpha,\beta$。模 $\beta-\alpha$ 时，原来的类 $C$ 必须在 $C+\alpha$ 中比较。平移在商群上为双射。
+
+\key{端点常数。} C06 中 $290+624-1123=-209$。原来的 $-171$ 只可作较松的上界，不能写成等号。C07 已说明修正。
+
+\key{小秩与松弛。} 处理 81 元时，秩 8 的比较应为 $70-(-8)-51=27<36$。秩 5 旧模型填入 326 的二和数实算为 306。该点不可实现，整根的排除另见第 5 页。
+\label{last}
+\see{\src{proofs/README.md}{证明与依赖}\quad \src{proofs/audit.md}{快照审查}\quad \src{proofs/check_errata.py}{勘误算术}\quad \src{RESEARCH_STATUS.md}{各分支的最终去向}}
+\end{document}
