@@ -32,6 +32,17 @@
 
 [原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
 
+## 72 元还剩哪些情形
+
+[七页证明](size72/proof.pdf)以一般上界 72 为前提。运行 `python verify.py size72` 复算[证书与分支清单](size72/README.md)。四条 `OPEN` 记录分别给出仍须研究的条件，一般上界保持 72。
+
+| 页 | 检查重点 |
+| --- | --- |
+| 1 | 正负点数为 35 和 36，子集和填满整数区间。由核心质量推出必有的二和 |
+| 2–4 | 前缀的最后标记，第 55 步首次越过时的五点删法，缺口代价与边界 |
+| 5–6 | 从 986 种排列到六种次序。分离两个极点，允许缺口时再做两端计数 |
+| 7 | 核心秩、最大值的分支覆盖，2,304 次直接检查和四个未决分支 |
+
 ## 从 73 到 72
 
 先读[73 元归约](size73/proof.pdf)第 1 至 7 页，核对从 986 种排列到六个分支的步骤。运行 `python verify.py size73`，六条 `OPEN` 是交给[上界 72](upper72/proof.pdf)的输入。再运行 `python verify.py upper72`，核对[证书和枚举](upper72/README.md)。

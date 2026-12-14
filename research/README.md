@@ -12,7 +12,7 @@
 | [外点整性](lattice/outer.md) | 最外八点也在同一整数格上。80 元时排除两侧活动普通平移数 $p\le11$ | `python verify.py outer` |
 | [延长目标区间](coverage/README.md) | 80 元时排除 $p=12,13,14$，其余由[上界 79](../proofs/upper79/README.md)排除 | `python verify.py coverage` |
 
-继续研究 72 元时，先看[核心秩与两侧点数的限制](../RESEARCH_STATUS.md)。固定 $D$ 之后，[结构稿第 10–11 页](lattice/proof.pdf)给出完整判定条件和一个通过两端检查却漏掉中间 48 个必需值的例子。后续上界按[证明目录](../proofs/README.md)查阅。
+继续研究 72 元时，先看[四个未决分支](../RESEARCH_STATUS.md)与[逐支参数范围](../proofs/size72/result.txt)。归一化后的核心两侧有 27 和 28 个非零点，子集和填满整数区间。固定 $D$ 之后，[结构稿第 10–11 页](lattice/proof.pdf)给出完整判定条件和一个通过两端检查却漏掉中间 48 个必需值的例子。后续上界按[证明目录](../proofs/README.md)查阅。
 
 ## 两个等差特例
 
