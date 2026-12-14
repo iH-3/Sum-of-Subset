@@ -43,8 +43,8 @@ def batch(w, h, entries, positive):
         w.kept[h] = sorted(live)
 
 
-def fresh(desc):
-    w = System(*desc)
+def fresh(desc, d=65):
+    w = System(*desc, d=d)
     w.refine()
     w.full = w.clipped = w.leading = False
     return w
@@ -70,7 +70,7 @@ def extend(w, widths, proofs, pos, renew):
     if renew:
         require(pos is not None and w.p == 13 and all(-1 in v.y for v, o in w.both),
                 'renewal scope')
-        new = fresh(w.pattern)
+        new = fresh(w.pattern, w.d)
     else:
         require(not hasattr(w.s, 'z') and pos is None, 'duplicate window')
         new = w
@@ -90,7 +90,7 @@ def steps(w, data, stats, pos=None):
             guards(w, (1-v.y[0] for v, o in w.both), *args)
             w.leading = True
         elif tag == 'F':
-            guards(w, [w.tau-55], *args)
+            guards(w, [w.tau-(w.d-10)], *args)
             w.le(w.holes, 0)
             w.full = True
         elif tag in ('W', 'swap'):
@@ -110,9 +110,9 @@ def steps(w, data, stats, pos=None):
     return w
 
 
-def conditional(w, step):
+def conditional(w, step, make_rule=rule):
     args, prerequisites, exclusions, a = step
-    demand, goals, points = rule(w, args)
+    demand, goals, points = make_rule(w, args)
     guards(w, goals, prerequisites)
     require(type(a) is int and 1 <= a and len(points)-len(exclusions) < a, 'demand threshold')
     last = -1

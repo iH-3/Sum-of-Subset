@@ -1,0 +1,213 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={子集和包含于四重和集的七十二元归约},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 七十二元归约}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 7}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.42}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/223dad04e8839236ff284fee0dadcd9fecfefeae/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{七十二元解的符号分布与子集和}
+设 $A\subset\RR$ 有限，$\Sigma(A)$ 为所有子集和（含空和），$4A$ 允许重复取四项。若 $\Sigma(A)\subseteq4A$，称 $A$ 可行。由\old{proofs/upper72/proof.pdf}{《一般上界 72》}及\old{proofs/README.md}{下界构造}，最大基数 $N$ 满足 $71\le N\le72$。以下研究唯一未决的基数。
+
+\note{\accentword{定理}\quad 若 $A$ 是 72 元可行集，则它含零，正、负项数分别为 35 和 36 或反之。存在 $u>0$ 使 $A/u\subset\ZZ$，且 $\Sigma(A/u)$ 从负项和到正项和逐个整数取遍。按第 4 页的编码，反射后只需考虑第 7 页的四种情形。}
+
+若 $0\notin A$，则 $A\cup\{0\}$ 仍可行，违反上界。两端各删四点得 $D$，再各删四点得 $E$。用\old{research/lattice/proof.pdf}{《证明路线与结构引理》}（甲）及\old{research/lattice/outer.pdf}{《外点整性与覆盖计数》}（乙）归一化，以下以 $A$ 表示 $A/u$。此时 $E$ 含零，两侧非空，生成 $\ZZ$。
+
+\sub{两层内集}
+用 $s,t$ 指原方向和反射方向，$o$ 为 $v$ 的对侧。$S_v,L_{0v}$ 为 $D_v,E_v$ 的正项和，$r_v$ 为 $E_v$ 的正项数。$D_v$ 的前五大点为
+\[
+ M_v>N_v>B_v>A'_v>R_v=\max E_v.
+\]
+记 $T=S_s+S_t,\ L_0=L_{0s}+L_{0t},\ M=M_s+M_t$，并置
+\[
+ d=|D|=64,\quad m=|E|-1=r_s+r_t=55,\quad T_i=i(i+1)/2,
+\]
+\[
+ F(Y)=|\Sigma(Y)|,\quad f(i)=1+\lfloor(i+1)^2/4\rfloor,\quad K=|D+D|,
+\]
+\[
+ G=F(D)-2K,\quad w=T+1-F(D),\quad \tau=L_0-784 .
+\]
+由 $T_{r_s}+T_{r_t}\ge784$，有 $\tau\ge0$。第 2 至 4 页将前缀和排列的计数改至 $d=64$。第 5 至 7 页排除所有 $|r_s-r_t|\ge3$ 的可能。
+
+\sub{核心中已经确定的二和}
+这里先给一个只用末页结论的推论。对任一方向 $v$，令 $r=r_v$，则
+\[
+ [0,2r-2]\cap\ZZ\ \subseteq\ E_v+E_v .
+\]
+事实上，若 $2\le x\le 2r-2$ 不能表示，把 $[1,x-1]$ 中的整数按 $i,x-i$ 配对。每对至多取一点，中点不能取，$x$ 也不能取。令 $k=\lfloor(x-1)/2\rfloor$，则前 $x$ 个正整数中至多取 $k$ 个。故
+\[
+ \tau\ge L_{0v}-T_r\ge T_k+T_{x+r-k}-T_x-T_r=(r-k)(x-k)\ge 2(r-1).
+\]
+末式对奇偶两类分别取凹二次式的端点。因 $r\ge27$，这与 $\tau\le49$ 矛盾。若本侧缺 1，已多付 $r$。再缺 2 或对侧缺 1 都会使 $\tau>49$。故可用 $2+(-1)$。
+\newpage
+\titleline{02}{建立足够长的连续段}
+令 $P$ 为两侧保留的普通来源总数（第 4 页），$\Delta(D)$ 为只能由自加得到的二和数。由甲、乙及\old{proofs/upper75/proof.pdf}{《一般上界 75》}第 1 至 4 页，
+\[
+ 649\le G\le64P+85\le1237,\quad F(E)+2(d-\Delta(D))\le1613 .
+\]
+将 $E$ 的非零绝对值排为 $x_1\le\cdots\le x_{55}$，重数至多二。下列任一情形称为起点，第二行还要求前 $i$ 项含奇数。
+\[
+ \begin{array}{ll}
+ 15\le i\le43,& x_i<i,\\
+ i\in I=[21,36]\cup\{39,41,43\},& x_i\le 2\lceil i/2\rceil+3.
+ \end{array}
+\]
+首个起点 $i$ 处令 $b=\lceil i/2\rceil$。照前稿拆成大小 $b,i-b$ 的两个组内互异的集合。第二类选第一组含奇数。稠密引理给第一组连续 $2b-1$ 或 $2b+3$ 点，接入第二组后至少有 $W_i=2b-1+T_{i-b}$ 点。沿用\old{proofs/size73/proof.pdf}{《七十三元归约》}第 3 页及其前置检验，新增含奇数的 $b=21,22$ 两例。依次遍历 $[1,2b+3]$ 内的递增子集，支撑与平移副本取并，命中连续 $2b+3$ 点即停。分别访问 $17\,696\,081$ 和 $26\,298\,304$ 个节点，未命中的满长叶全偶。
+
+\sub{无起点时}
+取甲第 7 至 8 页最后标记 $j\ge15$，此时恰一项落在某个 $g\ZZ$ 之外，$g\ge2$。从 $2f(j-1)+2(j-5)$ 起算。若无此标记，取 $j=14$，从 $f(14)+8$ 起算。以后前缀本原。设 $x_j\ge x$，对每个 $i>j$ 累加 $\min(b_i,\max(i-1,\lfloor(3i-8)/2\rfloor))$，其中 $b_i$ 为以下各项的最大值：
+\[
+ \min(i,43)+\lfloor(i-43)_+/2\rfloor,\quad x+\lfloor(i-j)/2\rfloor,
+\]
+\[
+ 2\lceil a/2\rceil+4+\lfloor(i-a)/2\rfloor\quad (a\in I,\ j<a\le i).
+\]
+下表按 $j$ 分段给出所得下界，均超过 1613。
+\begin{center}\small
+\begin{tabular}{c|rrrr}
+$j$&14 至 33&34 至 38&39 至 54&55\\\hline
+$x$&0&48&56&0\\
+最小值&1620&1678&1614&1614
+\end{tabular}
+\end{center}
+\newpage
+\titleline{03}{最后一步跳过时删去五点}
+无起点时只余 $34\le j\le54$，且 $x_j\le B$，其中 $j\le38$ 取 $B=47$，其余取 55。令 $k=\lfloor(j-1)/2\rfloor$，至少 $2k$ 项是 $g$ 的倍数。由 $3k>B$ 得 $g=2$。选 $2k$ 个偶数除以二，分成各有 $k$ 个互异数的两组。令 $l=\min(k,23)$，有 $\lfloor B/2\rfloor\le2l-1$。第一组先用 $l$ 个数，余下每个至少增一，再接第二组，得到连续 $H=2l-1+k-l+T_k$ 点。倍回后与唯一奇数的平移副本交错，得 $W_j=2H-B$ 个连续点。
+
+\sub{首次越过段长}
+以上两种办法都从某个 $i$ 开始（无起点时 $i=j$）。若 $i>15$，第 $a>i$ 步的增量下界为 $i-1+\lfloor(a-i)/2\rfloor$，因首次起点前 $x_{i-1}\ge i-1$，或因偶数重数限制。若 $i=15,x_i=8$，从 65 点起按 $\lceil a/2\rceil$ 增长，否则从 43 点起按 $9+\lfloor(a-15)/2\rfloor$ 增长。
+
+若第 $a\le54$ 步首次越过已有连续点数 $W_{a-1}$，前稿的对角和估计及剩余类计数给出
+\[
+ 1613\ge f(a-1)+2a-22+(56-a)W_{a-1}\ge1795 .
+\]
+若第 55 步首次越过，从 $D$ 删去此点及同侧四个更大幅度的点，余集 $Y$ 含零且保留前 54 项。每放回一点，按其幅度取模，至少 $W_{54}$ 个剩余类各增加一个子集和，二和数至多增长 64。乙第 2 页式 (2) 给出
+\[
+ G\ge f(50)-6\cdot59+8+5(W_{54}-128)\ge3380>1237 .
+\]
+故连续点数至少 $W=785$。八个尾点中若至少两个幅度不小于 $W$，或恰有一个，代入\old{proofs/upper74/proof.pdf}{《一般上界 74》}第 6 页的删点式，分别得 $G\ge1682$ 或 $1313$。故八点都可接入，$w\le h(E)=L_0+1-F(E)$，且 $F(E)\le(P+2)d+93\le1373$。
+
+\sub{为何接入时缺口不会增加}
+设旧支撑含连续 $W$ 个整数，加入幅度为 $x\le W$ 的点。平移前后两个连续段相接或重叠，段长增长 $x$。按模 $x$ 的剩余类计，旧支撑在每类都非空。每类至少增加一个点，所以支撑大小至少增长 $x$，而总跨度恰增长 $x$。这也解释了第 6 页接回外点所用的条件。
+\newpage
+\titleline{04}{缺口上限与排列分类}
+按《一般上界 75》第 4 至 5 页的普通递推，用 1373 求前 33 项上限。首次含连续 46 点即停，访问 $10\,050\,346$ 个节点，命中 $5\,576\,176$ 次。余下 $1\,375\,101$ 个满长叶在 $11\le i\le33$ 均满足 $x_i\ge i$，递推下界 $1384$ 已超限。
+
+\sub{命中后的增长}
+第 $i$ 项命中时，以 $F_i,s_i$ 表示支撑大小及质量。令 $u$ 为末项已重复的指示量，余下质量至少 $b=(55-i)x_i+\lfloor(55-i+u)^2/4\rfloor$。对 $i\le26$ 的命中，此后第 $j$ 步按 $\lceil j/2\rceil$ 增长，以 $f(j-1)$ 估计跳前支撑。更晚命中时，支撑从 $F_i$ 起、段长从 46 起，同时按 $x_i+\lfloor(j-i+u)/2\rfloor$ 增长。首次越过时，跳前支撑加 $(56-j)$ 倍跳前段长，最小为 $1377$。保留 $F_i+b\le(P+2)d+93$ 的前缀，逐一验得
+\[
+ 14w\le14h(E)\le14(s_i+1-F_i)\le s_i+b-784\le\tau .
+\]
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrrr}
+$P$&9&10&11&12&13&14&15&16&17&18\\\hline
+$h(E)$ 上限&0&2&4&8&12&16&20&28&36&44
+\end{tabular}
+\end{center}
+$P\le14$ 时，命中前缀含居中至少 46 点的满段，两端各余至多 18。由 $M_v\le4d+13+G-f(54)+h(E)\le509$，可接到 $[-S_o+18,S_v-18]$。若从零起首次断在第 $i$ 项，则
+\[
+ \tau\ge\lfloor i^2/4\rfloor+(56-i)(\lfloor i^2/4\rfloor+2)+\lfloor(55-i)^2/4\rfloor-784\ge55 .
+\]
+
+\sub{正目标的来源}
+本侧最外四点 $L>c>b>a>M_v$ 的和记作 $Q$。置 $X=a-M_v$，$g=b-a,\ h=c-b,\ \delta=L-c,\ \lambda=\delta-a-b$，$\alpha=h-a,\ \beta=\alpha-\delta$。从 $Q+y$ 的四项表示减去 $Q$，对 $y\in\Sigma(D_v)$ 的正值，来源有首项 $\lambda+D_v+D_v$、55 个固定标签及普通平移 $Z+D_v$。中心为 $\beta,\alpha$ 以及
+\[
+ (Z_{-4},\ldots,Z_4)=\lambda+(-L_o,-c_o,-b_o,-a_o,0,a,b,c,L).
+\]
+零号代表首项。普通中心按 $Z+M_v\le0$ 为低，$Z>S_v+M_o$ 为高，其余保留。$P$ 只计两侧保留的普通中心。
+\newpage
+\titleline{05}{从排列到六种插入次序}
+由 $T_{r_v}+T_{55-r_v}\le G+2d+7+h(E)$，在 $P=9,\ldots,14$ 时每侧秩至少为 $24,19,16,13,11,9$。当 $P\le12$，按《一般上界 75》第 6 页，首项分配数至少 12，且
+\[
+ \delta-M-X\ge45+64(12-P)
+\]
+（编号 2 保留时再加 $\tau-w$）。故编号 4 高，3 保留时 $\beta$ 低。$P=9,10$ 时两侧 $M_v-N_v$ 之和至多 $4d+8+G-f(55)\le S_o-18$，该页短窗的固定值需求至少 $784-18-64P$，即 190 和 126，超过容量 119 和 118。
+
+依《七十三元归约》第 4 至 6 页按数字链及 $\beta,\alpha,3$ 的非降状态枚举，去掉乙第 4 页三组禁例，合并反射。采用该稿的分配、秩切线、二和与截点行，代入 $d=64,m=55,K\ge127$。$P=13$ 不用上述间距和分配下限。延长窗 $[1-W_v,S_v]$ 取 $W_v=M_v-N_v$ 或 $a_v-N_v$，核验 $\delta>W_v$ 和低中心限制。$P\le14$ 验 $S_o-W_v\ge18$，更大时先证 $\tau\le54$ 再验 $S_o\ge W_v$。沿用原分配，正半段漏 $w_v$ 个，$w_s+w_t=w$。插入同值时数字中心在前。
+\begin{center}\small
+\begin{tabular}{c|rrrrrrr}\toprule
+$P$&排列&直接排除&补行排除&需插入&插法&截点等行&余下\\\midrule
+11&269&229&40&0&0&0&0\\
+12&134&113&15&6&322&379&1\\
+13&297&279&14&4&316&1501&3\\
+14&162&155&6&1&64&1037&2\\
+15 至 18&124&120&4&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{先分离两个极点}
+令 $D'_v=D_v\setminus\{M_v,-M_o\}$。各平移改用 $D'_v$，另列被删两点的像。首项改成 $\lambda+D'_v+D'_v$、$\lambda+M_v+D'_v$、$\lambda-M_o+D'_v$ 和两个极点的三个无序二和加 $\lambda$。这一步只改写集合，不要求新中心按大小排列。
+\newpage
+\titleline{06}{两个窗口的计数规则}
+\accentword{分离后的窗口。} 将上页新列表分为左、中、右三段，截点为 $l,H$。左段为空取 $l=-W_v$，否则选 $Y\in\{N_v,B_v,A'_v,R_v\}$。普通中心 $z$ 的界为 $z+Y$，双和中心为 $z+N_v+Y$。取左段末项之界为 $l$，逐一验 $l$ 不小于其余界和 $-W_v$。超过 $l$ 的例外只需列 $D'_v$ 中大于 $Y$ 的点或这些点的无序二和，再加中心。右段反射操作，空时 $H=S_v+1$。中段普通项各计 62，双和项计 $2(N_s+N_t)+1$，总计为 $B$。加上原固定标签和分离出的单点，清单在 $(l,H)$ 内至少须供给 $H-l-1-B-w_v$ 个值。
+
+\sub{尚有缺口时使用两端}
+对第 7 页所列三种主排列，依 $a,b,c,L$ 的次序成对接入外点。每次接入前验两点幅度均不超过当前总跨度加一减 36。第 4 页的中央满段故能连续延长。按接入幅度取模，每个剩余类的最末项至少给一个新和，因此缺口数不增，$\Sigma(A)$ 至多缺 $w$ 个。
+
+沿用\old{proofs/upper72/proof.pdf}{《一般上界 72》}第 2 至 3 页。置 $U_v=S_v-\lambda_v,\ \kappa_v=L_o-2c_o,\ T_*=\kappa_v+h_o-R_o-1$，两侧均验
+\[
+ c_v<\kappa_v,\quad T_*<\min(2L_o-4c_o,L_v-c_o),\quad
+ 0\le U_v<L_v-c_o,\quad 2c_v+M_v\le L_v .
+\]
+对 $M_v<x\le U_v$，考察 $2L_v+x$。至少要用一次 $L_v$。恰用一次时余三项和大于 $2c_v+M_v$，故补列 $a_v,b_v,c_v$ 中三项之和减 $L_v$。用两次或三次的来源同前稿。对侧 $2L_o-x$ 仍用 $T_3,T_4$ 两种上端。$T_4$ 时允许 $\kappa_v$ 加本侧任一外点，以涵盖 $c_o,c_o$ 后再取负外点。前稿式 (3) 中每个中间平移改计 56，左边再减 $w$。这两处均未预设子集和填满区间。
+
+\sub{如何使用清单}
+每次截取都将仍有可能命中的标签逐个计入容量。一个标签若已由先前各行推出位于区间左边或右边，可从容量中扣除一次。同值标签不必合并。若某条需求 $q$ 在暂设 $q\ge a$ 时只剩少于 $a$ 个可能命中的标签，就得到无条件的 $q\le a-1$。临时条件在下一条计数前撤去。
+\newpage
+\titleline{07}{秩的排除与余下的四支}
+四位码依次记保留的负、正编号个数和 $\beta,\alpha$ 的状态（低、保留、高为 $0,1,2$）。括号给各侧附加中心之前的数字中心数，含零号，短横表示无附加中心。每个整系数行写成 $q\le0$。临时加入 $1-q\le0$，以正整数权重相加，常数正、变量系数非负即为反证。直接按符号成立的行无需权重。条件计数沿用《七十三元归约》第 6 页。
+\begin{center}\small
+\begin{tabular}{llrrrrr}\toprule
+排列&位置&秩支&细分支&反证叶&直接枚举叶&未决\\\midrule
+3300/3300&$(-,-)$&3&23&20&1&1\\
+3211/2301&$(0,6\,;\,0)$&4&13&14&0&0\\
+3300/3301&$(-,0)$&7&8&11&0&2\\
+3301/2301&$(1,0)$&2&0&2&0&0\\
+3301/3301&$(0,0)$&3&11&12&0&1\\
+3301/3301&$(1,1)$&1&0&1&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+同码同位置可先反射取 $r_s\le27$。其余秩界和 $M_s,M_t$ 细分的有限端点均有证书或来自父支，各子区间逐个衔接。表中细分支含非叶节点。唯一直接枚举叶有 $r_s=26,R_s=28,L_{0s}=353=T_{25}+28$，$r_t=R_t=29$。故 $D_s$ 的正项是 $1,\ldots,25,28,29,30,31,73$，负项幅度为 $1,\ldots,33$。两侧外点按升序分别落在
+\[
+ [139,140]\times[203,205]\times[268,269]\times[827,830],
+\]
+\[
+ [97,98]\times[161,163]\times[225,226]\times[785,788].
+\]
+共 $2304$ 组。按幅度从小到大加入，均给满区间。直接计算 $(A+A)+(A+A)$，每组至少漏掉 39 个必需值。
+\begin{center}\small
+\begin{tabular}{lcrcc}\toprule
+主排列&$(r_s,r_t)$&$\tau$ 上限&$M_s$&$M_t$\\\midrule
+3300/3300&$(27,28)$&36&33 至 120&32 至 111\\
+3300/3301&$(27,28)$&39&33 至 121&32 至 117\\
+3300/3301&$(28,27)$&39&32 至 112&33 至 124\\
+3301/3301&$(27,28)$&49&31 至 136&32 至 129\\\bottomrule
+\end{tabular}
+\end{center}
+四支均有 $\tau<55$，故核心无缺口，接回两层仍无缺口。各侧加回八点即得定理。运行 \texttt{python verify.py size72} 可复核表格。四支的存在性仍未决。
+\end{document}

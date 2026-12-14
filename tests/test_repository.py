@@ -46,6 +46,9 @@ class RepositoryTests(unittest.TestCase):
     def test_default_separates_written_bounds_and_receipts(self):
         status = json.loads(self.cli().stdout)
         self.assertEqual(status["written_bounds"], [71, 72])
+        self.assertEqual(status["size72"]["remaining_rank_cases"], 4)
+        self.assertEqual(status["size72"]["nonzero_sign_counts_up_to_reflection"], [35, 36])
+        self.assertFalse(status["size72"]["new_step_replayed_in_status"])
         self.assertFalse(status["upper72"]["new_step_replayed_in_status"])
         self.assertEqual(status["upper72"]["sizes_excluded"], [73])
         self.assertEqual(status["upper72"]["size73_rank_cases_closed"],

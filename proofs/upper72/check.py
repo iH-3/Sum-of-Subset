@@ -50,11 +50,13 @@ def prerequisites(w):
         yield top-v.kap-v.a+1
 
 
-def window(v, o, end):
+def window(v, o, end, *, general=False):
     """Cover x with 2L_v+x, or with 2L_o-x in the opposite direction."""
     points = v.fixed.copy()
     centers = [v.a, v.b, v.c]
     if end == 'U':
+        if general:
+            points.extend(x+y+z-v.L for x, y, z in combinations_with_replacement(v.outer[:3], 3))
         return centers, v.uend, points
     require(type(end) is str and len(end) == 2 and end[0] in '34' and end[1] in KEYS,
             'window')
@@ -69,13 +71,15 @@ def window(v, o, end):
         if end[0] == '4' and j == 0 and k >= 3:
             continue  # c_o+c_o plus a point of D_o already gives the fourth translate.
         points.append(o.L-digits[i]-digits[j]-digits[k])
+    if general and end[0] == '4':
+        points.extend(v.kap+x for x in v.outer)
     return centers, hi, points
 
 
-def cut(w, h, end, i, j, left, right):
+def cut(w, h, end, i, j, left, right, *, general=False):
     require(type(h) is int and h in (0, 1), 'direction')
     v, o = w.both[h]
-    centers, hi, points = window(v, o, end)
+    centers, hi, points = window(v, o, end, general=general)
     n = len(centers)
     require(type(i) is type(j) is int and 0 <= i <= j <= n, 'split')
     require(left in (*KEYS, 'C') and right in (*KEYS, 'C') and (i or left != 'C'),
@@ -102,7 +106,7 @@ def cut(w, h, end, i, j, left, right):
             else:
                 points.extend(z+x for x in (v.M, v.N, v.B, v.A))
         elif k < j:
-            cost += 57
+            cost += 56 if general else 57
             points.extend(z+x for x in (v.M, v.N, v.B, v.A, -o.M, -o.N, -o.B, -o.A))
         elif right == 'C' and k == j:
             cost += o.r+4
@@ -110,7 +114,7 @@ def cut(w, h, end, i, j, left, right):
                 guards.append(o.R+z-centers[j+1])
         else:
             points.extend(z-x for x in (o.M, o.N, o.B, o.A))
-    return hi-lo-cost, guards, [(x-lo, hi+1-x) for x in points]
+    return hi-lo-cost-(w.holes if general else 0), guards, [(x-lo, hi+1-x) for x in points]
 
 
 def apply(w, entry):

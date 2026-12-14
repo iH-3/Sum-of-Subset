@@ -1,4 +1,4 @@
-"""Necessary integer conditions at size 73. Keep the older profile tables intact."""
+"""Necessary integer conditions at sizes 73 and 72. Keep the older profile tables intact."""
 from itertools import combinations_with_replacement, product
 from cases import chain, insert, orders, place
 from ends import Model, require
@@ -31,13 +31,15 @@ def profiles():
 
 
 class System(Model):
-    def __init__(self, p, x, y):
+    def __init__(self, p, x, y, d=D):
+        require(d in (64, 65), 'inner size')
+        self.border = 16 if d == 65 else 18
         # At P=13 omit the spacing and positive leading-count assumptions.
-        super().__init__(14 if p == 13 else p, x, y, D)
+        super().__init__(14 if p == 13 else p, x, y, d)
         self.p = p
         if p == 13:
-            self.le(self.holes, 10)
-        self.le(129, self.K)
+            self.le(self.holes, HOLES[d][3])
+        self.le(2*d-1, self.K)
         self.kept = [None, None]
         self.pattern = (p, x, y)
 
@@ -46,7 +48,7 @@ class System(Model):
         for (v, o), long in zip(self.both, widths):
             v.width = (v.a if long else v.M)-v.N
             yield v.width-v.d+1
-            yield v.width-o.S+(16 if self.p <= 14 else 0)
+            yield v.width-o.S+(self.border if self.p <= 14 else 0)
             if long:
                 for i, state in v.state.items():
                     if state == 0:
@@ -70,8 +72,8 @@ class System(Model):
                     le(self.K, self.M+x+y+1+(i*(i+1)+j*(j+1))//2)
                     h = i+j
                     le(self.K, 2*(x+y)+1+d*h-h*(h-1)//2)
-        le(self.s.r+self.t.r, 56)
-        le(56, self.s.r+self.t.r)
+        le(self.s.r+self.t.r, d-9)
+        le(d-9, self.s.r+self.t.r)
 
 
 def locate(w, positions):

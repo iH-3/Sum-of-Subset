@@ -36,7 +36,7 @@ def interval(w, h, key, i, j, left, right):
     chain = v.order
     require(type(i) is int and type(j) is int and 0 <= i <= j <= len(chain), 'split')
     require(0 not in chain[i:j], 'leading source in middle')
-    guards = [] if key == 'N' else [width + 1 - v.d, width - o.S + 16]
+    guards = [] if key == 'N' else [width + 1 - v.d, width - o.S + w.border]
 
     def side(block, u, sign, kind):
         edge = -width if sign == 1 else -v.S - 1
@@ -85,7 +85,7 @@ def pair_bound(w, a, b):
 def whole(w, h, key, trim=None):
     v, o, width, points = window(w, h, key)
     demand = v.S + width - (len(v.z) - 1) * w.d - v.w
-    guards = [width + 1 - v.d, width - o.S + 16]
+    guards = [width + 1 - v.d, width - o.S + w.border]
     if trim is None:
         return demand - w.K, guards, [(x + width, v.S + 1 - x) for x in points]
     a, b = trim
@@ -120,9 +120,9 @@ def prove(w, q, proof):
         require(all(c <= 0 for c in q.values()), 'unproved sign')
 
 
-def apply(w, step):
+def apply(w, step, make_rule=rule):
     args, prerequisites, exclusions = step
-    demand, guards, offsets = rule(w, args)
+    demand, guards, offsets = make_rule(w, args)
     require(len(guards) == len(prerequisites), 'guard count')
     for q, proof in zip(guards, prerequisites):
         prove(w, q, proof)
