@@ -1,6 +1,6 @@
 # 外点整性与 80 元的覆盖下界
 
-[完整证明 PDF](outer.pdf) · [XeLaTeX 源码](outer.tex) · [复算结果](outer.txt) · [前置结构引理](proof.pdf) · [当前任务](../../RESEARCH_STATUS.md)
+[完整证明 PDF](outer.pdf) · [XeLaTeX 源码](outer.tex) · [复算结果](outer.txt) · [前置结构引理](proof.pdf) · [研究结论](../../RESEARCH_STATUS.md)
 
 ## 原集合的共同单位
 

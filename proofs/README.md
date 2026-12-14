@@ -1,6 +1,6 @@
 # 证明与依赖
 
-[首页](../README.md) · [中期报告](../reports/README.md) · [原快照审查](audit.md) · [核验命令](../VERIFY.md) · [研究结论](../RESEARCH_STATUS.md)
+[首页](../README.md) · [结题报告](../reports/final/report.pdf) · [原稿索引](../reports/final/README.md) · [阶段报告](../reports/README.md) · [原快照审查](audit.md) · [核验命令](../VERIFY.md) · [研究结论](../RESEARCH_STATUS.md)
 
 ## 怎样读这条证明
 

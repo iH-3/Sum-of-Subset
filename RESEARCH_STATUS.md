@@ -1,6 +1,6 @@
 # 研究结论与分支记录
 
-[项目首页](README.md) · [最后一步](proofs/upper71/proof.pdf) · [证明目录](proofs/README.md) · [验证手册](VERIFY.md)
+[项目首页](README.md) · [结题报告](reports/final/report.pdf) · [最后一步](proofs/upper71/proof.pdf) · [证明目录](proofs/README.md) · [验证手册](VERIFY.md)
 
 **2026 年 12 月 14 日　最大基数 $N=71$。** 下界有显式构造。上界由历次降界和最后四个分支的计算机辅助证明得到。所有极值集都含零，因而不含零时至多有 70 个点。下文按基数从小到大追踪各级归约中留下的分支。
 

@@ -2,7 +2,9 @@
 
 **最大基数恰为 71。** 每个达到最大值的集合都含有零，也存在关于原点不对称的极值集。上界采用计算机辅助证明。
 
-[最后一步与极值集示例（9 页 PDF）](proofs/upper71/proof.pdf) · [完整证明目录](proofs/README.md) · [整数证书](proofs/upper71/README.md) · [验证手册](VERIFY.md) · [研究结论](RESEARCH_STATUS.md)
+[结题报告（16 页 PDF）](reports/final/report.pdf) · [54 份原稿索引与合订方法](reports/final/README.md) · [最后一步（9 页 PDF）](proofs/upper71/proof.pdf) · [整数证书](proofs/upper71/README.md) · [验证手册](VERIFY.md)
+
+首次阅读可从结题报告第 2 页的构造入手。第 3–8 页说明为何要逐级排除，第 9–12 页给出最后四支的归约与矛盾，第 13–16 页列出极值集分类的范围、核验方法和旧稿勘误。
 
 ## 问题
 
@@ -51,6 +53,7 @@ Windows 可双击 [verify_windows.bat](verify_windows.bat) 运行默认检查。
 
 ## 仓库导航
 
+- [结题报告与原稿索引](reports/final/README.md)按证明顺序列出采用稿、独立特例及历史版本，附 [XeLaTeX 源码](reports/final/report.tex)和[目录清单](reports/final/catalogue.csv)。
 - [证明与依赖](proofs/README.md)按上界顺序连接原稿、复算表和勘误。最后两步分别排除 [73 元](proofs/upper72/README.md)与 [72 元](proofs/upper71/README.md)。
 - [研究结论](RESEARCH_STATUS.md)列出最后三次降界各分支的去向。[阶段报告](reports/README.md)保留各阶段的结论与日期。
 - [结构与特例](research/README.md)收录共同整数格、外点整性、延长区间与两个独立等差特例。

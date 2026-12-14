@@ -1,0 +1,55 @@
+id,title,path,pages,first,last,sha256
+A01,构造族、四极值覆盖与初等上界 122,baseline/reports/research_report.pdf,9,1,9,931614c9a855a84b9395d056f14f56f645636af2a739263a301316ca30580fe4
+A02,上界 115 所用的第一部分（按勘误阅读）,baseline/reports/upper86_complete_20261005.pdf,151,6,12,2b87539860850125b93780afbf4dd74cf85fd2bda189416a5c481cd925cf6636
+B01,从 115 到 103,baseline/reports/upper103_from115_20261014.pdf,12,1,12,07daf76f4f792ecdf94f69f0718d208ddad438da5cfb958b7d2821dc265b806b
+B02,从 103 到 100,baseline/reports/upper100_from103_20261016.pdf,8,1,8,c4c046441910400d01abb3756dc9ccd7acf60b0b9ccf59fda479671dc5584660
+B03,从 100 到 99,baseline/reports/upper99_from100_20261016.pdf,8,1,8,60f9964e1f2f4e88870fc3c5aec0b5ba42ae819c2be432c5c6a7f389687bf2db
+B04,从 99 到 98,baseline/reports/upper98_from99_20261016.pdf,9,1,9,249618bdd1aeb61d832d4cc0ff2cae899d46b5638596d9bfe4b5cca02d34e489
+B05,从 98 到 97,baseline/reports/upper97_from98_20261016.pdf,9,1,9,32bee93f993bab5c3af1d61276e5946d9fd8fd414945902deb46c646caa23b23
+B06,从 97 到 96,baseline/reports/upper96_from97_20261016.pdf,9,1,9,ca121c3bcf432b13b9acdbf4f4e887cb2f00154d5788883272c906f143e15b27
+B07,从 96 到 95,baseline/reports/upper95_from96_20261016.pdf,8,1,8,a275d6eec962d5699c30b4e73b818279790190a8f921c7a3113b1d0d6bf06089
+B08,从 95 到 94,baseline/reports/upper94_from95_20261016.pdf,7,1,7,c97d3935254a0663f49b39e049657c33c98aba2b733db2223e819f6c5d99022d
+B09,从 94 到 93,baseline/reports/upper93_from94_20261016.pdf,7,1,7,dd585b903234d292f88dfa6e15299810f2203d9522a8a7c90b66a0ea5a8d4959
+B10,从 93 到 92,baseline/reports/upper92_from93_20261016.pdf,9,1,9,b59bbbc1cf62b432d21041c726b699a375c911baa16dc5a0904e852be7a8e316
+B11,从 92 到 91,baseline/reports/upper91_from92_20261017.pdf,9,1,9,7177bc1c45675d02835970793760af2db7b2359d9d305801b089f96fea9a9aba
+B12,从 91 到 90,baseline/reports/upper90_from91_20261018.pdf,8,1,8,e6ad5f659f9873a1582bae68cbe93421e3607e6c6af6d1e2b94918d3cebe628f
+B13,从 90 到 89,baseline/reports/upper89_from90_20261018.pdf,6,1,6,74eeb951eab0e0169c547f024e71a322293cea9880b19e13d0224edfb306c0e6
+B14,上界 88 的前置分类,baseline/reports/upper88_progress_20261018.pdf,9,1,9,01b11c030ce5f02746b14356a368bb7fa92147c1f7106a4c4f72c1c8119bf1f0
+B15,上界 88 的首项交叠,baseline/reports/upper88_leading_overlap_20261018.pdf,5,1,5,83064555f76d89b966609c5766573f76b85de70327fd15c99b93cfe52497c4dd
+C01,上界 87 的修订采用稿,baseline/reports/upper87_adoption_20261019.pdf,7,1,7,23f013f335fb245ffa8317a7c5876e5fa032587e188617778e4e572e5dc1d97f
+C02,上界 86 的修订采用稿,baseline/reports/upper86_adoption_20261019.pdf,8,1,8,0c14c6dc0a75f978bba9551d619bab16b0463d4c02847cd7be24643750e755e1
+C03,上界 85 的修订采用稿,baseline/reports/upper85_adoption_20261019.pdf,8,1,8,d68309e282155c36e55ca150f6bd990e87ef951da785fc818a568d3483c50f14
+C04,上界 84 的修订采用稿,baseline/reports/upper84_adoption_20261019.pdf,7,1,7,97b3604ee741db4461deb2ce1fab61c196f82ddfaec7473cc8cd2fc7124bb501
+C05,上界 83 的结构归约与有限证书,baseline/reports/upper83_complete_20261019.pdf,29,1,29,1cb54ccb0a382679465be7eacf87c90dea8a6ab16db235888664832e25b08436
+C06,上界 82 的结构归约与有限证书,baseline/reports/upper82_complete_20261019.pdf,10,1,10,42543e78a5e1c194778cb263ccf45bd5b0039e472b7fc852fb167fc3753d5b98
+C07,上界 81 的结构归约与有限证书,baseline/reports/upper81_complete_20261021.pdf,8,1,8,2af7bf82611bcbdcdfe331d97a5ca19277fa8bcd989c972f7308b52858d42da1
+D01,上界 80 的一般实数归约与证书衔接,proofs/upper80/general.pdf,10,1,10,84271663f2c31e655c6390a178198a38ef84009acc822154b0653074c45dd1b2
+D02,上界 80 的十一月证明与有限模型,proofs/upper80/nov/reports/upper80_complete_20261101.pdf,12,1,12,277c80db8dfa30ea8de716127554b2201b3c4e08d8b8df902437bf37cb2b0f41
+E01,共同单位与半径界,research/lattice/proof.pdf,11,1,11,aa74935924fa4e080f5b342197adf6690d4abf2de19bb89e5b77df2c4f25658c
+E02,外点整性与活动平移,research/lattice/outer.pdf,11,1,11,4d81c77a07ee7a445d93778e0db55543585380b6b4e5f219d2b1586b46716012
+E03,延长区间与活动数下界,research/coverage/proof.pdf,10,1,10,7d8428fc58910483f634c8d0e4b1bee86d09fff23c3b8ab023863266b4bd79ac
+E04,排除 80 元及 79 元五种排列的来源,proofs/upper79/proof.pdf,11,1,11,58223a2b931b8ee3249b72a799573026b5e8e851ced9ca9585d3db645a44b1ac
+E05,逐一排除 79、78、77 元,proofs/upper76/proof.pdf,15,1,15,332d810f97b8c05426bb8a62644db0177e30ce42a231006a09adfd67e51f6f53
+F01,排除 76 元并归约 75 元,proofs/upper75/proof.pdf,11,1,11,6478f9d11c079846eeed9456d928fc6f1c3b6d69c022d90aff506dd6750cab5e
+F02,排除 75 元并归约 74 元,proofs/upper74/proof.pdf,9,1,9,b12859c45589ddfb2bbe77b476e8e87ac95dcfa2ab5dfff7b76242b10e4858f7
+F03,排除 74 元的七个分支,proofs/upper73/proof.pdf,5,1,5,4ebf0ef21f6719ffa592d9b11ac13bd6a7b1628d8580a2f13b9b81cdd029e881
+F04,73 元归约与原点对称情形,proofs/size73/proof.pdf,8,1,8,5456175698bde79cbc29810f7640ec63c2f54a986b442c42f8cda2a03bb3bd7c
+F05,排除 73 元,proofs/upper72/proof.pdf,6,1,6,73d93a9be9db560f8de83cd5fd4f3c9479fe616665617ec32497fe3d3fb60ba0
+F06,72 元归约与子集和满区间,proofs/size72/proof.pdf,7,1,7,1fcb651f4cbac1fd7d5c968ec57f3fc8c4b29bdd26d308420c0c3708fa81f266
+F07,排除 72 元与固定内层的极值集,proofs/upper71/proof.pdf,9,1,9,a4eb0bcef121e68a346f879e4fac4b868fd91d56a495401ce733d087305a11c4
+G01,特例：内部在短等差数列中,research/interval/interval.pdf,5,,,091d78be06f18c125883b33129cd804aa6905c65358b50c74bc0799a96bed24c
+G02,特例：集合含长等差数列,research/ap10/ap10.pdf,7,,,58fc5117fd12b7c92343ba3241e78b4d9ac51a75e88b7d8d77a08a5108534306
+H01,方法简述,baseline/reports/proof_method_20261016.pdf,6,,,9e1d8ec48d7758c121fe0f65643f15588e50293cd2231e1cad058e26214d39d0
+H02,十月上界链审查,baseline/reports/proof_audit_20261018.pdf,6,,,df4012968f47b8f7fbadd37664a41a9b0e685ead24b43bcab5dab5f88d423747
+H03,早期上界 85 汇编，采用 C03 的接入说明,baseline/reports/upper85_consolidated_20261005.pdf,91,,,b25f5b39e456004c095193056d5efbade9676b7da7cb506bfe51b39def1882f6
+H04,早期上界 84 补充，采用 C04 的接入说明,baseline/reports/upper84_supplement_20261005.pdf,73,,,5f52e7e67f4c1d7313b66a5861b4f6998c3234b22dbf25f515b4201760d535e6
+H05,上界 84 核验包中的历史文稿,baseline/verification/upper84/proof/report.pdf,73,,,0767cc2195cb7a73466199cf6d8f1b3d3690f8bf4a95399eba3aacd626051b49
+H06,大小 84 的部分排除,baseline/reports/upper83_progress_20261019.pdf,6,,,2d54a2a0035123aa14cb923145810130b28ff96bf63f850931ce404eaa9d81ec
+H07,大小 84 的全秩截断,baseline/reports/upper83_fullrank_20261019.pdf,7,,,10ddd7973aa49fef4074b0a9071a1c5e17d0aee399488a3f577954f89b99198a
+H08,大小 84 的尾部分支,baseline/reports/upper83_tail_20261019.pdf,6,,,e0c31acb84110333c1447ab5be535466016284c626b37c1a8f756019c1b52d8c
+H09,大小 83 的 alpha 分支,baseline/reports/upper82_alpha_20261019.pdf,5,,,43ec458ed625fcf905a2514d183f1fac22bca02b1bea631004ec3ed2eb6ea6c6
+H10,大小 83 的 C5t 分支,baseline/reports/upper82_c5t_20261019.pdf,5,,,16425544db0fb359f343c76b9904ed3a5cad8204f7880453ae937af910fb98e0
+H11,大小 81 尚有未决根时的进度,baseline/reports/upper80_progress_20261023.pdf,3,,,aecf4dc3f3475e657a71c206b77d832fcb05921d95c56ddadcf23f7f95baa2bf
+H12,旧末根的大秩差特例,baseline/reports/upper80_last_root_rank_gap.pdf,2,,,3c6e1538cdc12e191559039dd31265fc7131f3ad76b9704a86200041fbc82ff1
+H13,中期报告，结论截至上界 74,reports/2026-12-14/interim.pdf,6,,,e0a2409ff501681256a5134b71b003fffd7ddff631a29bbad3bc8f4879d2fbea
+H14,中期报告三段覆盖的矢量插图,reports/2026-12-14/figures/cover71.pdf,1,,,eb3934d6b1856bd71b56bb9ae701151461eb3280d803e85a875a3d3c4f3d6a02
