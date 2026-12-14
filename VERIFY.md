@@ -7,7 +7,8 @@
 | 命令 | 检查范围 |
 | --- | --- |
 | `python verify.py` 或 `python verify.py status` | 核对全部 3,349 条构造表示、两级来源、主目录及回执摘要 |
-| `python verify.py check` | 在默认检查上增加三份结构稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py check` | 在默认检查上增加上界 79 的新增计算、三份前置文稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py upper79` | 核验[上界 79 新稿](proofs/upper79/README.md)的前缀、125 组共用证书、79 元低活动数计数及 90 组额外反证。保留五个未解排列，完成标志为 `PASS_UPPER79_STEP` |
 | `python verify.py coverage` | 重建[延长区间证明](research/coverage/README.md)的 95 个排列与 97 个反证叶，整数核验 958 次标签排除。完成标记为 `PASS_COVERAGE_12_14` |
 | `python verify.py lattice` | 复算一般结构稿的表和对照，交叉检查三张前缀表 |
 | `python verify.py outer` | 复算[外点整性稿](research/lattice/outer.md)的前置计数、连续段、余数分类和 80 元分支表。完成标记为 `PASS_OUTER_ARITHMETIC` |
@@ -17,18 +18,19 @@
 | `python verify.py set -1/2 0 1/2` | 精确计算所给有理数集的子集和及四重和，输出首个漏值与漏值数 |
 | `python verify.py test` | 运行入口、链接、基线和错误处理的回归测试 |
 
-默认 JSON 中，`written_bounds` 是书面结论，`upper80` 是已归档的 4,654 根覆盖，`archived_upper81` 是前一上界。`historical_size81_research` 的一根开放记录只反映旧版。`fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 都为假，默认检查只比对上界所需材料。请配合[归约正文](proofs/upper80/general/proof.md)使用。
+默认 JSON 中，`written_bounds` 是书面结论 $71\le N\le79$，`upper79` 给出新证明的入口与未决排列数，`upper80` 是已归档的 4,654 根覆盖，`archived_upper81` 是前一上界。`historical_size81_research` 的一根开放记录只反映旧版。`fresh_upper_bound_arithmetic_replay` 和 `written_reduction_machine_checked` 都为假，默认检查只比对历史材料，不执行新增的算术。请配合[归约正文](proofs/upper80/general/proof.md)使用。
 
 检查指定集合时，退出码 0 表示满足包含关系，1 表示给定集合违反包含关系，2 表示输入错误或检查未完成。元素须互异。有理数写成分数字符串。子集和超过默认的一百万个状态会中止，不能据此排除该集合。需要从 JSON 读取或修改限制时，使用 [check_set.py](baseline/verification/check_set.py)。
 
 ## 按需完整重放
 
-按所需范围选择一条命令。完整的 `upper80` 已包含前两项所需的衔接与有限检查，以及上界 81 的有限验证。无需另跑 `upper81`。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
+按所需范围选择一条命令。完整的 `upper79` 先调用 `upper80`，再核对结构稿、外点整性、活动数 12 至 14 和上界 79 新稿。`upper80` 自身含衔接、新增有限检查和上界 81 的验证。选择 `upper79` 后无需再逐级执行。上界 80 的重放需数 GB 可用内存，建议使用 64 位 Python。
 
 | 命令 | 运行条件 | 完成标志 |
 | --- | --- | --- |
 | `python verify.py replay interface80` | 核对结构算术、模型、目录及旧末根 | `PASS_UPPER80_INTERFACE` |
 | `python verify.py replay finite80` | 12 项新增检查，含 84 项负控制，不重算继承部分 | `PASS_UPPER80_FINITE`，回执标明 `PASS_NEW_FINITE_CHECKS_ONLY` |
+| `python verify.py replay upper79` | 上界 80 的长重放和后续全部证明步骤的标准库核验 | `PASS_UPPER79_FULL` |
 | `python verify.py replay upper80` | 衔接及含继承部分的完整有限验证 | `PASS_UPPER80_FULL`，最终回执的上界为 80 |
 | `python verify.py replay upper81` | Python 标准库；历史普通模式约 21 分钟 | `PASS_COMPLETE_FINITE_REPLAY`，最终回执的上界为 81 |
 | `python verify.py replay interval` | Python 与 C++17 编译器 | `PASS 7803 cases, 78820 path pairs, 0 survivors` |

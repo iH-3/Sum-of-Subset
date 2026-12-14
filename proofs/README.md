@@ -16,11 +16,21 @@
 
 [原始构造及初等上界](../baseline/reports/research_report.pdf) · [源稿](../baseline/reports/research_report.tex) · [逐项证书](../baseline/data/construction71.json)
 
+## 从 80 到 79
+
+[最新证明](upper79/proof.pdf)承接下一节的上界 80。加零保持可行，所以 80 元反例必含零。按以下顺序核对。
+
+| 顺序 | 内容 | 验证入口 |
+| --- | --- | --- |
+| 1 | [共同单位](../research/lattice/README.md)及[外点整性](../research/lattice/outer.md)把实数集归一化到共同整数格，并在 80 元时排除 $p\le11$ | `python verify.py lattice` 和 `python verify.py outer` |
+| 2 | [延长区间](../research/coverage/README.md)排除 80 元的 $p=12,13,14$ | `python verify.py coverage` |
+| 3 | [最后四个计数](upper79/README.md)用稠密前缀和凸包计数排除 $P\ge15$。因 $P\ge p$，80 元解不存在 | `python verify.py upper79` |
+
+[新稿第 8 至 11 页](upper79/proof.tex)继续研究 79 元，得到[五种必要排列](../RESEARCH_STATUS.md)。这部分不参与上界 79 的推导。
+
 ## 从 81 到 80
 
 [一般实数集的上界](upper80/general.pdf)将下面的上界 81 与大小 81 的结构归约及有限反证结合，推出 $N\le80$。[在线正文](upper80/general/proof.md)给出归约的顺序与适用条件。[证书说明](upper80/README.md)解释旧快照中最后一根如何闭合、如何核对两版目录以及哪些部分本次重放过。旧审查的结论仅限当时的文件。
-
-针对 80 元的后续研究依次为[内部集合的共同单位与半径](../research/lattice/README.md)、[外点整性及覆盖下界](../research/lattice/outer.md)、[延长区间与活动数下界](../research/coverage/README.md)。三稿将 80 元候选限制为 15 至 18 个活动普通平移。既有上界 80 的证明不依赖这三稿。
 
 ## 上界 81 需要哪些结论
 
