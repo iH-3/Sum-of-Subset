@@ -1,0 +1,63 @@
+{
+  "status": "PASS_BRIDGE_ARITHMETIC_ONLY",
+  "old_density_base_total": 163099562175850,
+  "profiles_replayed": 410,
+  "progression": {
+    "progression_ranks_checked": 47,
+    "three_class_ranks": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "larger_progression_exceptional_ranks": [
+      31,
+      30
+    ],
+    "endpoint_schedules_used": 39
+  },
+  "low_slack": [
+    {
+      "j": 1,
+      "delta_upper": 110,
+      "w_upper": 32,
+      "F_lower": 24,
+      "patterns": 22,
+      "minimum_integer_margin": 30
+    },
+    {
+      "j": 2,
+      "delta_upper": 40,
+      "w_upper": 32,
+      "F_lower": 24,
+      "patterns": 66,
+      "minimum_integer_margin": 30
+    }
+  ],
+  "min_pregrid_49_excess": 81,
+  "min_single_AP_predecessor_excess": 91,
+  "min_short_mass_cost": 972,
+  "max_allowed_cost": 688,
+  "high_mu": 352,
+  "min_I_mu_15": 394,
+  "min_I_mu_17": 434,
+  "low_worst": [
+    693,
+    670,
+    23
+  ],
+  "high_worst": [
+    1072,
+    879,
+    193
+  ]
+}

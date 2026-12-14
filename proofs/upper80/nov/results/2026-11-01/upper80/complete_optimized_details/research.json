@@ -1,0 +1,48 @@
+{
+  "status": "PASS_NEW_LEMMAS_ONLY_NOT_UPPER80",
+  "beta10_sets": 646646,
+  "endpoint_directions": 24,
+  "enhanced_profiles": 140,
+  "upgrades": 92524,
+  "finite_H15_upgrades": 8999,
+  "H5": {
+    "patterns": 207861,
+    "accepted": 72752,
+    "minimum_bridge_margin": 33
+  },
+  "high_hole_bands": [
+    {
+      "h": [
+        15,
+        16
+      ],
+      "mu": 413,
+      "rho": 289,
+      "Hcap": 285,
+      "width": "127"
+    },
+    {
+      "h": [
+        17,
+        20
+      ],
+      "mu": 443,
+      "rho": 319,
+      "Hcap": 271,
+      "width": "205"
+    },
+    {
+      "h": [
+        21,
+        48
+      ],
+      "mu": 508,
+      "rho": 384,
+      "Hcap": 318,
+      "width": "316"
+    }
+  ],
+  "tail_width_margin": "87",
+  "remaining": "No complete size-81 structural reduction, finite catalogue coverage, or exact LP certificates.",
+  "sha256": "86a8c148085196c86284b8cb41d9201789d495fcd740a8b49cee764ce7a7e62e"
+}

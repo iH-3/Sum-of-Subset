@@ -1,0 +1,94 @@
+{
+  "status": "PASS_LINK_AND_INVENTORY_ONLY",
+  "main": "df8511579988f89593eb4721cf8ae21693d6dea1",
+  "manifest": "3cbac9b380fa77587516f98f3c2f3d0ac1da9d3153a17b968792e5bfd06b9593",
+  "baseline81": "8594ce625131c7fb931d4c1e20f72050054e8b71269ff640dec03b6a49fe4160",
+  "finite": "0809bc3ea5626e427c178296c2bdf29d0ad99b7afefea396ffc64b5bc1815e25",
+  "source_files": 234,
+  "active_model_match": true,
+  "counts": [
+    [
+      1,
+      22,
+      0
+    ],
+    [
+      2,
+      66,
+      0
+    ],
+    [
+      3,
+      156,
+      0
+    ],
+    [
+      4,
+      327,
+      30
+    ],
+    [
+      5,
+      610,
+      210
+    ],
+    [
+      6,
+      1036,
+      776
+    ]
+  ],
+  "parameter_points": 140874,
+  "roots": 4654,
+  "base_roots": 4298,
+  "bulk_roots": 338,
+  "advanced_roots": 18,
+  "embedded_bulk": [
+    [
+      5,
+      219,
+      true
+    ]
+  ],
+  "direct": 7332,
+  "reflections": 6,
+  "reflection_source_leaves": 551,
+  "advanced_steps": {
+    "monotone": 597,
+    "bound": 59381,
+    "rank_geometry": 673,
+    "clip_geometry": 59449,
+    "local_endpoints": 3431,
+    "inequality": 92013,
+    "fixed_low": 1694,
+    "credit": 798,
+    "forest": 5884,
+    "integer_compression": 11294,
+    "owner_coarse": 4,
+    "owner_inventory": 415,
+    "source_cover": 57,
+    "sumset": 9139,
+    "gap": 2458,
+    "fixed_high": 652,
+    "edge": 288,
+    "source_windows": 74,
+    "core_order": 73,
+    "core_order_truncation": 56,
+    "core_weighted_staircase": 61,
+    "edge_clips": 323,
+    "tail_fringe": 483,
+    "clip_density": 16909,
+    "leading_density": 1588,
+    "fixed_overlap_setup": 81,
+    "leading_fixed_overlap": 114,
+    "position_clip": 1930,
+    "core_fixed_overlap": 6,
+    "clip_inner_mass": 127,
+    "inverse_clip": 41,
+    "tail_threshold": 14,
+    "positive_side_mass": 1,
+    "positive_prefix_mass": 36,
+    "positive_h5_mass": 2,
+    "refutation": 4
+  }
+}

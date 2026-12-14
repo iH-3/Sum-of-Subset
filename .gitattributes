@@ -2,3 +2,12 @@
 *.pdf -text
 *.csv -text whitespace=cr-at-eol
 /verify_windows.bat text eol=crlf
+# The following inputs are hashed byte-for-byte by the standalone proof package.
+proofs/upper80/parts/** binary
+proofs/upper80/general/** -text
+proofs/upper80/nov/** -text
+proofs/upper80/general/bridge.py whitespace=-blank-at-eol
+proofs/upper80/nov/verification/upper80/README.md whitespace=-blank-at-eof
+proofs/upper80/nov/verification/upper80/run_windows.bat whitespace=cr-at-eol
+# Preserve the two generated profile tables in Git, without a 380k-line text diff.
+proofs/upper80/nov/verification/upper80/*_profiles.json -diff linguist-generated=true
