@@ -1,0 +1,22 @@
+Dense subsets 8..21, nodes: 9656193
+n=80 dense=1807, jump=1964, W=1003, tail=1434
+Order caps: 10 11 11 12 12 13 13 14 14 15 15 16 17 17 18 19 20 20 21 22 23 23 24
+Short runs: lower=1572, nodes=179072, hits=117575, skipped=1, jump=1745
+Hole caps for 11..18: 0 2 4 6 10 16 20 28
+n=79 dense=1792, jump=1902, W=971, tail=1379
+Order caps: 11 11 12 12 13 13 14 14 15 15 16 16 17 18 19 19 20 21 22 22 23 24 25
+Short runs: lower=1529, nodes=226570, hits=148891, skipped=12, jump=1705
+Hole caps for 11..18: 0 2 4 8 12 16 24 30
+Central borders for 13,14: 5 8
+n=79 p<=12 groups=20 margin=149 targets=970 capacity=968
+n=80 P=15 profiles=78 terms=1511 min_constant=84
+n=80 P=16 profiles=34 terms=617 min_constant=84
+n=80 P=17 profiles=11 terms=196 min_constant=364
+n=80 P=18 profiles=2 terms=34 min_constant=364
+n=79 P=15 profiles=78 terms=1511 min_constant=42
+n=79 P=16 profiles=34 terms=617 min_constant=42
+n=79 P=17 profiles=11 terms=196 min_constant=337
+n=79 P=18 profiles=2 terms=34 min_constant=337
+n=79 p=13 open: 2301/3211 2301/3301 3201/3301 3300/3301
+n=79 p=14 open: 3301/3301
+PASS_UPPER79_STEP

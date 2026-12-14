@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={八十元可行集至少需要十五个活动普通平移},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 延长目标区间}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 10}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.42}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/aef0e38aca2b696bef5ee3294d35cefde0d32070/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{八十元情形至少需要十五个普通平移}
+设 $A\subset\RR$，$|A|=80$。若含空和的子集和集 $\Sigma(A)$ 包含于允许重复取项的四重和集 $4A$，称 $A$ 可行。从两端各删四点得 $D$，再各删四点得 $E$。采用\old{proofs/upper80/general.pdf}{一般上界}，可行的 $A$ 必含零，否则可加零。由\old{research/lattice/outer.pdf}{《外点整性与覆盖计数》}（下称前稿），整体缩放后 $A$ 为整数集，$E$ 含零并生成 $\ZZ$。
+
+\note{\accentword{定理}\quad 令 $p$ 为两个方向上活动普通平移的个数，按标签计数。若 $A$ 可行，则
+\[
+                         15\le p\le18.
+\]
+前稿给出 $12\le p\le18$。本文排除 12、13、14 三种情形。最大基数仍在 $[71,80]$ 内。}
+
+\sub{普通平移如何计数}
+令 $D_s=D,D_t=-D$，$v$ 表示一个方向，$o$ 表示另一方向。$S_v$ 是 $D_v$ 中正数之和，$M_v=\max D_v$。把相应方向的最外四个正点写为
+\[
+ L>c>b>a>M_v,\qquad Q=L+c+b+a.
+\]
+省去下标时均指当前方向。令 $X=a-M_v,\ g=b-a,\ h=c-b,\ d=L-c$。本文的 $d$ 专指外点间距。置
+\[
+ \lambda=d-a-b,\quad \alpha=h-a,\quad \beta=\alpha-d .
+\]
+对每个 $y\in\Sigma(D_v)\cap[1,S_v]$，要求表示 $Q+y$。减去 $Q$ 后，四项表示来自首项 $\lambda+2D_v$，十个普通平移 $Z+D_v$，或 55 个固定标签（第 4 页）。这里 $2D_v=D_v+D_v$。中心 $Z$ 为 $\lambda+w$（$w$ 遍历本侧正外点和反侧负外点），另有 $\alpha,\beta$。若平移与 $[1,S_v]$ 相交就称其活动。
+
+\sub{新计数的要点}
+由内部最大值与次大值的间距，目标区间可以越过零向左延长。第 4 页直接排除 $p=12$。第 5 至 9 页建立其余两种情形的有限反证，第 10 页说明如何核对每条证书。全文的区间只计整数点。
+
+此处 $\Sigma(D_v)$ 与普通平移 $Z+D_v$ 承担不同角色。前者规定哪些目标必须覆盖，后者仅为可用的来源之一。即使一个平移与目标区间相交，最终也可能没有任何目标必须分给它。
+\newpage
+\titleline{02}{内部集合给出的预算}
+以下反设 $p\in\{12,13,14\}$。设 $K=|D+D|$，$T=S_s+S_t$，$G=|\Sigma(D)|-2K$，$w=2(p-11)$。每侧从大到小的五个正点记为
+\[
+ M_v>N_v>B_v>A_v>R_v=\max E_v,\qquad j_v=M_v-N_v .
+\]
+$E_v$ 为同向的核心。设 $r_v$ 是其正点数，$L_{0v}$ 是这些点的和，故 $S_v=L_{0v}+A_v+B_v+N_v+M_v$。用 $M,R,J,L_0$ 分别表示两侧 $M_v,R_v,j_v,L_{0v}$ 的和。令 $T_i=i(i+1)/2$。
+
+\sub{前稿中用到的结论}
+前稿第 3、8、10 页给出 $873\le G\le72p+85$、$|\Sigma(E)|\le G+152$。在各自的整数凸包中，$\Sigma(D),\Sigma(E)$ 各缺至多 $w$ 点。前稿的 $\Theta=2K-(T-L_0)$ 满足
+\[
+ \Theta\le152,\qquad \Theta\le J+18,\qquad
+ M_o\le R_o+301+G-|\Sigma(E)|.
+\]
+因此 $r_s+r_t=63$，$1024\le T_{r_s}+T_{r_t}\le L_0\le72p+236+w$。写 $r=r_v$，因 $L_{0o}-R_o\ge T_{62-r}$，有
+\[
+ M_o\le300+72p+85+w-T_r-T_{62-r}\le T_{r+4}\le S_v.
+\]
+中间一步只需检查 $T_r+T_{63-r}\le72p+236+w$ 的整数 $r$，三行最小 $r$ 依次为 $23,20,17$。又 $M_v\le S_v$，$0\in D_v$，故相邻两点间距至多 $S_v$。这证明活动等价于 $1-M_v\le Z\le S_v+M_o$。其下、其上的中心分别称低、高。
+
+\sub{二项和边缘}
+置 $u_v=A_v+B_v-2R_v$。按前稿第 3 页，前三个偏移 $A_v-R_v,B_v-R_v,N_v-R_v$ 的二项和中超过最大偏移的不同值数为 $\pi_v$。四个偏移再含 $M_v-R_v$，对应数为 $b_v^*$。有
+\[
+ 2\pi_v\le u_v+4,\quad \pi_v\le u_v,\quad
+ 2b_v^*\le u_v+8,\quad b_v^*\le u_v+2.
+\]
+任一正二和超过 $M_v+R_v$，只能由两个大于 $R_v$ 的正点相加。减去 $2R_v$，正好得到四偏移的边缘计数。删去 $M_v$ 后同理。上式最后一步用了整数性和 $u_v\ge3$。还可用 $2b_v^*\le u_v+N_v-R_v+3$。只需另查 $N_v-R_v=3,4$，第四偏移达到第三偏移的两倍后 $b_v^*=4$。
+\newpage
+\titleline{03}{首项必须贡献，最外间距必须大}
+每个真实正目标任选一个来源。以下所有贡献数均指分到该来源的不同目标数。因此不用假定各来源不相交。前稿的 26 个不交负和组使两个方向合计最多有 84 个正固定标签。由 $|\Sigma(D)|\ge T+1-w$，每侧首项至少分到
+\[
+ T-w-72p-84-K\ \ge\ 1024+2R-1-4-w-72p-84\ \ge47
+\]
+个值。这里用 $K\le M+R+1+\sum b_v^*$、$T=L_0+4R+\sum u_v+2\sum(N_v-R_v)+J$ 和 $R\ge63$。前一式来自中央区间 $[-M_t-R_t,M_s+R_s]$，超出两端只能用同侧的两个尾点。
+
+\sub{同侧最小的两个中心}
+记 $V=\lambda+a,\ U=\lambda+b=d-a,\ H=\lambda+c=U+h,\ O=\lambda+L=H+d$。由首项实际命中，四个本侧中心都不低，四个跨侧中心都不高。若 $U$ 高，则 $d-M\ge S_v+X+1$。否则 $V,U$ 同时活动，连同首项至少分到 $T-w-72(p-2)-84-K$ 个值。
+
+三者在 $U+N_v=d-X-j_v$ 之上各至多有一个点。首项中除 $2M_v$ 外的二项和至多为 $M_v+N_v$，且 $b>M_v$。下端为 1，首项已超过一个点。因此
+\[
+ d-X-j_v+3\ge T-w-72(p-2)-84-K.
+\]
+删去对侧最大点后用第 2 页两种边缘，再放回至多 72 对，得
+\[
+ K\le R+M_v+N_o+73+b_v^*+\pi_o .
+\]
+代入并消去 $j_v$ 得 $d-M-X\ge1024+63-2-73-w-72(p-2)-84-3$。连同 $U$ 高的情形，按 $p=12,13,14$ 依次至少为 $203,129,55$。
+
+\sub{排除两个活动组合}
+若 $O$ 活动，则开区间 $(H+M_v,O-M_o)$ 在正目标区间内，只有固定标签能贡献。四个 $O$ 加正外点的标签及 $\alpha,\beta$ 各减四个对侧外点的八个标签均在区间外。因此 $d-M\le44+w$，矛盾。故 $O$ 高。若 $\beta,H$ 同时活动，则 $h>d$，$U<\alpha$。对 $(\alpha+M_v,H-M_o)$ 用同样十二个排除，仍矛盾。
+\newpage
+\titleline{04}{延长目标区间，直接排除十二个平移}
+改为要求 $Q+y$ 在 $y\in\Sigma(D_v)\cap[1-j_v,S_v]$ 时都有表示。第 2 页给 $j_v\le S_o$。两向所需的不同目标按方向分别计数，共至少
+\[
+ T+J-w=2K+L_0-\Theta+J-w\ \ge\ 2K+1006-w. \tag{1}
+\]
+负的 $y$ 仍是实际子集和。两个区间中相同的缺失值可能被重复扣除，下面说明这里为何只扣 $w$。
+\sub{缺口不会在中间被算两次}
+前稿第 10 页的 11 项前缀中央段在翻转负点后为 $[b,S_{11}-b]$，$b\le S_{11}/2\le55$。以后各步中央段均能相接，包括放回八个内部点，故 $\Sigma(D_v)$ 含 $[-S_o+b,S_v-b]$。用第 2 页的 $M_v$ 界逐秩检查，$S_o-j_v\ge S_o-M_v+r_v+3$ 的三行下界为 $226,134,60$。因此两侧共同扫描的中间部分完整，所有真正缺口只扣一次。
+
+\sub{新增来源的精确目录}
+表示的四项降序排列，逐项与 $L,c,b,a$ 比较。若某项首次严格超过对应点，则仍在前稿第 4 页的目录中。第二项超过时必以 $L,L$ 开头。第三项首次超过时前三项只能为 $L,c,c$ 或 $c,c,c$。第四项首次超过时以 $b$ 结尾，列出下述五个额外标签。令 $W$ 为八个带符号外点。除首项、普通平移外，55 个固定标签为
+\[
+ \lambda+x+x'\ (x,x'\in W,\ \text{可重复无序对}),\qquad
+ \alpha+x,\ \beta+x\ (x\in W\setminus\{L\}),
+\]
+及 $b-a,2b-c-a,c+b-L-a,2b-L-a,3b-L-c-a$。因 $O$ 高，至少四个超过 $S_v$。低中心只可能用 $M_v$ 命中延长部分，每个至多新增一个值。
+
+若四项都不超过对应点，则首项必为 $L$，否则至少少 $d>j_v$。末项必大于 $N_v$，否则至少少 $a-N_v>j_v$。余下三项从 $c,b,a,M_v$ 中可重复选取，降序后逐项不超过 $c,b,a$。依首项为 $c,b,a,M_v$ 分别有 $5,5,3,1$ 种，共 14 种。
+
+\note{当 $p=12$ 时，低中心至多 $20-2-12=6$ 个。扣去两侧首项容量 $2K$，式 (1) 至少要求 $1004$ 个目标，所有其余来源合计至多 $12\cdot72+2(51+14)+6=1000$ 个。矛盾。}
+\newpage
+\titleline{05}{十三、十四个平移的完整分类}
+以下仅考虑 $p=13,14$。用数字 $0,1,2$ 依次表示低、活动、高。在一侧把普通中心按下式排列，把首项的中心放在编号 0 处，编号只在本页起用于计数。
+\[
+\begin{array}{c|rrrr|c|rrrr}
+ i&-4&-3&-2&-1&0&1&2&3&4\\\hline
+ Z_i-\lambda&-L_o&-c_o&-b_o&-a_o&0&a&b&c&L
+\end{array}
+\]
+第 3 页已经说明，负编号里活动的必是紧邻零的 $\ell$ 个，正编号里活动的是紧邻零的 $n$ 个，且 $0\le n\le3$。另记 $\beta,\alpha$ 的状态为 $b',a'$。每侧用四个数字 $\ell n b'a'$ 记录。因 $\beta<\alpha<H$，有 $b'\le a'$。当 $n=3$ 时还有 $b'=0,\ a'\le1$。两侧编号 $-4$ 不能都活动，因为两中心之和加上 $M$ 仍为负。
+
+\sub{枚举的范围}
+依两侧四位数从小到大排列，允许相等。保留 $\ell_s+\ell_t\le7$，并要求
+\[
+ \sum_v(\ell_v+n_v+\ind_{b'_v=1}+\ind_{a'_v=1})=p .
+\]
+得到 72 和 23 个组合。\texttt{check.py} 还逐位生成九个普通中心的状态，再按次序约束筛选，两种生成法得到相同目录。
+
+\sub{先分配正目标}
+用 $y_i$ 表示分给编号 $i$ 的目标数，活动的 $\alpha,\beta$ 另记 $y_a,y_b$。令 $f_v$ 为分给固定标签的数目。首项、普通平移的上限分别为 $K,72$。由第 3 页 $O$ 高，每侧四个 $O$ 加正外点的标签必落空。前稿程序已核对这八个标签未参与那 26 组，故
+\[
+ f_v\le51,\quad f_s+f_t\le76,\quad
+ S_v-w\le f_v+\sum_i y_i,\quad T-w\le\sum_v(f_v+\sum_i y_i).
+\]
+每个目标只分一次。允许活动平移没有分到点。不允许依靠这种空分配跳过一个排列。所有计数、幅度、间距、点数、质量均用非负变量。
+
+\sub{一个排列的读法}
+例如 $2301/3301$ 中，两向的普通中心 $V,U,H,\alpha$ 均活动。第一向还可用 $\lambda-a_o,\lambda-b_o$，第二向再多一个 $\lambda-c_o$，合计 $6+7=13$。其余中心按高低状态分别约束。没有假定各侧的大小关系在反射后继续保持。
+\newpage
+\titleline{06}{基础不等式与连续编号的容量}
+对照 \texttt{model.py} 中的 \texttt{System}。第 2 页给出秩、次序和 $\Theta$ 的界。另有 $K\ge143$（两条端点平移），$2K+873\le T+1$，$T-w\le2K+72p+84$。正侧质量下界 $L_{0v}\ge T_{r_v}+R_v-r_v$ 中用
+\[
+ T_x\ge (i+1)x-T_i\qquad (x\text{ 为整数},\ 14\le i\le49).
+\]
+设 $P_{v,k}$ 依次为 $M_v,N_v,B_v,A_v,R_v$，从 $k=0$ 起。删去两侧最大的 $i,j$ 项，$0\le i,j\le4$。若二和超过 $M_v+P_{v,i}$，只能由本侧删去的两项相加。也可从删后区间出发直接加回所有配对，得到
+\[
+\begin{aligned}
+ K&\le M+P_{v,i}+P_{o,j}+1+T_i+T_j,\\
+ K&\le 2(P_{v,i}+P_{o,j})+1+72(i+j)-T_{i+j-1}.
+\end{aligned}
+\]
+这里 $T_{-1}=0$。还用第 2、3 页的边缘计数及各删一个最大点的界 $K\le R+N_s+N_t+144+\pi_s+\pi_t$。
+
+\sub{端点和连续块}
+普通平移分到的正值至多为 $Z+M_v$ 和 $S_v-Z+M_o+1$ 中的较小者。首项换成 $\lambda$ 与两倍的幅度。若两端各不计最大点自加，幅度分别缩至 $M_v+N_v,M_o+N_o$，每端最多补一个值。
+
+对任意连续编号 $a_0,\ldots,b_0$（$-\ell\le a_0<b_0\le n$），把普通平移的每侧最远 $k$ 点暂时去掉。首项只去掉两项都处于同侧最远 $k$ 点的和。留下的值全在 $[l,u]$，其中
+\[
+ l=Z_{a_0}-P_{o,k}-\ind_{a_0=0} M_o,\qquad
+ u=Z_{b_0}+P_{v,k}+\ind_{b_0=0} M_v .
+\]
+若首项在块内而不在某端，该端的外点幅度超过相应的内部最大值，故已罩住首项。每端至多去掉
+\[
+ e=k(b_0-a_0+1)+\ind_{a_0\le0\le b_0}(T_k-k)
+\]
+个值。全块合计至多 $u-l+1+2e$。若 $k=0$ 或块含首项，另有上界 $u+e,S_v-l+1+e$。此时 $[l,u]$ 必与正目标区间相交，因为未截的活动平移有点，或首项至少分到 47 个而单端至多去掉 10 个。
+\newpage
+\titleline{07}{第二次计数与十三个平移的排除}
+基础系统已经排除 90 个组合。只给余下五个引入延长后的分配数 $z_i$ 及固定来源数 $k_v$。保持正目标原来的分配，故 $z_i\ge y_i,\ k_v\ge f_v$。按第 4 页，$k_v$ 的目录含原 55 个标签、14 个新增标签和每个低中心加 $M_v$。若低中心有 $l_v$ 个，则
+\[
+ k_v\le65+l_v,\qquad S_v+j_v-w\le k_v+\sum_i z_i.
+\]
+两侧合计仍只扣一次 $w$。容量 $K,72$ 不变。首项的左端截断给 $z_0\le\lambda+2M_v+j_v$。普通平移有
+\[
+ z_i\le\min(S_v-Z_i+M_o+1,\ Z_i+M_v+j_v,\ Z_i+M_v+1).
+\]
+最后一项用 $N_v+j_v=M_v$ 并补回最大点。第 3 页给 $d\ge M+X+129$ 或 $M+X+55$，程序在第一种情形只取 125。
+
+\sub{相邻平移与上部空隙}
+同一向的 $D_v$ 与其平移 $x\ge0$ 至少交叠
+$143-4k-P_{v,k}-P_{o,k}-x$ 个点。因为两端各删 $k$ 点后，两个集合共 $144-4k$ 个带重数的点，凸包只容 $P_{v,k}+P_{o,k}+x+1$ 个。相邻编号的合计容量应扣去此交叠。首项与编号 $1,-1$ 比较时，在首项中取 $\lambda+M_v+D_v,\lambda-M_o+D_v$，故位移分别为 $X_v,X_o$。
+
+若 $H,\alpha$ 都活动，取 $(Y,B)=(H,\alpha)$。若 $H$ 高且 $\alpha,\beta,U$ 都活动，取 $(Y,B)=(\alpha,\beta)$。此时 $Y-B=d$。在 $(\max(U,B)+M_v,Y-M_o)$ 内只有固定标签可用。四个最高标签及 $\alpha,\beta$ 各减四个反侧外点均不在其中。于是 $\min(Y-U,d)\le M+44+w$，故 $Y-U\le M+44+w$。
+
+\sub{十三个平移的最后四个组合}
+逐一证实固定标签在延长区间外后，各组合的 $k_s,k_t$ 上界如下。
+\[
+\begin{array}{c|cccc}
+ &2301/3211&2301/3301&3201/3301&3300/3301\\\hline
+(k_s,k_t)&(27,27)&(31,29)&(30,28)&(32,28)
+\end{array}
+\]
+但 (1) 要求 $k_s+k_t\ge1002-13\cdot72=66$，故全部排除。
+\newpage
+\titleline{08}{十四个平移仅余同一个双侧排列}
+余下组合是 $3301/3301$。两向均有 $-3,-2,-1,1,2,3$ 和 $\alpha$ 活动。令 $C=Z_{-3}$，比较 $C$ 与 $\alpha$，严格大记 0，否则记 1。反射只换两侧，故核对 $00,01,11$ 即足够。这里无需假设集合对称。
+\sub{两个靠左的平移}
+令 $P=\max(C,\alpha)$。正目标中两者共至多 $P+M_v$ 个点，延长后至多 $P+M_v+2$ 个，因为各自先去掉 $M_v$。另由两端各删 $k$ 点的凸包得
+\[
+ z_{-3}+z_a\le |C-\alpha|+P_{v,k}+P_{o,k}+1+4k.
+\]
+\sub{连续的两条链同时扣交叠}
+构造 $F$ 使得对任意整数 $x\ge0$，$|D_v\cap(D_v+x)|\ge F-x$。先取第 7 页五个截断下界的常数项，再和下述常数取最大。
+
+把单侧核心正点排成 $i+d_i$，$1\le i\le r_v$，并置 $d_0=0$。令 $\phi_v=\min_{0\le i\le r_v}(r_v-i+d_i)$。两侧分别取到最小值的前缀，与零组成截短核心。对它与平移 $x$ 用凸包，交叠至少 $64-\phi_s-\phi_t-x$，故 $F$ 至少可取 $64-\phi_s-\phi_t$。
+
+设 $\tau=L_0-1024$，它至少为两侧全部 $d_i$ 之和。由 $d_{r_v-q}\ge\phi_v-q$，分别取 $q=0,\ldots,k-1$ 及 $q=1,\ldots,k$ 再补回 $d_{r_v}=R_v-r_v$，得到
+\[
+ \begin{array}{ll}
+ kF\ge k(65-k)-\tau & (1\le k\le12),\\
+ kF\ge62k-k(k-1)+R-63-\tau & (1\le k\le5).
+ \end{array}
+\]
+在首项的两侧按编号向外逐个加入平移。每一步考察新集合与上一步相邻集合的交集。两者至少交叠 $\max(0,F-x)$ 点，其中 $x$ 是第 7 页所用位移。沿任一左右前缀，分配数加各步扣除之和不能超过首项容量加每步 72。扣除针对每次新加入的集合，即使多重交叠也不会重复扣掉同一次新增量。
+
+具体地，编号 $1,2,3$ 的三步依次用 $X_v,g_v,h_v$，编号 $-1,-2,-3$ 的三步依次用 $X_o,g_o,h_o$。两条链在同一个首项上开始，首项容量 $K$ 只计一次。
+\newpage
+\titleline{09}{最后的空隙为什么填不满}
+在固定来源上限足够小时，每个活动平移实际要分到许多目标。由 (1)，若 $k_s+k_t\le57$，则任取一个普通平移，其他十三个至多分到 936 个目标，故
+\[
+                   z_i\ge1000-936-57=7.
+\]
+只有证明了这条前提，程序才开放以下两步。
+
+\sub{截去四至六点}
+将每侧序列 $P_{v,k}$ 延长至 $k=5,6$，即加入核心第二、第三大正点，保持严格次序且 $P_{v,4+i}\ge r_v-i$。删去核心最大的 $i+1$ 个点后，其余正点质量至少 $T_{r_v-i-1}$，程序用第 6 页的整数直线下界，此处斜率参数取 $18$ 至 $48$。
+
+每个活动平移分到的点超过六个，所以去掉某一端的 $k=4,5,6$ 个点以后仍命中延长区间。由两端分别截断得
+\[
+ z_i\le Z_i+P_{v,k}+j_v+k,\qquad z_i\le S_v-Z_i+P_{o,k}+1+k .
+\]
+
+\sub{检查开区间}
+实际只需 $k=4$。取 $a_*=U+P_{v,k}$，$b_*=H-P_{o,k}$。第 3 页给 $U>0$，上一步保证 $b_*\le S_v$。第 7 页给 $h<d$，故 $\alpha<U$。开区间 $(a_*,b_*)$ 至少要覆盖 $b_*-a_*-1-w$ 个点。候选恰可用以下列表放宽。
+\begin{itemize}
+\item 原来的 55 个固定标签。
+\item 首项中两个加数都来自正侧最远 $k$ 点的 $T_k$ 个配对。其余二和至多为 $M_v+P_{v,k}$，而 $U=\lambda+b$ 且 $b>M_v$。
+\item $V,U,\alpha$ 各加正侧最远 $k$ 点，以及 $H$ 减对侧最远 $k$ 点。跨侧普通平移的最大值低于 $a_*$，低、高中心在正目标中均无贡献。
+\end{itemize}
+因此 $k=4$ 时从 $55+10+16=81$ 项起逐一排除。若区间为空，左边非正，行仍合法。证书中 $00$ 两侧各仅需保留 12 项，$01,11$ 仅查第一侧，分别保留 9 项和 11 项。将这些必要行加入后，三种次序均产生严格矛盾。
+\newpage
+\titleline{10}{整数证书如何复核}
+\sub{证书的含义}
+每个模型变量非负，所有行都写成 $a\cdot x+c\le0$，包括严格整数比较移项后得到的行。证书只给行号和正整数权。若加权后的每个变量系数都非负而常数严格为正，就不可能有解。用于发现组合的浮点优化器不参与验算。
+
+要从闭区间 $[l,u]$ 排除数值 $q$，若主张 $q<l$ 就先临时加入 $l-q\le0$，若主张 $q>u$ 就加入 $q-u\le0$。逐一检查反证后，临时行丢弃。只有同一批标签都核对完毕，才能加入相应计数上界。第 9 页的开区间使用 $[a_*+1,b_*-1]$。每一批内禁止重复扣同一标签。
+
+\sub{运行与结果}
+在仓库根目录运行 \texttt{python verify.py coverage}。该命令只用 Python 3.10 以上标准库。程序按顺序重建全部排列和整数行，逐项重放 \texttt{research/coverage/cert.json}。第 8 页的三个次序在同一个排列内分支。
+\begin{center}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{crrrr}
+\toprule
+$p$&排列数&直接矛盾&进一步分类的排列&反证叶数\\\midrule
+13&72&68&4&72\\
+14&23&22&1&25\\\midrule
+合计&95&90&5&97\\\bottomrule
+\end{tabular}
+\end{center}
+共检查 958 次标签排除。同一标签在不同方向、区间、轮次或分支中可能多次受检。第 9 页启用截断前，$00$ 的两向固定上限先为 $33,30$，再至 $27,26$。$01$ 和 $11$ 均为 $30,26$。后一侧的排除允许使用前一侧已证的上限。
+
+\note{\accentword{结论与限制}\quad 第 4 页排除 12。第 7 至 9 页及整数证书排除 13 和 14。故若 80 元可行集存在，必有 $15\le p\le18$。证书核对的是指定不等式的有限反证。由实数集导出这些不等式的步骤依赖本文和前稿的文字证明。}
+
+第 2 页的小缺口界来自前稿的特定三行。对剩下的四种活动数必须另证可用的缺口界或改用不同计数。仅凭这里的矛盾无法把全局上界降至 79。
+\end{document}

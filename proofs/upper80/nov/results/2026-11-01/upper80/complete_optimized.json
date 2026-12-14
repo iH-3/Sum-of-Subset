@@ -1,0 +1,191 @@
+{
+  "schema": "upper80-replay-v1",
+  "status": "PASS_COMPLETE_FINITE_REPLAY",
+  "written_upper_bound": 80,
+  "formal_proof_assistant_verified": false,
+  "finite_digest": "0809bc3ea5626e427c178296c2bdf29d0ad99b7afefea396ffc64b5bc1815e25",
+  "baseline_finite_digest": "8594ce625131c7fb931d4c1e20f72050054e8b71269ff640dec03b6a49fe4160",
+  "source_manifest_sha256": "3cbac9b380fa77587516f98f3c2f3d0ac1da9d3153a17b968792e5bfd06b9593",
+  "source_files": 234,
+  "optimization": 1,
+  "timestamp_utc": "2026-11-01T03:57:44.410227+00:00",
+  "seconds": 1137.424,
+  "coverage": {
+    "status": "PASS_ALL_CONDITIONAL_MODELS_NOT_GLOBAL_THEOREM",
+    "catalogue": 4654,
+    "closed": 4654,
+    "remaining": [],
+    "statistics": {
+      "base": 4298,
+      "bulk": 338,
+      "advanced": 18
+    },
+    "hashes": {
+      "all_base_exact.json": "a9db96548de71c765599f339cc3a62d859315731befc4ba4a2b0f3271dcdb63d",
+      "bulk_exact.json": "4dad87650ee728f36e9b22579d26f359b8c43df624ca07b786a50186bd4fdb83",
+      "advanced_complete.json": "9da78858ea7e321d4d8c953204eadb4b76fe30a9f823993ae9402eb585c2b155",
+      "advanced_alpha_source.json": "6f90491826501332853b331529193fa1b72a841f5df37d30d1f12b669eff62a2"
+    },
+    "owner_inventory": {
+      "status": "PASS_GENERIC_OWNER_INVENTORY",
+      "certificates": 136,
+      "minimum_margin": 2,
+      "sha256": "f3d86c7fee7f006a68738692fc845d85dfe4af5b40f83e6f26238b3f7b2f3559"
+    },
+    "reflection_sources": {
+      "6f90491826501332853b331529193fa1b72a841f5df37d30d1f12b669eff62a2": {
+        "root": [
+          5,
+          268,
+          false
+        ],
+        "steps": 21560,
+        "leaves": 551
+      }
+    },
+    "remaining_analytic_obligation": "Structural applicability of every model and all inherited analytic lemmas."
+  },
+  "controls": {
+    "status": "PASS_NEGATIVE_CONTROLS",
+    "rejected": [
+      "negative Farkas multiplier",
+      "negative Farkas residual",
+      "zero contradiction",
+      "non-strict integer rounding",
+      "missing catalogue root",
+      "duplicate catalogue root",
+      "missing complementary branch",
+      "missing leading/core hull",
+      "incorrect independent-set capacity",
+      "inverse clip with invalid threshold",
+      "inverse clip with nonexistent necessary row",
+      "inverse clip with unavailable actual order",
+      "inverse clip with changed rank interval",
+      "inverse clip without strict refutation",
+      "tail forest missing component root",
+      "tail forest duplicated edge credit",
+      "tail forest double-counts compression and tail overlap",
+      "tail forest duplicated tail point",
+      "tail forest missing containment guard",
+      "tail forest invented tail point",
+      "tail forest overlap count without definition",
+      "unproved candidate exclusion",
+      "invalid endpoint vertex",
+      "nonmonotone endpoint relaxation",
+      "unlicensed core order rank",
+      "source windows before core order introduction",
+      "duplicate core order introduction",
+      "duplicate fixed overlap definition",
+      "fixed overlap with invented fixed credit",
+      "core fixed credit without defined overlap",
+      "unproved positive fixed-core assignment",
+      "fixed core assignment on a different side",
+      "missing distinct-offset order",
+      "wrong shared-hole assignment count",
+      "leading fixed credit without defined overlap",
+      "unproved fixed label inside dense leading interval",
+      "wrong dense leading label count",
+      "missing dense leading containment proof",
+      "leading interval with unavailable trimmed core",
+      "leading interval with unsupported trim depth",
+      "overlap endpoints without defined count",
+      "overlap endpoints without proved positive credit",
+      "overlap endpoints with invented baseline credit",
+      "overlap endpoints with invented localization",
+      "forest overlap without defined actual count",
+      "unproved candidate identity",
+      "unproved source-cover candidate identity",
+      "unproved source-window candidate identity",
+      "clipping monotonicity without proved center order",
+      "clipping monotonicity for different physical sources",
+      "forest edge between different physical sources",
+      "forest edge to an inactive translate",
+      "native forest orientation is not center order",
+      "unproved four-tail pair exclusion",
+      "wrong four-tail fringe count",
+      "nonexistent inner tail pair",
+      "tail threshold without actual fringe lower bound",
+      "nonexistent tail threshold",
+      "invalid tail threshold side",
+      "clip density with invented count localization",
+      "clip density on a virtual leading root",
+      "clip density with unavailable inner order statistics",
+      "inner clip mass without introduced top deviations",
+      "inner clip mass with invented clipping interval",
+      "unproved ordered point gives no clipping bound",
+      "inverse clipping on an unknown source rank",
+      "inverse clipping zero rank without fixed core rank",
+      "inverse clipping without actual inner core points",
+      "inverse clipping on a virtual leading root",
+      "inverse clipping with invented rank localization",
+      "leading density without a proved loss cap",
+      "leading density when an embedded source can miss",
+      "individual positive mass at zero-hole entry",
+      "H5 mass without enough holes",
+      "H5 mass beyond proved rank range",
+      "H5 mass with invented rank localization",
+      "prefix mass when a late first gap is possible",
+      "prefix mass with invented hole upper bound",
+      "prefix mass with unavailable fourth deviation",
+      "reflection without balanced ranks",
+      "reflection with wrong activity pattern",
+      "reflection with wrong source checksum",
+      "reflection with different or cyclic source root",
+      "reflection terminal also marked open"
+    ]
+  },
+  "tasks": [
+    {
+      "name": "baseline81",
+      "seconds": 741.687
+    },
+    {
+      "name": "research",
+      "seconds": 12.647
+    },
+    {
+      "name": "structure",
+      "seconds": 0.965
+    },
+    {
+      "name": "parameterization",
+      "seconds": 13.059
+    },
+    {
+      "name": "exceptions",
+      "seconds": 8.293
+    },
+    {
+      "name": "coverage",
+      "seconds": 312.323
+    },
+    {
+      "name": "geometry",
+      "seconds": 3.398
+    },
+    {
+      "name": "tail_thresholds",
+      "seconds": 0.298
+    },
+    {
+      "name": "leading_density",
+      "seconds": 0.265
+    },
+    {
+      "name": "fixed_overlap",
+      "seconds": 1.369
+    },
+    {
+      "name": "inverse_clipping",
+      "seconds": 0.649
+    },
+    {
+      "name": "tail_overlap",
+      "seconds": 0.391
+    },
+    {
+      "name": "controls",
+      "seconds": 41.743
+    }
+  ]
+}

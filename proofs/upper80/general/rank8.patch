@@ -1,0 +1,11 @@
+--- a/verification/upper80/structure_arithmetic.py
++++ b/verification/upper80/structure_arithmetic.py
+@@ -93,7 +93,7 @@
+         need(350+z-I-(T(a)+f(b)+rp)<=40,'AP j2 bridge')
+         ap.append(dict(a=a,Wmax=W-2,zmax=z,capacity=cap))
+     need(three==list(range(10,23)),'AP three-class census')
+-    need(52-8>21 and 29<T(57) and 78<T(56) and 19<T(8),'Small AP boundary arithmetic')
++    need(52-8>21 and 29<T(57) and 78<T(56) and 70+8-51==27<T(8),'Small AP boundary arithmetic')
+     for a in (30,31):
+         b=64-a;I=(32-a)**2;O=646-I;H=ep(a,O-T(b))
+         need(O-T(b)-f(a)-136+3*H<0,'Larger AP terminal')

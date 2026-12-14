@@ -1,11 +1,11 @@
 __pycache__/
-*.pyc
+*.py[cod]
+.work/
 *.aux
-/reports/*.log
+*.log
 *.out
 *.toc
 *.synctex.gz
-.work/
-verification/upper84/verification_results/
-verification/upper84/audit/verification_program/verification_results/
-search
+/research/*/replay.csv
+/research/*/cover
+/research/*/cover.exe

@@ -1,0 +1,317 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Uses Noto CJK, or the Microsoft fonts below.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={外点整性与八十元情形的覆盖下界},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 外点整性与覆盖计数}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad 11}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.22}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\accentword}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\RR}{\mathbb R}
+\newcommand{\gr}[1]{\langle #1\rangle_{\ZZ}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\git}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/df8511579988f89593eb4721cf8ae21693d6dea1/#1}{#2}}
+\newcommand{\pr}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/3eb60bbe4df1ffb96486469584570e20290fcf69/#1}{#2}}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/448b8d2cfd61037b9e8680be04a0e0f185875dbf/#1}{#2}}
+\newcommand{\FS}{\Sigma}
+\newcommand{\T}{\mathcal T}
+\begin{document}
+\titleline{01}{最外八点也在内部整数格上}
+设 $A$ 为有限实数集。$\Sigma(A)$ 为包含空和的所有子集和，$4A$ 允许重复取四项。若 $\Sigma(A)\subseteq4A$，称 $A$ 可行。设 $0\in A$，$72\le n=|A|\le81$。按递增顺序从 $A$ 两端各删四点得 $D$，再从 $D$ 两端各删四点得 $E$。令 $d=n-8$，$m=d-9$。写
+\[
+ F(X)=|\Sigma(X)|,\quad K(X)=|X+X|,\quad S(X)=\sum_{x\in X}|x|,
+ \]
+\[
+ f(i)=1+\lfloor(i+1)^2/4\rfloor,\quad T_i=i(i+1)/2.
+\]
+\note{\accentword{外点整性定理}\quad 对上述任何可行集，存在 $g>0$ 使
+\[
+ \gr A=\gr D=\gr E=g\ZZ .
+\]
+这里 $\gr X$ 指 $X$ 的整数线性组合生成的加法群。这个结论针对原实数集，保持各点间的一切加法关系。}
+\sub{两个同时得到的结论}
+令 $B_d=f(m)-2d-8$。下文证明
+\[
+ \boxed{F(D)-2K(D)\ge B_d.} \tag{1}
+\]
+这个不等式对满足下页内部假设的整数集也成立，并在那个范围取等。取等例仅针对不等式。本文没有构造新的可行集。
+
+当 $n=80$ 时，四极值覆盖中两个方向合计至少有 12 个普通平移能在各自的正目标区间内提供点。按以往 $18-j$ 的记法，$j\le6$。这一步不预设内部子集和没有缺口。
+\sub{证明如何衔接}
+\old{research/lattice/proof.pdf}{《证明路线与结构引理》}（下称前稿）第 3 至 6 页给出 $\gr D=\gr E=g\ZZ$、$E$ 两侧非空及两次剥离的计数。将原集合整体除以 $g$。第 2、3 页证明 (1)，第 4 至 7 页把可能的非整数外点全部排除，第 8、9 页排除 80 元时活动普通平移不足 12 个的情形。第 10 页将恰有 12、13、14 个活动平移时的核心半径分别压到 110、184、258。第 11 页列数值核验。
+
+采用此前的\old{proofs/upper80/general.pdf}{一般上界 80} 时，任何 80 元反例都必须含零，否则可再加零。本稿一般引理不依赖上界 80，保留 81 元一行以便交叉检查。全局范围仍为 $71\le N\le80$。
+\newpage
+\titleline{02}{小差值迫使核心支撑含长整数区间}
+本页和下页只设 $D\subset\ZZ$，$64\le d\le73$，$0\in E$，$E$ 两侧非空且生成 $\ZZ$。这里 $D$ 的八个删点每侧各四个。令
+\[
+ G=F(D)-2K(D),\quad H=\max(B_d-1,10d+67,1093\,\ind_{d=72}).
+\]
+假设 $G\le H$。前稿 (2) 连用两次，首层至多损失 $4d-10$ 个异项对，对角和至多 $d$ 个，得 $F(E)\le G+6d-8\le C:=H+6d-8$。对另一个含零、大小为 $a\ge9$ 的集合按同一规则剥离，允许两侧互补，也有
+\[
+ F(X)-2K(X)\ge f(a-9)-6a+8. \tag{2}
+\]
+\sub{两个次序统计量}
+把 $E$ 的非零绝对值排为 $x_1\le\cdots\le x_m$，重数至多二。变号只使支撑平移。前 $i$ 项的支撑大小 $F_i\ge f(i)$。若 $x_i\ge x$，置 $L_i=f(i)$，对 $t=i+1,\ldots,m$ 递推
+\[
+ L_t=\min\{2f(t-1),\ L_{t-1}+\min(x+\lfloor(t-i)/2\rfloor,\ a_t)\},
+ \qquad a_t=\max(t-1,\lfloor(3t-8)/2\rfloor). \tag{3}
+\]
+由前稿第 7 页的标记规则，若首次本原位置晚于 $i$，该位置必被标记。从最后一次晚于 $i$ 的标记起，它给出 $F_t\ge2f(t-1)$，其后每步使用前稿 (8)（即 $F_t-F_{t-1}\ge\min(x_t,a_t)$）。若没有这样的标记，直接从 $i$ 起算。故 $F_m\ge L_m$。这里没有把增长式用到尚未本原的前缀上。
+
+先令 $\Delta=K(D)-|R_*(D)|$，其中 $R_*$ 只取异项二和。两次剥离实际给出 $F_m+2(d-\Delta)\le C$。若 $x_{25}\ge25$，对第 24 项的带符号前缀连同零记为 $X$。前稿第 4 页 (4) 给两侧 $2\delta_0\le\mu+10$，故
+\[
+ F(X)+2(d-\Delta)\ge f(24)+\mu_++\mu_-+2(25-\Delta(X))\ge f(24)+28.
+\]
+这里 $2\Delta(X)\le\mu_++\mu_-+22$，且 $D$ 中未产生异项表示的对角和值至多另加 $d-25$ 个。用 (3) 从这个加强的初值起算，$t\ge25$ 时把普通步的模数下界换成 $25+\lfloor(t-25)/2\rfloor$。若有后续标记就放弃对角节省，仍取 $2f(t-1)$。所得下界大于 $C$（第 11 页）。又 $(i,x)=(48,125)$ 直接超界。故 $x_{25}\le24,\ x_{48}\le124$。
+
+\sub{连续区间}
+前 25 项至少有十三个不同值。$[1,24]$ 的 $\binom{24}{13}=2496144$ 个十三元子集的子集和均含至少 92 个连续整数（下文只用 91 个）。每次加入不超过已有区间点数的正项，连续点数至少增加该项。余下十二项的质量至少 $f(12)-1=42$，故第 25 步至少有 133 个连续点，第 48 步至少有 $133+f(48)-f(25)=564$ 个。
+
+模任一正整数，旧支撑每个已占类的最大值加该模数都是新值。若 $x_m\ge564$，最后一步至少增加 564 个和，违反 $f(m-1)+564>C$。故区间继续延长，最终至少含 $W=564+f(m)-f(48)$ 个连续整数。
+\newpage
+\titleline{03}{子集和与二项和之差的锐下界}
+若 $D\setminus E$ 有一点 $|y|\ge W$，先删去它，余集仍含 $E$ 的全部支撑。放回时至少增加 $W$ 个子集和，二项和至多增加 $d$ 个。由 (2) 有
+\[
+ G\ge f(m-1)-6(d-1)+8+W-2d>H,
+\]
+数值见末页。因此八点的绝对值都小于 $W$，放回时每步至少增加其绝对值那么多的子集和。
+
+\sub{尾部二项和的计数}
+用\git{reports/upper83_progress_20261019.tex}{原稿的尾部不等式}。为明确其适用范围，这里重述证明。$v=s,t$ 分指正负侧，$o$ 是另一侧。设 $E$ 在该侧的最大幅度为 $R_v$，内部四尾点的幅度为 $R_v$ 加上 $a_v<b_v<c_v<e_v$ 四个正整数。写 $u_v=a_v+b_v$，$j_v=e_v-c_v$，$R,U,C_0,J$ 分别为两侧 $R_v,u_v,c_v,j_v$ 之和。令
+\[
+ \Theta=2K(D)-4R-U-2C_0-J.
+\]
+以下简记 $K=K(D)$。记前三个偏移的二项和中严格超过 $c_v$ 的不同值数为 $\pi_v$，四偏移二项和超过 $e_v$ 的为 $B_v$。有 $2\pi_v\le u_v+4,\ 2B_v\le u_v+8,\ \pi_v+B_v-u_v\le5$（核验见末页）。
+
+删去正负最大值后，中央区间 $[-2R_t-c_t,2R_s+c_s]$ 外至多另有 $\pi_s+\pi_t$ 点。放回的 $2d-1$ 个配对中有 $h$ 个落在中央区间。又可直接用四尾的中央区间。两式为
+\[
+ K\le2R+C_0+2d+\sum\pi_v-h,\qquad K\le2R+C_0+J+1+\sum B_v .
+\]
+故 $\Theta\le \min(4d+8-J,J+18)$，且 $\Theta\le 2d+1-h+\sum(\pi_v+B_v-u_v)$。
+
+因 $R\ge d-9$，若 $\Theta\ge2d+9$，则 $J\le2d-1$。每侧最大值与对侧 $a_o,b_o,c_o$ 对应点配对，对 $x_o\in\{a_o,b_o,c_o\}$，满足 $j_v\le R+x_o$ 的记入 $h$。若两最大值的配对在区间外，如 $j_s>j_t+R+c_t$，则 $j_t<(d+9)/2$，至少三对在内。否则两最大值的配对本身在内。若上述六对至少两对在内，也有 $h\ge3$。若一对也没有，则 $C_0\le15$，两侧 $j_v>c_v$，故 $B_v=4$。若恰有一对，如只在 $s$ 侧，则 $c_s+b_t\le15$，故 $j_s>c_s$，$B_s=4$。凡 $B_v=4$ 时用 $\pi_v\le u_v$。上述各情形都给 $\Theta\le2d+8$，矛盾。
+
+由此在 $G\le H$ 时有 $G\ge F(E)-\Theta\ge F(E)-2d-8$，从而 (1) 恒成立。
+\newpage
+\titleline{04}{两个首项中心必为整数}
+回到可行集 $A$。以 $D_s=D,D_t=-D$ 统一方向，$M_v=\max D_v$，$S_v$ 为 $D_v$ 全部正项之和。对每侧分别记最外四点的正幅度为 $L>c>b>a>M_v$，和为 $Q_v$。本页起至第 7 页，带方向的 $L,c,b,a$ 均指外点。设
+\[
+ \lambda=L-c-b-a,\quad \alpha=c-b-a,\quad \beta=2c-b-a-L.
+\]
+$Z_v$ 为该向八个外点，含本侧四个正值和对侧四个负值。$y>0$ 属于 $\Sigma(D_v)$ 时，$Q_v+y$ 有四项表示。按降序首次超过对应外点的位置列出所有来源，减去 $Q_v$ 后得到
+\begin{itemize}
+\item 首项 $\lambda_v+2D_v$，至多 $K=K(D)$ 个值。
+\item 十个普通平移 $z+D_v$，中心为 $\lambda_v+w$（$w\in Z_v$）及 $\alpha_v,\beta_v$。
+\item 55 个固定标签。它们是 $\lambda_v+w+w'$（可重复的无序对），$\alpha_v+w,\beta_v+w$（$w\ne L$），及
+$b-a,2b-c-a,c+b-L-a,2b-L-a,3b-L-c-a$。
+\end{itemize}
+普通平移称为活动，指实际与 $[1,S_v]$ 中的整数相交。记 $P_v=\lambda_v-L_o$，$C5_v=\lambda_v-c_o$。下列各组不能全活动：
+\[
+ \{P_s,P_t\},\quad \{\beta_s,\beta_t,C5_s,C5_t\},\quad \{P_v,\beta_v,C5_o\}. \tag{4}
+\]
+将各中心相加，再加各自的 $M$ 上界，即使取到这些最大值，和仍负。例如第三组的中心和为 $-2(b_v^{\rm out}+a_v^{\rm out})-(c_o^{\rm out}+b_o^{\rm out}+a_o^{\rm out})$，上标指外点。故活动数至多 18。
+
+\sub{在模一的群中比较}
+若仅一侧 $\lambda$ 非整数，八个外点每个至多使一个对应中心为整数。故 $F(D)\le K+12d+111$，违反前稿 (5)。若两侧均非整数且和不为整数，同理去掉 $K$，也矛盾。
+
+若 $\lambda_s\equiv-\lambda_t\not\equiv0$，两侧分别要求本侧外点余数为 $u_v=-\lambda_v$。各侧至多三点符合，否则 $\lambda_v\equiv-2u_v$。若两侧均符合三点，唯一例外在 $L,c,b,a$ 时其余数分别为 $2u_v,0,0,0$。例外在 $L$ 时损失 $\alpha$，在 $c$ 时 $\alpha,\beta$ 的余数为 $-2u_v,-3u_v$，至少损失一个。若仅一侧有这种损失，在 $L$ 的情形再用 (4) 第二组，在 $c$ 的情形用第一组。两侧例外都在 $b,a$ 中时，两组各扣一。故总数至多 14（若符合不超过五点则直接成立）。于是 $F(D)\le14d+111<f(d-1)$。因此两个 $\lambda$ 都是整数。
+\newpage
+\titleline{05}{只在一侧出现非整数时的额外目标}
+由于 $L\equiv c+b+a\pmod1$，每侧的非整数个数只能是 $0,2,3,4$。先假设只有正侧有非整数。取其中最小的为 $z$。负侧用 $-A$ 定向。两向各点均沿用第 4 页的记号。
+
+\sub{每向要表示多少个不同的值}
+令 $Y_v=\{y\in\Sigma(D_v):y>M_v\}$。从 $D$ 去掉最大和最小点，余集 $X$ 有 $d-2$ 点并含零。正的子集和加正最大值，负的子集和加负最小值，分别贡献到两侧。于是
+\[
+ |Y_s|+|Y_t|\ge F(X)-1\ge f(d-3)-1.
+\]
+正侧要求 $Q_s-z+y$，负侧要求 $Q_t-z+y$。前者省去 $z$，后者加入 $-z$。两者都是原集合在对应方向上的真实子集和。
+
+负侧的表示必用一个非整数项 $-w$，$w\ge z$。其余三项和严格超过 $Q_t$，故仅可能是 $2L_t+x$（$x\in-A$）、$L_t+2c_t$ 或 $3c_t$。每种 $w$ 至多给出 $d+10$ 个值。
+
+\sub{正侧按省去的点分类}
+目标严格超过保留的三个正外点之和再加 $M_s$。四项表示中若只有两项来自外点，当 $z=a,b$ 时只能重复 $L$。当 $z=c$ 时只能在 $L,c$ 中取两项，此时 $L\equiv c$。上述外点对的和都与 $Q_s\equiv2L$ 同余，不合目标余数。外点更少也不够大。
+
+\begin{center}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{crrr}
+\toprule
+$z$&正侧三外点类型上限&负侧 $w$ 种数上限&正侧四外点上限\\\midrule
+$a$&6&4&69\\
+$b$&9&3&89\\
+$c$&6&2&117\\\bottomrule
+\end{tabular}
+\end{center}
+
+表的严格大小检验如下。将 $L,c,b,a$ 记为前四档。在某个前缀内，表示所用外点数必须严格多于保留三点所用数，否则按降序逐项比较，剩下的每项至多为 $M_s$。四外点列对 330 个可重复无序四元组逐个检验，用相同规则列三元组。本侧依次记为 $L,c,b,a$，省去最小非整数时，比它小的点都是整数。三元组中 $2L+w$ 要求 $w\equiv-z$，必为非整数。省去 $b$ 时另删 $L+c+b$。省去 $c$ 时只有 $L,c$ 非整数且同余，三元组含这两种点的总次数须为一或三。表内仅取必要条件，允许高估。
+
+每个三元组至多配 $d$ 个内部点。两向合计至多 $12d+157<f(d-3)-1$，矛盾。反射同时处理只有负侧出现非整数的情形。
+\newpage
+\titleline{06}{两侧都有非整数时的容量}
+设共有 $r$ 个非整数外点。两边都至少有两个。因两个 $\lambda$ 已是整数，十六个由 $\lambda+w$ 给出的普通中心先去掉 $2r$ 个。令 $p$ 为剩余全部活动普通平移数（包括 $\alpha,\beta$），$b_0$ 为两向可能给出整数的固定标签数。计入空和，有
+\[
+ G=F(D)-2K(D)\le pd+b_0+1.\tag{5}
+\]
+\sub{先把活动数压到十个}
+若 $r\ge6$，则 $p\le8$。若 $r=5$，至少一侧有三个非整数。因 $\alpha,\beta$ 同时为整数会迫使 $L,c$ 都为整数，该侧至少再损失一项，故 $p\le9$。在 $p=9$ 时三个整的 $\alpha,\beta$ 各最多配三个整数外点，第四项至多配五个。每侧 36 个无序对中至多 $6+15$ 对同为整数或同为非整数。另十个固定标签全计，得 $b_0\le66$。
+
+若 $r=4$，两侧各有两个非整数。称一侧为 B 型，若其非整数恰为 $b,a$。每一侧有以下三种情况。
+\begin{itemize}
+\item B 型的 $L,c,\alpha,\beta$ 全为整数。
+\item $L,c$ 恰一个非整数，至少损失 $\alpha,\beta$ 之一。只有 $L$ 非整数（在 $L,c$ 中）时，$\alpha$ 必非整数。
+\item $L,c$ 同为非整数，则 $L\equiv c$，$\alpha,\beta$ 均非整数。
+\end{itemize}
+若两侧都非 B 型，先损失至少两项。若四个特殊中心中恰有两个非整数，两侧都属中间情形。若 $L$ 都是整数，由 (4) 第一组再扣一。若 $c$ 都是整数，则两 $\beta$ 都是整数，用第二组。若一侧 $L$ 非整数、另一侧 $c$ 非整数，取前者为 $v$，用第三组。故 $p\le9$。
+
+若一侧是 B 型，另一侧也是 B 型则 (4) 前两组各扣一。若另一侧 $L,c$ 恰一非整数且只损失一个特殊中心，$L$ 整时用第一组，$c$ 整时用第二组。其余直接成立。故 $p\le10$，且 $p=10$ 必有 B 型。
+
+\sub{固定标签的第一层估计}
+$r=4$ 时每向无序对至多 $10+10$ 个，每个 $\alpha,\beta$ 至多配四个外点，故 $b_0\le66$。因 $8d+111<B_d$ 及 $9d+67<B_d$，结合 (1)、(5)，全部只剩 $r=4,p=10$ 且至少一侧是 B 型。
+\newpage
+\titleline{07}{用省去一个外点的目标迫使秩失衡}
+设正侧为 B 型，非整数外点恰为 $b,a$，且 $b\equiv-a\not\equiv0$。
+\sub{把固定标签上限从 66 降至 59}
+若四个带符号的非整数外点不全是半整数，它们的十个可重复无序对中，和为整数的至多六对。事实上若有 $h\le3$ 个半整数，配对数至多
+\[
+ h(h+1)/2+\lfloor(4-h)^2/4\rfloor\le6
+\]
+（其余按互为相反的余数配对）。两向各省四个，得 $b_0\le58$。若全是半整数，直接按第 4 页公式在模二中计数。对侧两个非整数按 $Lc,Lb,La,cb,ca,ba$ 排列，得到 $58,59,59,59,59,58$。故
+\[
+ G\le10d+60\le H,\qquad G\ge F(E)-2d-8. \tag{6}
+\]
+\sub{正侧最大值以上的目标}
+对每个 $y\in Y_s$，要求 $L+c+b+y$。令 $u=b\bmod 1$。如第 5 页，两个或更少外点不可能。三个外点只可能是 $2L+w,L+2c,3c$。后二者都是整数，故仅余 $2L+w$，且 $w\equiv u$。
+
+若八个外点中至多三个同余于 $u$，第 5 页的四外点上限给 $|Y_s|\le3d+69$。否则四个非整数全同余，因 $b\equiv-a$，必全为半整数。对 69 个无序四元组只保留非整数项出现奇数次的，六种对侧位置均剩 32 个。因此恒有
+\[
+ |Y_s|\le4d+32.
+\]
+\sub{这与内部两侧的三角数下界矛盾}
+令 $r_s$ 为 $D$ 的正点数。正侧最大点加上其余正点的非空子集和至少给出 $T_{r_s-1}$ 个不同的 $Y_s$ 元素。核心 $E$ 两侧非零点数为 $r_s-4,d-5-r_s$。必须同时满足
+\[
+ T_{r_s-1}\le4d+32,\qquad 1+T_{r_s-4}+T_{d-5-r_s}-2d-8\le10d+60.
+\]
+第 11 页对所有 $5\le r_s\le d-6$ 逐个比较，第二式的左端至少比右端大 5。最紧的 $d=64$ 时，第一式迫使 $r_s\le24$，第二式左端至少 $1+T_{20}+T_{35}-136=705>700$。矛盾。至此原集合全部在共同整数格上。由于已含本原的 $E$，外点整性定理得证。
+\newpage
+\titleline{08}{八十元且活动平移不足十二个时的余量}
+第 8 至 10 页固定 $n=80,d=72,m=63$，采用两套分开的记号。$D\setminus E$ 的偏移仍按第 3 页，$A\setminus D$ 的四个幅度改写为 $L>c'>b'>a'>M_v$。仍有 $M_v=R_v+c_v+j_v$。令 $M=M_s+M_t$。
+\sub{假设至多 11 个普通平移活动}
+\old{research/lattice/check_route.py}{前稿固定标签计数}给出 26 个不相交的负和组，每组至少损失一个标签。两向合计最多 84 个固定值。由 (1) 有
+\[
+ 873\le G\le 11\cdot72+85=877.
+\]
+故恰有 11 个普通平移活动，总余量至多 4。由第 2、3 页 $G\le H$ 时的推论，
+\[
+ F(E)\le1029,\qquad \Theta\ge F(E)-G\ge148 .
+\]
+\sub{推导核心质量与秩界}
+此时 $F(E)\le1029$，第 10 页的短前缀引理给出 $F(E)=S(E)+1$，所以 $S(E)\le1028$。该引理只使用第 2、3 页和 $G$ 的上界。
+设 $E$ 在每侧有 $r_v$ 个非零点。由 $r_s+r_t=63$ 和 $T_{r_s}+T_{r_t}\le1028$，有 $30\le r_v\le33$。每侧核心质量至多 $T_{r_v}+4$。
+\sub{两个最外内部点的间距}
+第 3 页给 $J\ge130$，$h\le 145+10-148=7$，以及 $U\le145+32-148=29$。若 $j_v\le56$，把该侧最大值与对侧核心最远八点配对，其幅度至少 $r_o-7$，并有 $R_v+r_o-7\ge56$。八对全在第 3 页的中央区间内，矛盾。故 $j_s,j_t\ge57$。
+\newpage
+\titleline{09}{两个方向的固定标签不能同时保留}
+记 $k_v$ 为首项平移 $\lambda_v+2D_v$ 中不大于零的不同值数。四个固定标签
+\[
+ C1i_v=\lambda_v+L_v+v_i,\qquad (v_1,v_2,v_3,v_4)=(L,c',b',a')
+\]
+均不在前稿的 26 组中。若它们高于 $S_v$，须另扣一个单位。两向这些高标签、$k_s+k_t$ 以及 11 个活动普通平移落在 $[1,S_v]$ 外的点数之和至多 4。这些扣除分别来自各自的容量，不要求不同来源的点本来互异。
+\sub{两个最大标签都超出区间}
+因 $k_v\le4$，将对侧最大点分别与对侧最外四个内部点、核心端点配成五个不同的和，得 $\lambda_v\ge M_o+R_o+1$。而
+\[
+ S_v\le T_{33}+4+4R_v+u_v+2c_v+j_v .
+\]
+由 $L=\lambda+c'+b'+a'$，有 $C11_v\ge3\lambda_v+6M_v+12$。这个下界超过 $S_v$，因为差至少为
+\[
+ 2R_v+6R_o+4c_v+3c_o+3J+2j_v+12-T_{33}-4-U\ge183 .
+\]
+因此两侧都损失一个标签，$k_s+k_t\le2$。
+\sub{若一侧首项没有非正值}
+$k_v=0$ 给 $\lambda_v\ge 2M_o+1$。另一方向仍有上述五个和的下界。用 $C14_v\ge2\lambda_v+4M_v+7$，两侧相加至少得 $8M+18-2(c_v+j_v)$，这里 $v$ 是 $k_v=0$ 的一侧。减去 $S_s+S_t=S(E)+4R+U+2C_0+J$ 后至少剩下
+\[
+ 4R+4C_0+5J+2\cdot57+18-1028-U
+ \ge252+24+650+114+18-1028-29=1 .
+\]
+故某侧四个标签全失，加上另一侧的最大标签，损失至少五个，矛盾。
+\sub{若两侧首项都有非正值}
+只能 $k_s=k_t=1$。上述两个最大标签和两个首项中的非正值已耗尽余量。活动普通平移必须完全落在目标区间。又 $\lambda_v\le2M_o$，故对侧外点产生的四个中心 $\lambda_v-w_o$ 加上 $-M_o$ 都为负，均不能活动。
+
+每侧余下六个中心中，$O_v=\lambda_v+L_v$ 与 $\beta_v=c'-2b'-2a'-\lambda_v$ 不能同时活动。否则 $\beta_v\ge M_o+1$，从而 $O_v+M_v\ge3\lambda_v+6M_v+12>S_v$。两侧至多十个活动，仍矛盾。因此必须至少有 12 个活动普通平移。
+\newpage
+\titleline{10}{十二至十四个活动平移时的核心范围}
+令 $p$ 是活动普通平移数。表第一行是第 8 页反证中 $p=11$ 的中间估计。本页只用 $G\le72p+85$ 及第 2、3 页。设 $\rho(X)=\max_{x\in X}|x|$，$h(X)=S(X)+1-F(X)$。
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$p$&$G$ 上限&$F(E)$ 上限&$x_{11}$ 上限&行数&保留&缺口上限&$\rho(E)$ 上限&$\rho(D)$ 上限\\\midrule
+11&877&1029&6&6&1&0&36&185\\
+12&949&1101&7&77&27&2&110&259\\
+13&1021&1173&8&504&445&4&184&333\\
+14&1093&1245&10&8350&2420&6&258&407\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{短前缀引理}
+因 $G\le H$，第 3 页给 $F(E)\le G+152$。把 (3) 用于 $i=11$ 和表中 $x_{11}$ 上限加一，依次得下界 $1077,1129,1181,1285$，均矛盾。因此在上限 $q$ 内只要枚举
+\[
+ (n_1,\ldots,n_q)\in\{0,1,2\}^q,\qquad \sum n_i=11.
+\]
+逐个计算前缀的子集和位集。令 $P$ 为下半区间的缺口集。若 $P$ 为空则 $b=0$，否则 $b=1+\max P$。程序核对中央段 $[b,S_{11}-b]$ 至少含 37 个整数，其中 $S_{11}=\sum_{i\le11}x_i$。
+
+第 2 页保证 $x_{25}\le24$，所以这个区间到第 25 项的点数至少为 $37+f(25)-f(11)=170$。因 $x_{48}\le124$，第 48 步至少有 $37+f(48)-f(11)=601$ 个连续点，又 $x_m<564$。因此每步增量至少是新项大小，缺口不增加。第 3 页增加八点的证明又给 $h(D)\le h(E)$。故两者的缺口数都至多 $2|P|$。
+
+令 $u=\ind_{x_{10}=x_{11}}$。重数限制给 $x_{11+j}\ge x_{11}+\lfloor(j+u)/2\rfloor$。若用此下界补足 52 项后的质量超过 $72p+85+152+2|P|-1$，即与 $F(E)$ 上界矛盾。保留列为筛后行数，表中缺口取保留行的最大值。$p=12$ 时仅余 $P=\varnothing$ 或 $\{1\}$，翻转负点后两端缺口只能同时消失或各缺距端点一步的位置。
+
+\sub{把质量界变为半径界}
+其余 62 项质量至少 $f(62)-1$，故 $\rho(E)\le F(E)+h(E)-993$。估计 $M_v=R_v+e_v$ 时，再删去同侧的两最大值。仿第 3 页，另一侧用四项边缘计数，本侧仅有三个偏移二和。放回至多 $2d-1$ 对，故
+\[
+ K\le2R+b_v+e_o+2d+3+B_o .
+\]
+与第 3 页各删一项的估计相加（略去 $h$），得
+\[
+ \Theta\le4d+3+\pi_v-a_v+\pi_o+B_o-u_o-e_v\le4d+13-e_v .
+\]
+于是 $M_v\le G+h(E)+301-993$，用了 $G\ge F(E)-\Theta$。若 $15\le p\le18$，仍使用前稿的 $\rho(E)\le698$，不外推本表。
+\newpage
+\titleline{11}{数值核验与适用范围}
+\sub{逐行复算}
+仓库根目录运行 \texttt{python verify.py outer}。表中 $B=B_d$，$C=H+6d-8$。中间两列为第 2 页的次序统计量检验余量，末三列为第 2 页最后一项、第 5 页合计及第 7 页两侧秩比较的正余量。程序另核对第 3 页删去单个大尾点的比较，最小余量为 300。
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$&$B$&$C$&25&48&末项&单侧&双侧\\\midrule
+72&649&1083&102&34&238&36&5\\
+73&675&1099&126&98&250&55&29\\
+74&702&1115&151&163&262&75&54\\
+75&729&1131&176&230&275&95&63\\
+76&757&1156&193&289&279&116&89\\
+77&785&1190&201&341&275&137&116\\
+78&814&1225&209&393&270&159&144\\
+79&843&1260&217&447&266&181&173\\
+80&873&1517&4&280&40&204&203\\
+81&903&1332&233&557&257&227&234\\
+\bottomrule\end{tabular}
+\end{center}
+十三元初始检验用二进制位表示支撑。初始 $P=1$，每取一项 $x$，把 $P$ 与 $P$ 左移 $x$ 位的结果按位取或。最后将 $P$ 及其右移 1 至 91 位的结果按位取与，非零即含 92 个连续整数。先把检验长度翻倍至 64，再与右移 28 位的结果取与即可。另用布尔数组逐个扫描，得到最长连续段的最小点数确为 92，取 $1,\ldots,13$ 时达到。
+
+尾部不等式在 $u\ge12$ 时直接用 $\pi\le6,B_v\le10$。其余只需 $b<c\le2b,\ c<e\le2c$。因 $e\ge2c$ 后 $B_v=4$。若 $c\ge2b$，则 $\pi=3$。写 $e=c+j$，若 $j\ge b$，仅 $2c$ 还可能在四个含 $e$ 的和以外新增，故 $B_v\le5$。若 $j<b$，则 $2c>e+b$ 且 $2c<e+c$，$c+a,c+b$ 的截断及重合只由 $a,b,j$ 决定，取 $c=2b$ 即可。上述比较也给 $\pi\le u$。
+
+\sub{锐性与下一步}
+取 $r+s=m$，$|r-s|\le1$，核心为 $[-s,r]\cap\ZZ$，两侧四偏移都取 $(1,2,3,d+1)$。程序按原始集合计算，十行均有 $K=4d-7$ 及 $G=B_d$。例如 $d=72$ 时 $K=281$，$F(D)=1435$。此例取自第 3 页所引的旧尾部界，证明 (1) 的常数不可普遍提高。
+
+后续须逐类排除或构造 80 元时 12 至 18 个活动普通平移的情形。四极值覆盖只检查部分目标，最终判定仍要保留所有子集和。本稿没有重放历史上界的有限证书，也没有把程序的算术检查视为对文字归约的形式化验证。
+\end{document}

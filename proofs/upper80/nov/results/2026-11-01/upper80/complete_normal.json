@@ -1,0 +1,226 @@
+{
+  "schema": "upper80-replay-v1",
+  "status": "PASS_COMPLETE_FINITE_REPLAY_WITH_RETRIED_CONTROLS",
+  "written_upper_bound": 80,
+  "formal_proof_assistant_verified": false,
+  "finite_digest": "0809bc3ea5626e427c178296c2bdf29d0ad99b7afefea396ffc64b5bc1815e25",
+  "baseline_finite_digest": "8594ce625131c7fb931d4c1e20f72050054e8b71269ff640dec03b6a49fe4160",
+  "source_manifest_sha256": "3cbac9b380fa77587516f98f3c2f3d0ac1da9d3153a17b968792e5bfd06b9593",
+  "source_files": 234,
+  "optimization": 0,
+  "timestamp_utc": "2026-11-01T03:59:24.578302+00:00",
+  "seconds": null,
+  "retry_seconds": 40.462,
+  "coverage": {
+    "status": "PASS_ALL_CONDITIONAL_MODELS_NOT_GLOBAL_THEOREM",
+    "catalogue": 4654,
+    "closed": 4654,
+    "remaining": [],
+    "statistics": {
+      "base": 4298,
+      "bulk": 338,
+      "advanced": 18
+    },
+    "hashes": {
+      "all_base_exact.json": "a9db96548de71c765599f339cc3a62d859315731befc4ba4a2b0f3271dcdb63d",
+      "bulk_exact.json": "4dad87650ee728f36e9b22579d26f359b8c43df624ca07b786a50186bd4fdb83",
+      "advanced_complete.json": "9da78858ea7e321d4d8c953204eadb4b76fe30a9f823993ae9402eb585c2b155",
+      "advanced_alpha_source.json": "6f90491826501332853b331529193fa1b72a841f5df37d30d1f12b669eff62a2"
+    },
+    "owner_inventory": {
+      "status": "PASS_GENERIC_OWNER_INVENTORY",
+      "certificates": 136,
+      "minimum_margin": 2,
+      "sha256": "f3d86c7fee7f006a68738692fc845d85dfe4af5b40f83e6f26238b3f7b2f3559"
+    },
+    "reflection_sources": {
+      "6f90491826501332853b331529193fa1b72a841f5df37d30d1f12b669eff62a2": {
+        "root": [
+          5,
+          268,
+          false
+        ],
+        "steps": 21560,
+        "leaves": 551
+      }
+    },
+    "remaining_analytic_obligation": "Structural applicability of every model and all inherited analytic lemmas."
+  },
+  "controls": {
+    "status": "PASS_NEGATIVE_CONTROLS",
+    "rejected": [
+      "negative Farkas multiplier",
+      "negative Farkas residual",
+      "zero contradiction",
+      "non-strict integer rounding",
+      "missing catalogue root",
+      "duplicate catalogue root",
+      "missing complementary branch",
+      "missing leading/core hull",
+      "incorrect independent-set capacity",
+      "inverse clip with invalid threshold",
+      "inverse clip with nonexistent necessary row",
+      "inverse clip with unavailable actual order",
+      "inverse clip with changed rank interval",
+      "inverse clip without strict refutation",
+      "tail forest missing component root",
+      "tail forest duplicated edge credit",
+      "tail forest double-counts compression and tail overlap",
+      "tail forest duplicated tail point",
+      "tail forest missing containment guard",
+      "tail forest invented tail point",
+      "tail forest overlap count without definition",
+      "unproved candidate exclusion",
+      "invalid endpoint vertex",
+      "nonmonotone endpoint relaxation",
+      "unlicensed core order rank",
+      "source windows before core order introduction",
+      "duplicate core order introduction",
+      "duplicate fixed overlap definition",
+      "fixed overlap with invented fixed credit",
+      "core fixed credit without defined overlap",
+      "unproved positive fixed-core assignment",
+      "fixed core assignment on a different side",
+      "missing distinct-offset order",
+      "wrong shared-hole assignment count",
+      "leading fixed credit without defined overlap",
+      "unproved fixed label inside dense leading interval",
+      "wrong dense leading label count",
+      "missing dense leading containment proof",
+      "leading interval with unavailable trimmed core",
+      "leading interval with unsupported trim depth",
+      "overlap endpoints without defined count",
+      "overlap endpoints without proved positive credit",
+      "overlap endpoints with invented baseline credit",
+      "overlap endpoints with invented localization",
+      "forest overlap without defined actual count",
+      "unproved candidate identity",
+      "unproved source-cover candidate identity",
+      "unproved source-window candidate identity",
+      "clipping monotonicity without proved center order",
+      "clipping monotonicity for different physical sources",
+      "forest edge between different physical sources",
+      "forest edge to an inactive translate",
+      "native forest orientation is not center order",
+      "unproved four-tail pair exclusion",
+      "wrong four-tail fringe count",
+      "nonexistent inner tail pair",
+      "tail threshold without actual fringe lower bound",
+      "nonexistent tail threshold",
+      "invalid tail threshold side",
+      "clip density with invented count localization",
+      "clip density on a virtual leading root",
+      "clip density with unavailable inner order statistics",
+      "inner clip mass without introduced top deviations",
+      "inner clip mass with invented clipping interval",
+      "unproved ordered point gives no clipping bound",
+      "inverse clipping on an unknown source rank",
+      "inverse clipping zero rank without fixed core rank",
+      "inverse clipping without actual inner core points",
+      "inverse clipping on a virtual leading root",
+      "inverse clipping with invented rank localization",
+      "leading density without a proved loss cap",
+      "leading density when an embedded source can miss",
+      "individual positive mass at zero-hole entry",
+      "H5 mass without enough holes",
+      "H5 mass beyond proved rank range",
+      "H5 mass with invented rank localization",
+      "prefix mass when a late first gap is possible",
+      "prefix mass with invented hole upper bound",
+      "prefix mass with unavailable fourth deviation",
+      "reflection without balanced ranks",
+      "reflection with wrong activity pattern",
+      "reflection with wrong source checksum",
+      "reflection with different or cyclic source root",
+      "reflection terminal also marked open"
+    ]
+  },
+  "tasks": [
+    {
+      "name": "baseline81",
+      "status": "PASS",
+      "receipt": "baseline81.json"
+    },
+    {
+      "name": "controls",
+      "status": "PASS",
+      "receipt": "controls_retry.log"
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "receipt": "coverage.json"
+    },
+    {
+      "name": "exceptions",
+      "status": "PASS",
+      "receipt": "exceptions.json"
+    },
+    {
+      "name": "fixed_overlap",
+      "status": "PASS",
+      "receipt": "fixed_overlap.json"
+    },
+    {
+      "name": "geometry",
+      "status": "PASS",
+      "receipt": "geometry.json"
+    },
+    {
+      "name": "inverse_clipping",
+      "status": "PASS",
+      "receipt": "inverse_clipping.json"
+    },
+    {
+      "name": "leading_density",
+      "status": "PASS",
+      "receipt": "leading_density.json"
+    },
+    {
+      "name": "parameterization",
+      "status": "PASS",
+      "receipt": "parameterization.json"
+    },
+    {
+      "name": "research",
+      "status": "PASS",
+      "receipt": "research.json"
+    },
+    {
+      "name": "structure",
+      "status": "PASS",
+      "receipt": "structure.json"
+    },
+    {
+      "name": "tail_overlap",
+      "status": "PASS",
+      "receipt": "tail_overlap.json"
+    },
+    {
+      "name": "tail_thresholds",
+      "status": "PASS",
+      "receipt": "tail_thresholds.json"
+    }
+  ],
+  "recovery": {
+    "original_full_entry_completed": false,
+    "all_finite_checks_completed": true,
+    "interrupted_stage": "controls",
+    "serial_retry_exit_code": 0,
+    "accepted_receipt_sha256": {
+      "results/2026-11-01/upper80/complete_normal_details/baseline81.json": "d67906bddb8c7ea77f704885511894591ac4b08499059d5eae49f18af3bf50da",
+      "results/2026-11-01/upper80/complete_normal_details/research.json": "1c482f3868ae624e7760d83b838cb640cfe5a0846fb9b391c132240f30053f8e",
+      "results/2026-11-01/upper80/complete_normal_details/structure.json": "aebb831dfd40637348acb719ee1c4168081f060281c6dbad2ff32144080cc294",
+      "results/2026-11-01/upper80/complete_normal_details/parameterization.json": "2751f5055de90744ed02fd91c77d0fc426dcdc2e36f432ed5cba740efd2670ba",
+      "results/2026-11-01/upper80/complete_normal_details/exceptions.json": "a5649767b41dde738b504b07ce084cf0728fc4a6abb54f4dda98120a7bc1d7a8",
+      "results/2026-11-01/upper80/complete_normal_details/coverage.json": "ba3a3cd74cf2100c003eae7a1d9292655d5f6c9a85d9ec05f85521684dbda2bd",
+      "results/2026-11-01/upper80/complete_normal_details/geometry.json": "c80ec7bf8982356a0067620f2bf6df778768182331efe17147dbeffe6ca45b54",
+      "results/2026-11-01/upper80/complete_normal_details/tail_thresholds.json": "da74f1dcdc78e7c2edcd692d49cc5185ca72be58c049e4213f898d44943a6c17",
+      "results/2026-11-01/upper80/complete_normal_details/leading_density.json": "e9368300abc2bec7617c8786d940fa69f5eee20c07671f470ac257b0e70a2020",
+      "results/2026-11-01/upper80/complete_normal_details/fixed_overlap.json": "025381489cfb7f16492e7a099b2f90f48fc674ccd2186b468969b7c7db6262d7",
+      "results/2026-11-01/upper80/complete_normal_details/inverse_clipping.json": "6a0f60d2e9612ac45e98e4e6b91135419c4616bbd8909d9ce6c98e970eeb9926",
+      "results/2026-11-01/upper80/complete_normal_details/tail_overlap.json": "4b60645a75e6aa03d83bd539f33c079166e249c6b6473f60b9ec4743f0a665eb"
+    },
+    "audit_assembler_sha256": "6604d889b496357d5e33f99fd6564b8237aad60c6b2f0cc8fe84f8cbec6dcaee"
+  }
+}

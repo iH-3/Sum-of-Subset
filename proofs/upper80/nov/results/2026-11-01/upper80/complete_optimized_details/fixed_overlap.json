@@ -1,0 +1,9 @@
+{
+  "status": "PASS_FIXED_OVERLAP_GEOMETRY_NOT_GLOBAL_PROOF",
+  "sets": 480,
+  "assigned_labels": 3699,
+  "positive_credit_cases": 219,
+  "maximum_sample_credit": 16,
+  "leading_covered_labels": 2054,
+  "guaranteed_core_sum_points": 310064
+}

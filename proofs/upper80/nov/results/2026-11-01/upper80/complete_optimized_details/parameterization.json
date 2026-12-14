@@ -1,0 +1,39 @@
+{
+  "status": "PASS_EXACT_PARAMETERIZATION",
+  "catalogue": [
+    [
+      1,
+      22,
+      0
+    ],
+    [
+      2,
+      66,
+      0
+    ],
+    [
+      3,
+      156,
+      0
+    ],
+    [
+      4,
+      327,
+      30
+    ],
+    [
+      5,
+      610,
+      210
+    ],
+    [
+      6,
+      1036,
+      776
+    ]
+  ],
+  "actual_parameter_roots": 140874,
+  "representative_parameter_systems": 777,
+  "rows_checked": 2864617,
+  "sha256": "5d69339f432af922911ac727d2470380d03a4065774a0c3f7d87e4c19a8656f2"
+}

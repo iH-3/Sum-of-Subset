@@ -1,39 +1,49 @@
 # 子集和包含于四重和集
 
-设 $N$ 是满足 $\operatorname{FS}(A)\subseteq A+A+A+A$ 的有限实数集 $A$ 的最大基数。左边包括空集和 $0$，右边恰取四项，允许重复。
+**截至 2026 年 12 月 14 日，已知 $71\le N\le74$，精确值仍未知。** 已构造 71 元解，并用计算机辅助证明排除了 75 元及以上的情形。
 
-**仓库现有证明给出 $71\le N\le81$。精确值仍未知。** 下界由一个具体集合达到。上界的最后一步承接 $N\le82$，通过排除所有 82 元集合得到 $N\le81$。
+[中期报告（6 页 PDF）](reports/2026-12-14/interim.pdf) · [上界 74（9 页 PDF）](proofs/upper74/proof.pdf) · [逐级证明](proofs/README.md) · [研究进度](RESEARCH_STATUS.md) · [验证手册](VERIFY.md)
 
-| 要查什么 | 从哪里读 |
+## 问题与进展
+
+设 $A$ 为有限实数集。用 $\Sigma(A)$ 表示全部子集和，含空和 $0$。用 $4A=A+A+A+A$ 表示恰取四项所得的和集，允许重复。若 $\Sigma(A)\subseteq4A$，称 $A$ 可行。求可行集的最大基数 $N$。
+
+**下界 71** 来自下面的对称整数集。
+
+$$
+A=([-31,31]\cap\mathbb Z)\cup\lbrace\pm93,\pm155,\pm217,\pm713\rbrace.
+$$
+
+其子集和恰为 $-1674$ 到 $1674$ 的全部整数。[区间覆盖证明](proofs/README.md)解释为什么四项就够，[构造证书](baseline/data/construction71.json)列出全部 3,349 个表示。
+
+**上界 74** 承接[上界 75](proofs/upper75/proof.pdf)。[最新证明](proofs/upper74/proof.pdf)第 1–4 页用窗口两端的计数排除 75 元的最后三个分支。第 5–9 页另行研究 74 元，在 962 种排列中排除了 959 种。
+
+**下一步是判定 74 元解是否存在。** 余下三种排列都要求归一化后的子集和填满从负项和到正项和的整数区间。找到一组满足四项覆盖的 74 元集合即可确定 $N=74$。若要把上界降到 73，须排除[三种排列的全部实现](RESEARCH_STATUS.md)。
+
+## 如何复核
+
+在仓库根目录使用 Python 3.10 或更新版本。以下命令只需标准库，可按需单独运行。
+
+| 目的 | 命令 | 如何读结果 |
+| --- | --- | --- |
+| 核对 71 元构造与历史回执 | `python verify.py status` | `written_bounds` 应为 `[71, 74]`，`identities_checked` 应为 `3349` |
+| 复核最新一步 | `python verify.py upper74` | `PASS_UPPER74_STEP` 表示已核对 75 元排除。`PASS_SIZE74_REDUCTION` 前的三条 `OPEN` 均属 74 元 |
+| 连同前置证明一起检查 | `python verify.py check` | 重算结构引理及上界 79、76、75、74 的有限步骤，核对旧回执 |
+| 检验自己的候选集 | `python verify.py set -1/2 0 1/2` | `feasible` 表示是否满足原条件，`first_missing` 给出首个漏值 |
+| 运行回归测试 | `python verify.py test` | 覆盖证书、报告表格、文档链接和异常处理 |
+
+Windows 可双击 [verify_windows.bat](verify_windows.bat) 做默认检查。含上界 80 及更早有限计算的完整重放使用 `python verify.py replay upper74`。各命令的范围和资源要求见[验证手册](VERIFY.md)。书面归约仍需结合原稿审阅。
+
+## 仓库导航
+
+| 入口 | 内容 |
 | --- | --- |
-| 71 元构造 | [构造与区间覆盖证明，第 2 节](reports/research_report.pdf) · [3,349 个四项表示](data/construction71.json) |
-| 上界 81 的证明 | [最后一步 PDF](reports/upper81_complete_20261021.pdf) · [TeX](reports/upper81_complete_20261021.tex) · [前一步的上界 82](reports/upper82_complete_20261019.pdf) |
-| 上界 81 的计算依据 | [验证说明](verification/upper81/README.md) · [证书](data/upper81_certificates.json.gz) · [完整运行记录](results/2026-10-21/upper81/README.md) |
-| 尝试推进到 80 | [尚缺的数学论证及对应文件](RESEARCH_STATUS.md) · [大小 81 的有限模型和断点](verification/upper80/README.md) |
+| [阶段报告](reports/README.md) | 按日期查报告、XeLaTeX 源码与逐页依据 |
+| [证明目录](proofs/README.md) | 下界构造、历次降界、依赖关系与勘误 |
+| [上界 74 的验证材料](proofs/upper74/README.md) | [源码](proofs/upper74/proof.tex)、[整数证书](proofs/upper74/size75.json)、[核验程序](proofs/upper74/check.py)与[复算结果](proofs/upper74/result.txt) |
+| [结构与特例](research/README.md) | 共同整数格、外点整性、延长区间与两个独立等差特例 |
+| [回归测试](tests/) | 核验程序的异常测试与独立计数 |
 
-构造为 $A=([-31,31]\cap\mathbb Z)\cup\{\pm93,\pm155,\pm217,\pm713\}$。它的子集和恰好遍历 $-1674$ 至 $1674$ 的所有整数，每个都有四项表示。
+## 从旧版查找文件
 
-## 如何核验
-
-从仓库根目录使用 Python 3.10 或更高版本。以下入口只依赖标准库。
-
-**日常核对。** 下列命令实际检查 71 元构造的每个表示，核对上界 81 的源文件和历史运行摘要，再按根编号从上界 80 的研究记录重建未闭合清单。它复用已有回执，无需运行搜索。
-
-```sh
-python -I -S -B verification/check_status.py
-```
-
-**独立重放上界 81 的有限证书。** 需要重新检查每条反证时，运行完整入口。主结果写入指定文件，各阶段的明细写入同目录。历史普通模式运行约用 21 分钟，结束标记为 `PASS_COMPLETE_FINITE_REPLAY`。任意实数集到有限系统的归约见证明正文。
-
-```sh
-python -I -S -B verification/upper81/check.py --output .work/upper81.json
-```
-
-Windows 也可双击 [run_windows.bat](verification/upper81/run_windows.bat)。单独核对构造或检验自己给定的整数、有理数集合，可运行以下命令。
-
-```sh
-python verification/check_set.py --certificate data/construction71.json
-python verification/check_set.py --elements -1 0 1
-```
-
-按阶段保留的[证明稿](reports/)、[验证程序](verification/)和[计算记录](results/)均可逐项查阅。早期界、勘误和各阶段命令见[整理前的完整索引](https://github.com/iH-3/Sum-of-Subset/blob/0620c0edc2b776556ea27297c29d99e927cb200a/README.md)。
+[原提交 df85115](https://github.com/iH-3/Sum-of-Subset/tree/df8511579988f89593eb4721cf8ae21693d6dea1) 的完整文件树保存在 [baseline/](baseline/)。旧路径前加 `baseline/`，旧命令在该目录内运行。原版记录中的上界 81 和未决根 `(4,142,0)` 反映当时的进度。[上界 80 的衔接说明](proofs/upper80/README.md)列出了后续归约、末根证书和回执。

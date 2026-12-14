@@ -1,0 +1,14 @@
+{
+  "status": "PASS_CONCRETE_GEOMETRY_REGRESSIONS_ONLY",
+  "sets": 24,
+  "inward_rows": 145200,
+  "clip_rows": 9656,
+  "ordered_clip_rows": 6720,
+  "clip_density_rows": 12525,
+  "inner_clip_mass_rows": 2324,
+  "position_clip_checks": 100224,
+  "source_covers": 24,
+  "positive_side_mass_cases": 78,
+  "h5_side_mass_cases": 22,
+  "positive_prefix_mass_cases": 452
+}

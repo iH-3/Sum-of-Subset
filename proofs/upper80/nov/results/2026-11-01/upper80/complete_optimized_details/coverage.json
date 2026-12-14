@@ -1,0 +1,35 @@
+{
+  "status": "PASS_ALL_CONDITIONAL_MODELS_NOT_GLOBAL_THEOREM",
+  "catalogue": 4654,
+  "closed": 4654,
+  "remaining": [],
+  "statistics": {
+    "base": 4298,
+    "bulk": 338,
+    "advanced": 18
+  },
+  "hashes": {
+    "all_base_exact.json": "a9db96548de71c765599f339cc3a62d859315731befc4ba4a2b0f3271dcdb63d",
+    "bulk_exact.json": "4dad87650ee728f36e9b22579d26f359b8c43df624ca07b786a50186bd4fdb83",
+    "advanced_complete.json": "9da78858ea7e321d4d8c953204eadb4b76fe30a9f823993ae9402eb585c2b155",
+    "advanced_alpha_source.json": "6f90491826501332853b331529193fa1b72a841f5df37d30d1f12b669eff62a2"
+  },
+  "owner_inventory": {
+    "status": "PASS_GENERIC_OWNER_INVENTORY",
+    "certificates": 136,
+    "minimum_margin": 2,
+    "sha256": "f3d86c7fee7f006a68738692fc845d85dfe4af5b40f83e6f26238b3f7b2f3559"
+  },
+  "reflection_sources": {
+    "6f90491826501332853b331529193fa1b72a841f5df37d30d1f12b669eff62a2": {
+      "root": [
+        5,
+        268,
+        false
+      ],
+      "steps": 21560,
+      "leaves": 551
+    }
+  },
+  "remaining_analytic_obligation": "Structural applicability of every model and all inherited analytic lemmas."
+}

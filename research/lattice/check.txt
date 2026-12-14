@@ -1,0 +1,15 @@
+110 labels, 26 disjoint negative groups. Prefix DP controls passed.
+n  d  plane  q>=t+1  q>=4  q=3,t<=7  q=3,t=8  q2,t<=2  q2,t>=3
+72 64    22     353    677       95      347      169       14
+73 65    56     393    751      146      401      205       48
+74 66    91     433    829      197      458      243       83
+75 67   127     475    907      251      515      281      119
+76 68   164     517    989      305      575      321      156
+77 69   202     561   1071      362      635      361      194
+78 70   241     605   1157      419      698      403      233
+79 71   281     651   1243      479      761      445      273
+80 72   322     697   1333      539      827      489      314
+81 73   364     745   1423      602      893      533      356
+Parity cases: 6435 minimum margins by t: {3: 76, 4: 14, 5: 25, 6: 19, 7: 17, 8: 19}
+Controls (n, subset sums, missing): (71, 3349, 0) (59, 2701, 48) (73, 3489, 32)
+PASS. Scope: finite arithmetic and controls, no global bound improvement.

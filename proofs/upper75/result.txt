@@ -1,0 +1,35 @@
+Dense odd nodes: 175851 297566 495961 811302 1309616 2082768
+n=76 sparse=1741 jump=1838 width=901 two=1986 one=1345
+Order caps: 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 21 22 22 23 24 25 26 27 28 29 30
+Short runs: lower=1457 nodes=572503 hits=380964 skipped=651 jump=1503
+Hole caps 10..18 (border=14 for 10..14): 0 2 4 6 12 16 22 28 32
+Ranks 10..14: 27 21 18 15 13
+P direct extended guards slots pairs leaves open
+12 117 17 103 677 0 0 0
+13 45 5 62 366 0 0 0
+14 160 2 31 221 6 0 0
+15 77 0 0 0 0 0 0
+16 34 0 0 0 0 0 0
+17 11 0 0 0 0 0 0
+18 2 0 0 0 0 0 0
+SIZE76_EXCLUDED=470 matching=30+30-6=54 needed>=56
+n=75 sparse=1689 jump=1778 width=871 two=1907 one=1292
+Order caps: 13 14 14 15 15 16 16 17 17 18 18 19 19 20 21 21 22 23 24 25 26 27 28 29 30 31 32 33
+Short runs: lower=1447 nodes=805997 hits=535872 skipped=3620 jump=1441
+Hole caps 10..18 (border=14 for 10..14): 0 2 4 8 12 18 24 32 40
+Ranks 10..14: 24 20 17 14 12
+P direct extended guards slots pairs leaves open
+12 115 19 168 1259 1 49 0
+13 44 5 46 419 0 56 1
+14 157 4 32 0 0 0 1
+15 77 0 0 0 0 0 0
+16 34 0 0 0 0 0 0
+17 11 0 0 0 0 0 0
+18 2 0 0 0 0 0 0
+OPEN n=75 P=13 3300/3301
+OPEN n=75 P=14 3301/3301
+SIZE75_REMAINING=2
+P=13 positions=(None,0) tau<=11 ordered_cores=4911 full_interval=required
+P=14 positions=(0,0) tau<=22 ordered_cores=481319 full_interval=required
+P=14 positions=(1,1) tau<=16 ordered_cores=47155 full_interval=required
+PASS_UPPER75_STEP

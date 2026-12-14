@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+% Compile twice from the directory containing this file.
+% If the optional vector figure is absent, a formula displays the same intervals.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,graphicx,xcolor,hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{Microsoft YaHei}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\definecolor{ink}{HTML}{172E42}\definecolor{tide}{HTML}{086A68}
+\definecolor{mute}{HTML}{526879}\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{colorlinks=true,urlcolor=tide,linkcolor=tide,pdftitle={子集和包含于四重和集 · 中期研究报告},pdfauthor={Sum-of-Subset}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{tide}SUM OF SUBSET\quad /\quad 中期研究报告}
+\fancyhead[R]{\sffamily\small\color{mute}2026 年 12 月 14 日}
+\fancyfoot[L]{\sffamily\small\color{mute}有限实数集\quad $\Sigma(A)\subseteq 4A$}
+\fancyfoot[R]{\sffamily\color{tide}\thepage\quad /\quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\linespread{1.40}\setlength{\emergencystretch}{2em}\raggedbottom
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{part#1}{\sffamily\bfseries\color{tide}#1\quad}{\sffamily\bfseries\fontsize{20}{26}\selectfont #2}\par\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\color{tide}\large #1}\par\nobreak}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\rng}[2]{[#1,#2]_{\ZZ}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/Sum-of-Subset/blob/3119cbcdf84f7029a23c1836a8e01148cf60452d/#1}{#2}}
+\newcommand{\refs}[1]{\par\smallskip{\small\color{mute}查阅\quad #1}\par}
+\newcommand{\cmd}[1]{{\small\texttt{python verify.py #1}}}
+\begin{document}
+\titleline{01}{子集和包含于四重和集}
+设 $A$ 为有限实数集，$\Sigma(A)$ 包含所有子集的元素和，空和为零。记 $kA$ 为从 $A$ 中取恰好 $k$ 项、允许重复所得的和集。若 $\Sigma(A)\subseteq 4A$，称 $A$ 可行。问可行集的最大基数 $N$ 是多少？
+
+\note{\begin{minipage}[c]{.31\linewidth}\centering\Large\color{tide}$\mathbf{71\le N\le74}$\end{minipage}\hfill
+\begin{minipage}[c]{.67\linewidth}已构造 71 元解，计算机辅助证明排除了 75 元及以上的情形。74 元只余三种必要排列，能否实现仍未知。\end{minipage}}
+
+\sub{一个可逐项核对的下界}
+下文用 $\rng uv=[u,v]\cap\ZZ$ 表示整数区间。取
+\[
+ C=\rng{-31}{31},\quad B=C\cup\{\pm93,\pm155,\pm217\},\quad A=B\cup\{\pm713\}.
+\]
+于是 $|A|=63+6+2=71$。正项总和为 $496+93+155+217+713=1674$。依次加入正项时，新项不超过此前的和加一，故每一步的子集和区间都能与其平移接上。由对称性，$\Sigma(A)=\rng{-1674}{1674}$。
+
+\sub{为什么四项就够}
+$2C$ 覆盖 $\rng{-62}{62}$。在正侧，$93+C,155+C,217+C$ 的左端依次为 $62,124,186$，接到 248。负侧同理。给 $2B$ 的这段覆盖加 $0$ 或 $\pm217$，再重复一次，得到 $3B,4B$ 分别覆盖半径 465 和 682 的整数区间。
+
+\begin{center}
+\IfFileExists{figures/cover71.pdf}{\includegraphics[width=.98\linewidth]{figures/cover71.pdf}}{%
+$\begin{aligned}
+4B&\supseteq\rng{0}{682}\\
+713+3B&\supseteq\rng{248}{1178}\\
+1426+2B&\supseteq\rng{1178}{1674}
+\end{aligned}$}
+\end{center}
+三段均属于 $4A$。后两段在 $713+465=1426-248=1178$ 相接，最后一段用两次 713。再取相反数，覆盖全部 3,349 个目标。
+\sub{本报告的范围}
+第 2 至 3 页给出上界的依赖顺序和一次截取的计算。第 4 至 5 页列出 74 元的必要条件，并从质量界推出核心中必有的整数。第 6 页说明尚待完成的判定。各页链接指向报告所据版本的原始材料。
+\refs{\src{baseline/data/construction71.json}{逐值四项表示}\quad ·\quad \src{proofs/README.md}{证明目录与勘误}}
+\newpage
+
+\titleline{02}{上界为何要逐级证明}
+令 $n=|A|$。若 $A$ 可行，加入零后子集和不变，四重和集只会扩大。所以一旦已知 $N\le n$，便可断言任何 $n$ 元解都含零。反过来，删去一个点可能同时删掉必要的四项表示。因此从 $N\le81$ 到 $N\le74$，每一级都要交代。
+
+\sub{从实数集到整数集}
+早期证明把选定的四项表示写成有理系数齐次方程，保序地选择有理解后清除分母。这足以证明同样大小的整数解存在。后续结构定理直接控制原集合。对含零且 $72\le |A|\le81$ 的可行集，从两端各去四点得 $D$，再各去四点得 $E$，则有共同单位 $g>0$ 使
+\[
+ \langle E\rangle_{\ZZ}=\langle D\rangle_{\ZZ}=\langle A\rangle_{\ZZ}=g\ZZ .
+\]
+下文统一除以 $g$。向正、负两端分别考察四项表示，可以把目标按来源分组。在每侧，普通平移与正目标区间相交就计入 $p$，其凸包与该区间相交就计入 $P$。两侧相加，均按标签计数，有 $p\le P\le18$。
+
+令 $d=|D|$。结构估计给出下界，两侧的四极值覆盖给出上界，
+\[
+ 1+\left\lfloor(d-8)^2/4\right\rfloor-2d-8
+ \ \le\ |\Sigma(D)|-2|D+D|\ \le\ Pd+85.
+\]
+例如 $n=74$ 时 $d=66$，有 $702\le66P+85$，立刻得到 $P\ge10$。
+
+\sub{从历史上界 81 到当前上界 74}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}c p{106mm} l@{}}
+\toprule
+排除基数 & 主要依据 & 证明稿 \\\midrule
+81 & 一般归约覆盖 4,654 个根，含旧稿留下的 $(4,142,0)$。 & \src{proofs/upper80/general.pdf}{上界 80}\\
+80 & 结构与延长区间给出 $p\ge15$，再排除 $P\ge15$ 的 125 种排列。 & \src{proofs/upper79/proof.pdf}{上界 79}\\
+79 & 余下五种排列的固定值需求均超过容量，最小差为 2。 & \src{proofs/upper76/proof.pdf}{上界 76}\\
+78、77 & $P=11$ 时需求分别为 173、151，容量至多 137。其余分别排除 393、530 种排列。 & \src{proofs/upper76/proof.pdf}{上界 76}\\
+76 & 小计数由短窗排除。其余 470 种全部排除，最后一支需要 56 个固定值，至多有 54 个。 & \src{proofs/upper75/proof.pdf}{上界 75}\\
+75 & 两种排列的 72 种插法中，前稿排除 69 种。其余三种见下页。 & \src{proofs/upper74/proof.pdf}{上界 74}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\refs{\src{research/lattice/proof.pdf}{内部整数格}\quad ·\quad \src{research/lattice/outer.pdf}{外点整性}\quad ·\quad \src{research/coverage/proof.pdf}{延长区间}\quad ·\quad \src{proofs/upper80/README.md}{历史回执的衔接}}
+\newpage
+
+\titleline{03}{窗口两端如何排除七十五元}
+在 $A$ 或 $-A$ 中固定一个方向，记四个正外点为 $L>c>b>a$，和为 $Q$。令 $S$ 为该方向 $D$ 的正项和，$M=\max D$，$R=\max E$。若 $y\in\Sigma(D)$，则 $Q+y$ 必须有四项表示。减去 $Q$ 后按表示中首次超过相应外点的位置分类，得到三类来源。
+\[
+ \underbrace{\lambda+D+D}_{\text{首项}}\,,\qquad
+ \underbrace{Z_i+D}_{\text{普通平移}}\,,\qquad
+ \underbrace{\text{仅给一个值的标签}}_{\text{固定来源}}\,,\qquad
+ \lambda=L-c-a-b .
+\]
+八个数字中心是 $\lambda$ 加上八个带符号外点，按升序编号 $-4,\ldots,-1,1,\ldots,4$。另有 $\alpha=c-b-a$ 和 $\beta=\alpha-(L-c)$。用编号 0 指首项。目标只分配一次。用 $z_i$ 记各中心的分配数。
+
+\sub{例算一次截取}
+在下表第一支的第一侧，保留的普通中心编号为 $\pm1,\pm2,\pm3$。取 $W$ 为 $D$ 的最大点与次大点之差。前稿已证延长窗 $I=\rng{1-W}{S}$ 中每个整数都是目标，首项至少分得 11 个值。取截点 $t=\lambda+M+R$。首项若超过 $t$，两个加数都须大于 $R$，故至多来自四个尾点的十个可重复无序对。因此 $t$ 不低于窗口左端。
+
+编号 $-3,-2,-1$ 的中心均小于 $\lambda$，各至多列出四个尾点。连同尚可用的 24 个固定标签和首项的十对，共 $24+3\cdot4+10=46$ 项。逐项可证其中 28 项不超过 $t$。于是
+\[
+ S-t-z_1-z_2-z_3\le 46-28=18 .
+\]
+若 $t>S$，上式自动成立。否则窗中恰有 $S-t$ 个整数超过 $t$。其中至多 $z_1+z_2+z_3$ 个分给了后三个中心，余下每个都要占据清单中的一项。将值取反可同样检查窗口下端。
+\begin{center}\small
+\begin{tabular}{@{}l c l r@{}}
+\toprule
+排列 & $\alpha$ 的位置 & 新增条件 & 矛盾常数\\\midrule
+$3300/3301$ & $-,0$ & 9 次截取，逐项剔除 319 次 & 1\\
+$3301/3301$ & $0,0$ & 8 次截取，逐项剔除 310 次 & 2\\
+$3301/3301$ & $1,1$ & 两侧各加两条累计分配数上界 & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+各不等式写作 $c+\sum_j a_jx_j\le0$，变量非负。按证书作正整数加权，所得系数全非负且常数严格为正，故三支均矛盾。编码见下页。
+\refs{\src{proofs/upper75/proof.pdf}{上界 75，第 8 至 11 页}\quad ·\quad \src{proofs/upper74/proof.pdf}{上界 74，第 1 至 4 页}\quad ·\quad \src{proofs/upper74/size75.json}{三份反证}}
+\newpage
+
+\titleline{04}{七十四元还剩哪些可能}
+现在 $|D|=66$，$E$ 有零和 57 个非零点。设 $P$ 为第 2 页的保留数。当 $P=10$ 时，短窗至少需要 163 个固定值，至多有 118 个。对 $P\ge11$ 重新分类。尤其在 $P=13$ 时，必须允许编号 4 保留。
+
+\sub{先数排列，再数附加中心的位置}
+\begin{center}\small
+\begin{tabular}{@{}c r r r r r r@{}}
+\toprule
+$P$ & 排列 & 直接排除 & 加强后排除 & 需分位置 & 位置组合 & 未决位置\\\midrule
+11&269&229&40&0&0&0\\
+12&134&115&16&3&99&1\\
+13&273&265&5&3&260&1\\
+14&162&155&6&1&64&1\\
+15&77&74&3&0&0&0\\
+16&34&34&0&0&0&0\\
+17&11&11&0&0&0&0\\
+18&2&2&0&0&0&0\\\midrule
+合计&962&885&70&7&423&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+七种排列共分出 423 种位置组合。排除 420 种后，剩余三种分属不同排列。因此共排除 $885+70+(7-3)=959$ 种排列。
+
+普通平移的最小覆盖区间若在 $[1,S]$ 下方，记低，在上方记高，相交则保留。以下四位码依次为保留的负、正数字编号数及 $\beta,\alpha$ 的状态，低、保留、高分别记为 $0,1,2$。两侧都保留编号 $\pm1,\pm2,\pm3$。位置记在 $\alpha$ 之前或与它相等的保留数字中心数，计入零号。横线表示 $\alpha$ 未保留。
+
+\begin{center}\small
+\begin{tabular}{@{}c c c r r@{}}
+\toprule
+$P$ & 排列 & 位置 & $\tau$ 上限 & 仅按质量计的有向核心数\\\midrule
+12&$3300/3300$&$-,-$&17&78758\\
+13&$3300/3301$&$-,0$&17&78758\\
+14&$3301/3301$&$0,0$&23&751436\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里 $\tau=\sum_{x\in E}|x|-841$。若核心子集和有缺口，则 $\tau\ge57$。三支都已证明内部尾点能接上满段，并逐个验证八个外点也能接上。因此 $\Sigma(A)$ 必为从全部负项和到全部正项和的完整整数区间。
+\refs{\src{proofs/upper74/proof.pdf}{上界 74，第 5 至 9 页}\quad ·\quad \src{proofs/upper74/README.md}{分支与证书索引}\quad ·\quad \src{proofs/upper74/result.txt}{逐项结果}}
+\newpage
+
+\titleline{05}{从质量界读出核心的形状}
+令 $r$ 为 $E$ 的正项数，负项数为 $57-r$。把正项及负项绝对值各自递增排列。每侧第 $i$ 项写成 $i+e_i$，则该侧的 $e_i$ 是非负非降整数。用 $T_j=j(j+1)/2$，有
+\[
+ T_r+T_{57-r}-841=(r-28)(r-29).
+\]
+若 $\tau\le h$，两侧的偏移量之和至多为 $b_r=h-(r-28)(r-29)$。因此必须 $b_r\ge0$。这个条件给出下表的秩范围。
+
+\sub{哪些点必定存在}
+正侧最多有 $b_r$ 个偏移量为正，故至少含 $1,\ldots,r-b_r$，最大点至多为 $r+b_r$。配方得
+\[
+ r-b_r=28-h+(r-28)^2,\qquad r+b_r=29+h-(r-29)^2.
+\]
+负侧换成 $57-r$ 得同样的界。由此可直接从上页推出
+\note{\centering
+$\begin{array}{c@{\qquad}c@{\qquad}c}
+ h&\text{正项数}&\text{核心的必要范围}\\[2pt]
+ 17&25\le r\le32&\rng{-11}{11}\subseteq E\subseteq\rng{-46}{46}\\
+ 23&24\le r\le33&\rng{-5}{5}\subseteq E\subseteq\rng{-52}{52}
+\end{array}$}
+
+\sub{按正负项数复核计数}
+各侧删去零偏移后得到整数分拆。两侧长度均大于可用的偏移总量，故不必限制分拆长度。令 $p(j)$ 为 $j$ 的分拆数，$p(0)=1$。固定 $r$ 后共有 $\sum_{i+j\le b_r}p(i)p(j)$ 个有向核心。下表取左栏较小的数为正项数。互换两侧得到相同计数。
+\begin{center}\small
+\begin{tabular}{@{}c r r r r@{}}
+\toprule
+两侧项数 & $b_r$（$h=17$） & 核心数 & $b_r$（$h=23$） & 核心数\\\midrule
+$24,33$&$-3$&0&3&18\\
+$25,32$&5&74&11&1967\\
+$26,31$&11&1967&17&25815\\
+$27,30$&15&11523&21&115379\\
+$28,29$&17&25815&23&232539\\\midrule
+单向合计&&39379&&375718\\
+\bottomrule
+\end{tabular}
+\end{center}
+恢复两个方向后得 78,758 和 751,436。前者全部包含在后者中。计数仅涉及 $E$，还没有检验其余十六点和四重和覆盖。
+\refs{\src{proofs/upper74/cores74.py}{核心生成程序}\quad ·\quad \src{proofs/upper75/cores.py}{整数分拆的实现}}
+\newpage
+
+\titleline{06}{下一步如何判定一个候选}
+\label{last}
+设 $O=A\setminus D$ 是八个外点，取 $0X=\{0\}$。一旦确定了 $D$ 和 $O$，原条件就等价于
+\[
+ \Sigma(O)+\Sigma(D)\ \subseteq\
+ \bigcup_{j=0}^4 \bigl(jO+(4-j)D\bigr) .
+\]
+左侧按子集与 $O$ 的交集分解，右侧按四个加数中取自 $O$ 的项数分解。右侧允许同一个外点被取多次。若已经核对满区间条件，左侧可直接用负项和至正项和的整数区间代替，右侧也可直接计算 $(A+A)+(A+A)$。
+
+\sub{为何还要检查中间的目标}
+取 $A_0=\rng{-25}{25}\cup\{\pm75,\pm125,\pm225,\pm600\}$。四个正外点的和为 1025。四重和覆盖 $1026$ 至 $1350$ 及其相反数，却漏掉 $\pm1001,\ldots,\pm1024$ 共 48 个子集和值。这个 59 元对照说明，两端通过检查后仍须检验同一组外点能否覆盖中间部分。
+
+\sub{建议的判定顺序}
+先固定 $\tau\le17$ 的共用核心，放回两侧各四个内部尾点，以实际 $D+D$ 和各平移的交叠复查需求。再为第三支补查 $18\le\tau\le23$ 的核心。每次都要求同一组 $O$ 满足全部目标。找到一个 74 元实例即可确定 $N=74$。若要证明 $N\le73$，须排除三支的全部实现。
+
+\sub{复核入口与结论范围}
+在仓库根目录使用 Python 3.10 或更新版本。下表各行按需要单独运行。
+\begin{center}\small
+\begin{tabular}{@{}l p{87mm}@{}}
+\toprule
+命令 & 核对内容\\\midrule
+\cmd{status} & 71 元的逐值证书及历史来源、回执。\\
+\cmd{upper74} & 排除 75 元的新增计算及 74 元的分类。\\
+\cmd{check} & 另含上界 79、76、75 的计算、结构算术和勘误。\\
+\cmd{replay upper74} & 逐级重放，含上界 80 与继承的有限验证。\\
+\bottomrule
+\end{tabular}
+\end{center}
+本报告以 \src{README.md}{提交 \texttt{3119cbc}} 为依据。该版本已通过日常检查和 48 项回归测试。历史部分沿用已有回执。程序复核枚举和整数运算，书面归约的前提仍需人工审阅。
+
+{\small\raggedright
+\texttt{PASS\_UPPER74\_STEP}\quad 已核对 75 元最后三支的排除。\\
+\texttt{PASS\_SIZE74\_REDUCTION}\quad 已核对 74 元的必要条件，仍有三支未决。\par}
+\refs{\src{VERIFY.md}{验证手册}\quad ·\quad \src{research/lattice/proof.pdf}{第 11 页的对照}\quad ·\quad \src{RESEARCH_STATUS.md}{未决问题}}
+\end{document}
