@@ -20,7 +20,7 @@
 
 [一般实数集的上界](upper80/general.pdf)将下面的上界 81 与大小 81 的结构归约及有限反证结合，推出 $N\le80$。[在线正文](upper80/general/proof.md)给出归约的顺序与适用条件。[证书说明](upper80/README.md)解释旧快照中最后一根如何闭合、如何核对两版目录以及哪些部分本次重放过。旧审查的结论仅限当时的文件。
 
-新研究中的[内部集合的共同单位与半径](../research/lattice/README.md)和[外点整性及覆盖下界](../research/lattice/outer.md)独立服务于后续基数。采用上界 80 无需假设已完成这条路线的搜索。
+针对 80 元的后续研究依次为[内部集合的共同单位与半径](../research/lattice/README.md)、[外点整性及覆盖下界](../research/lattice/outer.md)、[延长区间与活动数下界](../research/coverage/README.md)。三稿将 80 元候选限制为 15 至 18 个活动普通平移。既有上界 80 的证明不依赖这三稿。
 
 ## 上界 81 需要哪些结论
 

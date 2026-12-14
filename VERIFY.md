@@ -7,7 +7,8 @@
 | 命令 | 检查范围 |
 | --- | --- |
 | `python verify.py` 或 `python verify.py status` | 核对全部 3,349 条构造表示、两级来源、主目录及回执摘要 |
-| `python verify.py check` | 在默认检查上增加两份结构稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py check` | 在默认检查上增加三份结构稿的复算、勘误算术、两项特例的包哈希、参数清单及两个旧候选的原问题检验 |
+| `python verify.py coverage` | 重建[延长区间证明](research/coverage/README.md)的 95 个排列与 97 个反证叶，整数核验 958 次标签排除。完成标记为 `PASS_COVERAGE_12_14` |
 | `python verify.py lattice` | 复算一般结构稿的表和对照，交叉检查三张前缀表 |
 | `python verify.py outer` | 复算[外点整性稿](research/lattice/outer.md)的前置计数、连续段、余数分类和 80 元分支表。完成标记为 `PASS_OUTER_ARITHMETIC` |
 | `python verify.py baseline` | 仅显示旧快照的检查结果，供对比历史开放根 |
